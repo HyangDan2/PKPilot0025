@@ -333,14 +333,14 @@ const diagrams = [
 const charts = [
   ['01-qa-status', 'QA status distribution'],
   ['02-qa-areas', 'Checks by area'],
-  ['03-scenario-duration', 'E2E scenario duration'],
+  ['03-task-latency', 'Fixture task latency across 30 tasks'],
   ['04-bundle-size', 'Bundle size by chunk'],
   ['05-latency', 'Latency P50 / P95'],
   ['06-benchmark-categories', 'Fixture benchmark success by category'],
   ['07-real-vs-agent', 'Real model: agent vs pure LLM'],
-  ['08-tool-usage', 'Tool latency distribution'],
+  ['08-tool-latency', 'Tool execution latency'],
   ['09-visual-matrix', 'Visual matrix coverage'],
-  ['10-checkpoint', 'Checkpoint and load timings'],
+  ['10-startup-checkpoint', 'Startup and checkpoint timings'],
 ].map(([id, title]) => ({ id, title, path: `charts/${id}.svg`, source: 'src/data/*.json' }));
 
 const manifest = {

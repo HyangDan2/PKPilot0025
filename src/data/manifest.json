@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:17:23.480Z",
+  "generatedAt": "2026-12-09T18:22:06.607Z",
   "commit": "6583767",
   "modules": [
     {
@@ -683,9 +683,9 @@
       "source": "src/data/*.json"
     },
     {
-      "id": "03-scenario-duration",
-      "title": "E2E scenario duration",
-      "path": "charts/03-scenario-duration.svg",
+      "id": "03-task-latency",
+      "title": "Fixture task latency across 30 tasks",
+      "path": "charts/03-task-latency.svg",
       "source": "src/data/*.json"
     },
     {
@@ -713,9 +713,9 @@
       "source": "src/data/*.json"
     },
     {
-      "id": "08-tool-usage",
-      "title": "Tool latency distribution",
-      "path": "charts/08-tool-usage.svg",
+      "id": "08-tool-latency",
+      "title": "Tool execution latency",
+      "path": "charts/08-tool-latency.svg",
       "source": "src/data/*.json"
     },
     {
@@ -725,9 +725,9 @@
       "source": "src/data/*.json"
     },
     {
-      "id": "10-checkpoint",
-      "title": "Checkpoint and load timings",
-      "path": "charts/10-checkpoint.svg",
+      "id": "10-startup-checkpoint",
+      "title": "Startup and checkpoint timings",
+      "path": "charts/10-startup-checkpoint.svg",
       "source": "src/data/*.json"
     }
   ],
