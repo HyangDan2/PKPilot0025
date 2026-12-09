@@ -3,7 +3,7 @@
   "code": "PKPilot0025",
   "version": "0.1.0",
   "date": "2026-12-10",
-  "generatedAt": "2026-12-09T18:23:01.957Z",
+  "generatedAt": "2026-12-09T18:23:20.514Z",
   "commit": "6583767",
   "builtFrom": "6583767",
   "workingTreeDirty": true,
@@ -130,6 +130,16 @@
       "sha256": "b5fe9648a8ca85bb88be5d7d7d83a2c49d48624136c629c2799145283b9be9bf"
     },
     {
+      "path": "docs/architecture/architecture.md",
+      "bytes": 5249,
+      "sha256": "087dc78118dca0a9c5df7e95db7c51007f959c72c15f7f0768b9483da6f0efda"
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "bytes": 222,
+      "sha256": "bf92b7d63f01041007b26c9e93c2d71c196ef48597112e28fd2406ff4dd22d96"
+    },
+    {
       "path": "docs/benchmarks/benchmark_browser.json",
       "bytes": 13161,
       "sha256": "9602f2772de1816b6b342a193e19b06ef873dc2fd4fb7b9ccf5302781e8ac52c"
@@ -138,6 +148,11 @@
       "path": "docs/benchmarks/benchmark_real.json",
       "bytes": 2509,
       "sha256": "d7a56f4b0196e33f1ae985f711a2dc8965de4f2d354fb130ff75bac813c3d3cc"
+    },
+    {
+      "path": "docs/brand/README.md",
+      "bytes": 783,
+      "sha256": "c35eb369b15a79b448dec1fc0048dbcf6d3cad586f6f3fb54e13a9862a236648"
     },
     {
       "path": "docs/charts/01-qa-status.svg",
@@ -388,6 +403,36 @@
       "path": "docs/qa/webkit-attempt.log",
       "bytes": 1482,
       "sha256": "e44028e23d9e924f282f468925aa24e16bba5980425d83564e93e027d1bcce27"
+    },
+    {
+      "path": "docs/reports/BENCHMARK.md",
+      "bytes": 4331,
+      "sha256": "2dc60a29f28ab5ae7136952dd162fd9cac8bf1c210ba3f0d639e18b306e2c2eb"
+    },
+    {
+      "path": "docs/reports/CLOSURE_REPORT.md",
+      "bytes": 4377,
+      "sha256": "a0c97bd67636dae8bff8c109e1c44809fb2e4a9b7f6f8c6a45c8408f3455f954"
+    },
+    {
+      "path": "docs/reports/ENGINEERING_REPORT.md",
+      "bytes": 7604,
+      "sha256": "28c7792c6577b757ebd5e6ed6c86d71b181c9361c7dad5faa5cf626b2bba6762"
+    },
+    {
+      "path": "docs/reports/PERFORMANCE.md",
+      "bytes": 3621,
+      "sha256": "e5d35630de65d6efc8ee31705e4cf4744a66b506829c3780de2eaae44ebf28e6"
+    },
+    {
+      "path": "docs/reports/QA_REPORT.md",
+      "bytes": 7390,
+      "sha256": "76e3844d814242cdee1801ec29faec3869bb03b391951ab2a24054e055b5ece6"
+    },
+    {
+      "path": "docs/reports/README.md",
+      "bytes": 447,
+      "sha256": "939d538fae76af524cba4f92cf5df795da27cacb941ca0b3e4fa49fc36148e4a"
     },
     {
       "path": "docs/screenshots/01-onboarding.png",
@@ -977,10 +1022,10 @@
       "sha256": "890e8fa2f3aa3f1966f949198b74a4cb9199ab735e6e3049ad9f772a8e62d905"
     }
   ],
-  "artifactCount": 188,
+  "artifactCount": 197,
   "package": {
     "path": "release/runa-pkpilot0025-v0.1.0.zip",
-    "bytes": 9086543,
-    "sha256": "dff9807a971b699d4fd104c87372142b258f133a4597168848ff51af525fcc39"
+    "bytes": 9104743,
+    "sha256": "321316a8b4fece0050de9a71dab83ac65e815770539ac42e933bd5066a769a14"
   }
 }
