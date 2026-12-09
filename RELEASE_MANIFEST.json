@@ -3,7 +3,7 @@
   "code": "PKPilot0025",
   "version": "0.1.0",
   "date": "2026-12-10",
-  "generatedAt": "2026-12-09T18:22:23.565Z",
+  "generatedAt": "2026-12-09T18:23:01.957Z",
   "commit": "6583767",
   "builtFrom": "6583767",
   "workingTreeDirty": true,
@@ -357,7 +357,7 @@
     {
       "path": "docs/qa/local-smoke.json",
       "bytes": 1086,
-      "sha256": "c0f96ee143286e1b33d54086a899e862d96eec193462dc39cf155268b122d069"
+      "sha256": "c21ac074597b24480c2e8680bfa510efc8a9a10df84a4acac5379c8865e08bb3"
     },
     {
       "path": "docs/qa/playwright-results.json",
@@ -980,7 +980,7 @@
   "artifactCount": 188,
   "package": {
     "path": "release/runa-pkpilot0025-v0.1.0.zip",
-    "bytes": 9086542,
-    "sha256": "0bc1ba45495f71482de45066c9b693777b9560d7aac10912d229aa537b399f80"
+    "bytes": 9086543,
+    "sha256": "dff9807a971b699d4fd104c87372142b258f133a4597168848ff51af525fcc39"
   }
 }
