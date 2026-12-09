@@ -1,0 +1,172 @@
+/*
+ * HD2Lab Design Tokens — Rúna (PKPilot0025)
+ * Source of the colour system: HyangDan2/ApplicationHub, css/style.css
+ * (commit e19d0a2a65605cb8b2f111a8816b65b68ec70044), which carries the
+ * current HD2Lab light/dark palette. Typography and the HD2Lab mark follow
+ * HyangDan2/HyangDan2.github.io (commit 9ae4fd942b54000d1a978d208b5abe973d32fbbe):
+ * Arial / Noto Sans KR for text, monospace for technical labels.
+ *
+ * Nothing in the application hard-codes a colour, spacing step or type size:
+ * components consume these custom properties only.
+ */
+:root {
+  color-scheme: dark;
+
+  --font-sans: Arial, 'Noto Sans KR', 'Malgun Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* 4/8px spacing scale */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Type scale */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --text-4xl: 46px;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.75;
+
+  /* Restrained geometry: no over-rounded cards */
+  --radius-1: 3px;
+  --radius-2: 5px;
+  --radius-3: 8px;
+  --radius-pill: 999px;
+
+  --header-h: 52px;
+  --control-h: 32px;
+  --control-h-lg: 40px;
+
+  --z-panel: 10;
+  --z-header: 30;
+  --z-overlay: 60;
+  --z-toast: 80;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+
+  /* Dark palette (HD2Lab official) */
+  --bg: #0b1020;
+  --bg-deep: #080c18;
+  --panel: #12192e;
+  --panel-soft: #1a2340;
+  --panel-raised: #16203a;
+  --ink: #eef2ff;
+  --body: #c3cce4;
+  --muted: #94a3c4;
+  --dim: #8fa0c0;
+  --line: #253154;
+  --line-strong: #344472;
+  --accent: #a78bfa;
+  --accent-hover: #8b6ce8;
+  --accent-soft: rgba(167, 139, 250, 0.14);
+  --accent-text: #c4b5fd;
+  --on-accent: #0b1020;
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --info: #67e8f9;
+  --info-soft: rgba(103, 232, 249, 0.12);
+  --focus: #c4b5fd;
+  --shadow-1: 0 1px 2px rgba(3, 6, 16, 0.5);
+  --shadow-2: 0 12px 32px rgba(3, 6, 16, 0.55);
+  --grid-line: rgba(167, 139, 250, 0.08);
+  --selection: rgba(167, 139, 250, 0.28);
+  --scroll-thumb: #2c3a60;
+  --scroll-thumb-hover: #3c4e7c;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fafafd;
+  --bg-deep: #f1eefb;
+  --panel: #ffffff;
+  --panel-soft: #f4f1fc;
+  --panel-raised: #f7f5fd;
+  --ink: #1d192b;
+  --body: #3f3a52;
+  --muted: #68627a;
+  --dim: #6f6880;
+  --line: #e8e4f2;
+  --line-strong: #d4cce8;
+  --accent: #8b6ce8;
+  --accent-hover: #7655d9;
+  --accent-soft: #f1ecfe;
+  --accent-text: #6b4cd6;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --ok-soft: #e8f7ee;
+  --warn: #a16207;
+  --warn-soft: #fdf5e0;
+  --danger: #b91c1c;
+  --danger-soft: #fdecec;
+  --info: #0e7490;
+  --info-soft: #e6f6fa;
+  --focus: #6b4cd6;
+  --shadow-1: 0 1px 2px rgba(29, 25, 43, 0.06);
+  --shadow-2: 0 16px 40px rgba(29, 25, 43, 0.12);
+  --grid-line: rgba(139, 108, 232, 0.08);
+  --selection: #e3dbfd;
+  --scroll-thumb: #d4cce8;
+  --scroll-thumb-hover: #b9aee0;
+}
+
+/* System mode resolves to the OS preference before first paint. */
+@media (prefers-color-scheme: light) {
+  :root[data-theme='system'] {
+    color-scheme: light;
+    --bg: #fafafd;
+    --bg-deep: #f1eefb;
+    --panel: #ffffff;
+    --panel-soft: #f4f1fc;
+    --panel-raised: #f7f5fd;
+    --ink: #1d192b;
+    --body: #3f3a52;
+    --muted: #68627a;
+    --dim: #6f6880;
+    --line: #e8e4f2;
+    --line-strong: #d4cce8;
+    --accent: #8b6ce8;
+    --accent-hover: #7655d9;
+    --accent-soft: #f1ecfe;
+    --accent-text: #6b4cd6;
+    --on-accent: #ffffff;
+    --ok: #15803d;
+    --ok-soft: #e8f7ee;
+    --warn: #a16207;
+    --warn-soft: #fdf5e0;
+    --danger: #b91c1c;
+    --danger-soft: #fdecec;
+    --info: #0e7490;
+    --info-soft: #e6f6fa;
+    --focus: #6b4cd6;
+    --shadow-1: 0 1px 2px rgba(29, 25, 43, 0.06);
+    --shadow-2: 0 16px 40px rgba(29, 25, 43, 0.12);
+    --grid-line: rgba(139, 108, 232, 0.08);
+    --selection: #e3dbfd;
+    --scroll-thumb: #d4cce8;
+    --scroll-thumb-hover: #b9aee0;
+  }
+}

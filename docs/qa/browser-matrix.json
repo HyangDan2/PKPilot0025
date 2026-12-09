@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-10T02:40:00+09:00",
+  "chromium": {
+    "status": "PASS",
+    "version": "158.0.8127.18 headless shell",
+    "tests": "18 agent + 12 quality + 7 visual (37 passed, 2 real-provider specs skipped by default)",
+    "viewports": ["1440x900", "390x844"],
+    "evidence": "docs/qa/playwright-results.json"
+  },
+  "firefox": {
+    "status": "BLOCKED",
+    "version": "playwright firefox-1495",
+    "reason": "XPCOMGlueLoad error for libmozgtk.so; the QA container has no GTK host libraries. Not a product failure, not counted as PASS.",
+    "evidence": "docs/qa/firefox-attempt.log"
+  },
+  "webkit": {
+    "status": "BLOCKED",
+    "version": "playwright webkit-2388 pw_run.sh",
+    "reason": "The expected WebKit revision for Playwright 1.56 is absent; browserContext.newPage: Target page, context or browser has been closed.",
+    "evidence": "docs/qa/webkit-attempt.log"
+  }
+}

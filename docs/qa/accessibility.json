@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-09T18:14:48.455Z",
+  "tool": "axe-core 4.11.0",
+  "standard": "WCAG 2.1 A/AA",
+  "pages": [
+    {
+      "page": "Landing",
+      "url": "http://127.0.0.1:4173/PKPilot0025/",
+      "violations": [],
+      "serious": 0,
+      "critical": 0,
+      "status": "PASS",
+      "at": "2026-12-09T18:14:36.737Z"
+    },
+    {
+      "page": "Application",
+      "url": "http://127.0.0.1:4173/PKPilot0025/app/",
+      "violations": [],
+      "serious": 0,
+      "critical": 0,
+      "status": "PASS",
+      "at": "2026-12-09T18:14:37.854Z"
+    },
+    {
+      "page": "Documentation",
+      "url": "http://127.0.0.1:4173/PKPilot0025/docs/",
+      "violations": [],
+      "serious": 0,
+      "critical": 0,
+      "status": "PASS",
+      "at": "2026-12-09T18:14:38.747Z"
+    },
+    {
+      "page": "Engineering dashboard",
+      "url": "http://127.0.0.1:4173/PKPilot0025/report/",
+      "violations": [],
+      "serious": 0,
+      "critical": 0,
+      "status": "PASS",
+      "at": "2026-12-09T18:14:39.610Z"
+    },
+    {
+      "page": "QA dashboard",
+      "url": "http://127.0.0.1:4173/PKPilot0025/qa/",
+      "violations": [],
+      "serious": 0,
+      "critical": 0,
+      "status": "PASS",
+      "at": "2026-12-09T18:14:40.539Z"
+    },
+    {
+      "page": "Benchmark dashboard",
+      "url": "http://127.0.0.1:4173/PKPilot0025/benchmark/",
+      "violations": [],
+      "serious": 0,
+      "critical": 0,
+      "status": "PASS",
+      "at": "2026-12-09T18:14:41.352Z"
+    }
+  ]
+}

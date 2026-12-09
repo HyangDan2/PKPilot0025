@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-09T17:36:35.851Z",
+  "provider": {
+    "baseUrl": "https://text.pollinations.ai/openai",
+    "model": "openai",
+    "tier": "anonymous free tier",
+    "credential": "none"
+  },
+  "disclaimer": "Both groups use the same public endpoint and model. The pure group has no tools. Latency includes the shared anonymous queue and is not a controlled laboratory measurement.",
+  "groups": {
+    "langgraph-agent": [
+      {
+        "taskId": "REAL-01",
+        "group": "langgraph-agent",
+        "status": "PASS",
+        "requiresTools": true,
+        "latencyMs": 49188,
+        "tokens": null,
+        "answer": "1484",
+        "toolCount": 0
+      },
+      {
+        "taskId": "REAL-02",
+        "group": "langgraph-agent",
+        "status": "PASS",
+        "requiresTools": true,
+        "latencyMs": 90291,
+        "tokens": null,
+        "answer": "2027-01-24",
+        "toolCount": 0
+      },
+      {
+        "taskId": "REAL-03",
+        "group": "langgraph-agent",
+        "status": "PASS",
+        "requiresTools": true,
+        "latencyMs": 93426,
+        "tokens": null,
+        "answer": "Created and read back notes/real.txt. It contains exactly:\n\nverified by a real model",
+        "toolCount": 2
+      }
+    ],
+    "pure-llm": [
+      {
+        "taskId": "REAL-01",
+        "group": "pure-llm",
+        "status": "PASS",
+        "requiresTools": false,
+        "ttftMs": 624,
+        "latencyMs": 626,
+        "tokens": 68,
+        "answer": "I can’t use a calculator tool here, but the exact result is **1,484**."
+      },
+      {
+        "taskId": "REAL-02",
+        "group": "pure-llm",
+        "status": "PASS",
+        "requiresTools": false,
+        "ttftMs": 493,
+        "latencyMs": 493,
+        "tokens": 60,
+        "answer": "2027-01-24"
+      },
+      {
+        "taskId": "REAL-03",
+        "group": "pure-llm",
+        "status": "FAIL",
+        "requiresTools": true,
+        "ttftMs": 534,
+        "latencyMs": 535,
+        "tokens": 84,
+        "answer": "I can’t access `workspace_write_file` or `workspace_read_file` in this environment, so I can’t create or verify the file.",
+        "note": "No tools available: the task is a capability gap, not a reasoning failure."
+      }
+    ]
+  },
+  "summary": {
+    "langgraph-agent": {
+      "tasks": 3,
+      "pass": 3
+    },
+    "pure-llm": {
+      "tasks": 3,
+      "pass": 2
+    },
+    "note": "REAL-03 is a tool-required task; the pure LLM cannot pass it because it has no workspace access."
+  }
+}

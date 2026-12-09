@@ -1,0 +1,967 @@
+{
+  "generatedAt": "2026-12-09T18:16:12.603Z",
+  "commit": "working-tree",
+  "modules": [
+    {
+      "path": "src/agent/chatModel.ts",
+      "lines": 515,
+      "purpose": "OpenAI-compatible BaseChatModel with SSE streaming, tool-call buffering, usage"
+    },
+    {
+      "path": "src/agent/errors.ts",
+      "lines": 172,
+      "purpose": "Error taxonomy, HTTP/fetch classification, mixed-content guard"
+    },
+    {
+      "path": "src/agent/graph.ts",
+      "lines": 364,
+      "purpose": "LangGraph StateGraph, conditional routing, tool node, approval breakpoint, iteration limit"
+    },
+    {
+      "path": "src/agent/http.ts",
+      "lines": 64,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/agent/prompt.ts",
+      "lines": 31,
+      "purpose": "System prompt and runtime context"
+    },
+    {
+      "path": "src/agent/provider.ts",
+      "lines": 214,
+      "purpose": "Model listing and streaming/tool capability probe"
+    },
+    {
+      "path": "src/agent/redact.ts",
+      "lines": 60,
+      "purpose": "Secret registry and redaction for logs/traces/exports"
+    },
+    {
+      "path": "src/agent/state.ts",
+      "lines": 73,
+      "purpose": "Annotation state channels and reducers"
+    },
+    {
+      "path": "src/app/App.tsx",
+      "lines": 754,
+      "purpose": "Application shell, settings, onboarding, sessions, file actions"
+    },
+    {
+      "path": "src/app/Approval.tsx",
+      "lines": 93,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/Chat.tsx",
+      "lines": 505,
+      "purpose": "Conversation, streaming, approvals, artifacts, composer"
+    },
+    {
+      "path": "src/app/format.ts",
+      "lines": 31,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/Header.tsx",
+      "lines": 128,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/Inspector.tsx",
+      "lines": 350,
+      "purpose": "Graph, timeline, tool trace, state, checkpoint views and export"
+    },
+    {
+      "path": "src/app/Onboarding.tsx",
+      "lines": 164,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/samples.ts",
+      "lines": 214,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/Samples.tsx",
+      "lines": 63,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/settings.ts",
+      "lines": 146,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/Settings.tsx",
+      "lines": 662,
+      "purpose": "Provider, models, runtime, tools, workspace, privacy settings"
+    },
+    {
+      "path": "src/app/Sidebar.tsx",
+      "lines": 317,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/Toasts.tsx",
+      "lines": 30,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/toolWorkspace.ts",
+      "lines": 37,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/Tutorial.tsx",
+      "lines": 105,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/useAgentRuntime.ts",
+      "lines": 139,
+      "purpose": "Runtime lifecycle, provider/key binding, load and recovery"
+    },
+    {
+      "path": "src/app/useWorkspaceLock.ts",
+      "lines": 46,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/brand/Logo.tsx",
+      "lines": 101,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/dashboard/Charts.tsx",
+      "lines": 203,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/dashboard/Dashboard.tsx",
+      "lines": 985,
+      "purpose": "Engineering, QA and benchmark dashboards"
+    },
+    {
+      "path": "src/docs/Docs.tsx",
+      "lines": 108,
+      "purpose": "Documentation site renderer"
+    },
+    {
+      "path": "src/i18n/I18nProvider.tsx",
+      "lines": 56,
+      "purpose": "UI strings"
+    },
+    {
+      "path": "src/i18n/index.ts",
+      "lines": 67,
+      "purpose": "EN/KO/JA dictionaries and interpolation"
+    },
+    {
+      "path": "src/landing/Landing.tsx",
+      "lines": 243,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/main-app.tsx",
+      "lines": 15,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/main-charts.tsx",
+      "lines": 181,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/main-dashboard.tsx",
+      "lines": 15,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/main-docs.tsx",
+      "lines": 14,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/main-landing.tsx",
+      "lines": 15,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/pwa.ts",
+      "lines": 53,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/runtime/controller.ts",
+      "lines": 572,
+      "purpose": "Run orchestration, events, metrics, checkpoints, approval, export trace"
+    },
+    {
+      "path": "src/storage/checkpointSaver.ts",
+      "lines": 273,
+      "purpose": "BaseCheckpointSaver over IndexedDB with contract-compliant writes"
+    },
+    {
+      "path": "src/storage/idb.ts",
+      "lines": 190,
+      "purpose": "IndexedDB schema and error mapping"
+    },
+    {
+      "path": "src/storage/workspaceStore.ts",
+      "lines": 522,
+      "purpose": "Workspace, sessions, files, ZIP export/import, storage estimate"
+    },
+    {
+      "path": "src/tools/calculator.ts",
+      "lines": 228,
+      "purpose": "Recursive-descent arithmetic parser (no eval)"
+    },
+    {
+      "path": "src/tools/chart.ts",
+      "lines": 283,
+      "purpose": "SVG chart renderer and artifact writer"
+    },
+    {
+      "path": "src/tools/csv.ts",
+      "lines": 227,
+      "purpose": "RFC4180-ish CSV parser and statistics"
+    },
+    {
+      "path": "src/tools/datetime.ts",
+      "lines": 190,
+      "purpose": "Date arithmetic and time-zone formatting via Intl"
+    },
+    {
+      "path": "src/tools/http.ts",
+      "lines": 164,
+      "purpose": "HTTP client with SSRF/private-host policy and approval reason"
+    },
+    {
+      "path": "src/tools/index.ts",
+      "lines": 49,
+      "purpose": "Registry of the 11 built-in tools"
+    },
+    {
+      "path": "src/tools/json.ts",
+      "lines": 151,
+      "purpose": "JSON validation, query, merge, flatten with proto-pollution guards"
+    },
+    {
+      "path": "src/tools/jsonSchema.ts",
+      "lines": 16,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/tools/text.ts",
+      "lines": 172,
+      "purpose": "Text operations with literal replacement"
+    },
+    {
+      "path": "src/tools/types.ts",
+      "lines": 104,
+      "purpose": "ToolDefinition contract, path validation, argument errors"
+    },
+    {
+      "path": "src/tools/workspace.ts",
+      "lines": 141,
+      "purpose": "Workspace file tools"
+    },
+    {
+      "path": "src/ui/Icons.tsx",
+      "lines": 72,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/ui/Markdown.tsx",
+      "lines": 139,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/ui/Modal.tsx",
+      "lines": 92,
+      "purpose": "Module"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "@langchain/core",
+      "version": "1.5.3",
+      "license": "MIT",
+      "role": "tooling"
+    },
+    {
+      "name": "@langchain/langgraph",
+      "version": "1.7.7",
+      "license": "MIT",
+      "role": "agent runtime"
+    },
+    {
+      "name": "@langchain/langgraph-checkpoint",
+      "version": "1.2.3",
+      "license": "MIT",
+      "role": "agent runtime"
+    },
+    {
+      "name": "dompurify",
+      "version": "^3.5.1",
+      "license": "(MPL-2.0 OR Apache-2.0)",
+      "role": "rendering"
+    },
+    {
+      "name": "fflate",
+      "version": "^0.8.4",
+      "license": "MIT",
+      "role": "ZIP"
+    },
+    {
+      "name": "highlight.js",
+      "version": "11.11.1",
+      "license": "BSD-3-Clause",
+      "role": "tooling"
+    },
+    {
+      "name": "marked",
+      "version": "16.4.2",
+      "license": "MIT",
+      "role": "rendering"
+    },
+    {
+      "name": "react",
+      "version": "19.2.0",
+      "license": "MIT",
+      "role": "UI"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.2.0",
+      "license": "MIT",
+      "role": "UI"
+    },
+    {
+      "name": "zod",
+      "version": "^4.6.7",
+      "license": "MIT",
+      "role": "schemas"
+    },
+    {
+      "name": "@axe-core/playwright",
+      "version": "4.11.0",
+      "license": "MPL-2.0",
+      "role": "E2E"
+    },
+    {
+      "name": "@playwright/test",
+      "version": "1.56.1",
+      "license": "Apache-2.0",
+      "role": "E2E"
+    },
+    {
+      "name": "@types/node",
+      "version": "22.18.12",
+      "license": "MIT",
+      "role": "tooling"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.2.2",
+      "license": "MIT",
+      "role": "tooling"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.2.2",
+      "license": "MIT",
+      "role": "tooling"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "5.1.0",
+      "license": "MIT",
+      "role": "tooling"
+    },
+    {
+      "name": "axe-core",
+      "version": "^4.11.0",
+      "license": "MPL-2.0",
+      "role": "tooling"
+    },
+    {
+      "name": "eslint",
+      "version": "9.39.1",
+      "license": "MIT",
+      "role": "lint"
+    },
+    {
+      "name": "fake-indexeddb",
+      "version": "6.2.4",
+      "license": "Apache-2.0",
+      "role": "tooling"
+    },
+    {
+      "name": "jsdom",
+      "version": "27.0.1",
+      "license": "MIT",
+      "role": "tooling"
+    },
+    {
+      "name": "mermaid",
+      "version": "^11.12.0",
+      "license": "MIT",
+      "role": "tooling"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "license": "Apache-2.0",
+      "role": "types"
+    },
+    {
+      "name": "typescript-eslint",
+      "version": "^8.75.0",
+      "license": "MIT",
+      "role": "lint"
+    },
+    {
+      "name": "vite",
+      "version": "^7.3.8",
+      "license": "MIT",
+      "role": "build"
+    },
+    {
+      "name": "vitest",
+      "version": "^3.2.7",
+      "license": "MIT",
+      "role": "tests"
+    }
+  ],
+  "brand": [
+    {
+      "id": "hd2lab-favicon-official.svg",
+      "name": "Official HD2Lab mark (unmodified)",
+      "path": "brand/hd2lab-favicon-official.svg",
+      "source": "HyangDan2/HyangDan2.github.io assets/favicon.svg @9ae4fd94",
+      "sha": "5bef6e8ebe6f54d1fb8b95db06bc67b7667bdc269784b33adc3404ecc02d7104"
+    },
+    {
+      "id": "hd2lab-logo-1254.png",
+      "name": "Official HD2Lab wordmark (unmodified)",
+      "path": "brand/hd2lab-logo-1254.png",
+      "source": "HyangDan2/HyangDan2.github.io assets/LOGO.png @9ae4fd94",
+      "sha": "593f8cd3501d7c06e420a6f7cb2f4310fb9ef5e128a0ceaba99896e81cc2c5e1"
+    },
+    {
+      "id": "hd2lab-apple-touch-official.png",
+      "name": "Official HD2Lab touch icon (unmodified)",
+      "path": "brand/hd2lab-apple-touch-official.png",
+      "source": "HyangDan2/HyangDan2.github.io assets/apple-touch-icon.png @9ae4fd94",
+      "sha": "89df25b739653018f452c4cbf7f14ba4f03a1dafd637548ec764d8ea397ab001"
+    },
+    {
+      "id": "runa-mark.svg",
+      "name": "Rúna mark, lavender on transparent",
+      "path": "brand/runa-mark.svg",
+      "source": "new vector work in this repository",
+      "sha": "2f29df20adb29ff8bcb0fc32305ff58868820afc96798b8a4769c855892112fb"
+    },
+    {
+      "id": "runa-mark-light.svg",
+      "name": "Rúna mark, light variant",
+      "path": "brand/runa-mark-light.svg",
+      "source": "new vector work in this repository",
+      "sha": "6a9ecb55a6c2328ee61f4611b61c7725892bb818c9d12a3cb633f8b54440f2e5"
+    },
+    {
+      "id": "runa-logo-dark.svg",
+      "name": "Rúna lockup, dark",
+      "path": "brand/runa-logo-dark.svg",
+      "source": "new vector work in this repository",
+      "sha": "70b7b37cfa94413bb6a349c1f8af5cb088d56ead6300c81fcf15cb5bbaecc4bf"
+    },
+    {
+      "id": "runa-logo-light.svg",
+      "name": "Rúna lockup, light",
+      "path": "brand/runa-logo-light.svg",
+      "source": "new vector work in this repository",
+      "sha": "2b3f33edfd07d061e0a9dda09e90872f8706e0a33a59ea17b651c32cc357934c"
+    },
+    {
+      "id": "og-image.png",
+      "name": "Open Graph card 1200×630",
+      "path": "brand/og-image.png",
+      "source": "rendered from HTML/vector sources",
+      "sha": "599fc67a4a3a1160dfdcd000040927041fe6e903bd1f27698b1c855d9a86e747"
+    },
+    {
+      "id": "readme-banner.png",
+      "name": "README banner 1280×320",
+      "path": "brand/readme-banner.png",
+      "source": "rendered from HTML/vector sources",
+      "sha": "b09e2ae40cc2930fb2cd820246165acd5a087c2e27ae0e06773f956af8f87928"
+    },
+    {
+      "id": "product-cover.png",
+      "name": "Product cover 1600×900",
+      "path": "brand/product-cover.png",
+      "source": "rendered from HTML/vector sources",
+      "sha": "5a21735e71c3dd4faf83de7500ebb8f4255cba5e21e4d2a73b96c9c48e1a7499"
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "01-onboarding",
+      "title": "Onboarding — privacy and provider setup",
+      "scenario": "first launch",
+      "viewport": "1440×900",
+      "path": "screenshots/01-onboarding.png"
+    },
+    {
+      "id": "02-desktop-main",
+      "title": "Desktop main — conversation after a tool run",
+      "scenario": "S05",
+      "viewport": "1440×900",
+      "path": "screenshots/02-desktop-main.png"
+    },
+    {
+      "id": "03-desktop-light",
+      "title": "Desktop light theme with Korean UI",
+      "scenario": "locale ko",
+      "viewport": "1440×900",
+      "path": "screenshots/03-desktop-light.png"
+    },
+    {
+      "id": "04-mobile-main",
+      "title": "Mobile main — drawers and composer",
+      "scenario": "390×844",
+      "viewport": "390×844",
+      "path": "screenshots/04-mobile-main.png"
+    },
+    {
+      "id": "05-runtime-inspector",
+      "title": "Runtime inspector — live graph",
+      "scenario": "after S05",
+      "viewport": "1440×900",
+      "path": "screenshots/05-runtime-inspector.png"
+    },
+    {
+      "id": "06-settings-provider",
+      "title": "Settings — AI provider",
+      "scenario": "BNA-03",
+      "viewport": "1440×900",
+      "path": "screenshots/06-settings-provider.png"
+    },
+    {
+      "id": "07-samples",
+      "title": "Sample library",
+      "scenario": "8 samples",
+      "viewport": "1440×900",
+      "path": "screenshots/07-samples.png"
+    },
+    {
+      "id": "08-approval",
+      "title": "Approval dialog for a sensitive action",
+      "scenario": "S17",
+      "viewport": "1440×900",
+      "path": "screenshots/08-approval.png"
+    },
+    {
+      "id": "09-chart-artifact",
+      "title": "Chart artifact rendered from a tool result",
+      "scenario": "S05",
+      "viewport": "1440×900",
+      "path": "screenshots/09-chart-artifact.png"
+    },
+    {
+      "id": "10-workspace-files",
+      "title": "Workspace explorer and files",
+      "scenario": "sample workspace",
+      "viewport": "1440×900",
+      "path": "screenshots/10-workspace-files.png"
+    },
+    {
+      "id": "11-engineering-dashboard",
+      "title": "Engineering report dashboard",
+      "scenario": "report/",
+      "viewport": "1440×900",
+      "path": "screenshots/11-engineering-dashboard.png"
+    },
+    {
+      "id": "12-qa-dashboard",
+      "title": "QA dashboard",
+      "scenario": "qa/",
+      "viewport": "1440×900",
+      "path": "screenshots/12-qa-dashboard.png"
+    },
+    {
+      "id": "13-benchmark-dashboard",
+      "title": "Benchmark dashboard",
+      "scenario": "benchmark/",
+      "viewport": "1440×900",
+      "path": "screenshots/13-benchmark-dashboard.png"
+    },
+    {
+      "id": "14-docs-site",
+      "title": "Documentation site",
+      "scenario": "docs/",
+      "viewport": "1440×900",
+      "path": "screenshots/14-docs-site.png"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "01-system-architecture",
+      "title": "System architecture",
+      "path": "diagrams/01-system-architecture.svg",
+      "source": "docs/diagrams/01-system-architecture.mmd"
+    },
+    {
+      "id": "02-module-dependencies",
+      "title": "Module dependencies",
+      "path": "diagrams/02-module-dependencies.svg",
+      "source": "docs/diagrams/02-module-dependencies.mmd"
+    },
+    {
+      "id": "03-state-transition",
+      "title": "LangGraph state transition",
+      "path": "diagrams/03-state-transition.svg",
+      "source": "docs/diagrams/03-state-transition.mmd"
+    },
+    {
+      "id": "04-execution-sequence",
+      "title": "Agent execution sequence",
+      "path": "diagrams/04-execution-sequence.svg",
+      "source": "docs/diagrams/04-execution-sequence.mmd"
+    },
+    {
+      "id": "05-provider-communication",
+      "title": "Provider communication",
+      "path": "diagrams/05-provider-communication.svg",
+      "source": "docs/diagrams/05-provider-communication.mmd"
+    },
+    {
+      "id": "06-tool-calling-sequence",
+      "title": "Tool-calling sequence",
+      "path": "diagrams/06-tool-calling-sequence.svg",
+      "source": "docs/diagrams/06-tool-calling-sequence.mmd"
+    },
+    {
+      "id": "07-workspace-erd",
+      "title": "Workspace / IndexedDB entity relationship",
+      "path": "diagrams/07-workspace-erd.svg",
+      "source": "docs/diagrams/07-workspace-erd.mmd"
+    },
+    {
+      "id": "08-checkpoint-recovery",
+      "title": "Checkpoint persistence and recovery",
+      "path": "diagrams/08-checkpoint-recovery.svg",
+      "source": "docs/diagrams/08-checkpoint-recovery.mmd"
+    },
+    {
+      "id": "09-security-boundary",
+      "title": "Security boundary",
+      "path": "diagrams/09-security-boundary.svg",
+      "source": "docs/diagrams/09-security-boundary.mmd"
+    },
+    {
+      "id": "10-cicd-pipeline",
+      "title": "CI/CD deployment pipeline",
+      "path": "diagrams/10-cicd-pipeline.svg",
+      "source": "docs/diagrams/10-cicd-pipeline.mmd"
+    }
+  ],
+  "charts": [
+    {
+      "id": "01-qa-status",
+      "title": "QA status distribution",
+      "path": "charts/01-qa-status.svg",
+      "source": "src/data/*.json"
+    },
+    {
+      "id": "02-qa-areas",
+      "title": "Checks by area",
+      "path": "charts/02-qa-areas.svg",
+      "source": "src/data/*.json"
+    },
+    {
+      "id": "03-scenario-duration",
+      "title": "E2E scenario duration",
+      "path": "charts/03-scenario-duration.svg",
+      "source": "src/data/*.json"
+    },
+    {
+      "id": "04-bundle-size",
+      "title": "Bundle size by chunk",
+      "path": "charts/04-bundle-size.svg",
+      "source": "src/data/*.json"
+    },
+    {
+      "id": "05-latency",
+      "title": "Latency P50 / P95",
+      "path": "charts/05-latency.svg",
+      "source": "src/data/*.json"
+    },
+    {
+      "id": "06-benchmark-categories",
+      "title": "Fixture benchmark success by category",
+      "path": "charts/06-benchmark-categories.svg",
+      "source": "src/data/*.json"
+    },
+    {
+      "id": "07-real-vs-agent",
+      "title": "Real model: agent vs pure LLM",
+      "path": "charts/07-real-vs-agent.svg",
+      "source": "src/data/*.json"
+    },
+    {
+      "id": "08-tool-usage",
+      "title": "Tool latency distribution",
+      "path": "charts/08-tool-usage.svg",
+      "source": "src/data/*.json"
+    },
+    {
+      "id": "09-visual-matrix",
+      "title": "Visual matrix coverage",
+      "path": "charts/09-visual-matrix.svg",
+      "source": "src/data/*.json"
+    },
+    {
+      "id": "10-checkpoint",
+      "title": "Checkpoint and load timings",
+      "path": "charts/10-checkpoint.svg",
+      "source": "src/data/*.json"
+    }
+  ],
+  "files": [
+    {
+      "id": "EV-STATIC-01",
+      "label": "TypeScript strict typecheck",
+      "path": "docs/qa/static-analysis.json",
+      "kind": "qa-evidence",
+      "requirement": "QA-01"
+    },
+    {
+      "id": "EV-UNIT",
+      "label": "Unit and integration tests",
+      "path": "docs/qa/vitest-results.json",
+      "kind": "qa-evidence",
+      "requirement": "QA-02"
+    },
+    {
+      "id": "EV-E2E",
+      "label": "Playwright E2E on the production build",
+      "path": "docs/qa/playwright-results.json",
+      "kind": "qa-evidence",
+      "requirement": "QA-03"
+    },
+    {
+      "id": "EV-BNA-01",
+      "label": "Official LangGraph.js in Vite + React + TypeScript",
+      "path": "docs/qa/bna-01-browser-compatibility.json",
+      "kind": "qa-evidence",
+      "requirement": "BNA-01"
+    },
+    {
+      "id": "EV-QA-04-FIREFOX",
+      "label": "Firefox E2E",
+      "path": "docs/qa/browser-matrix.json",
+      "kind": "qa-evidence",
+      "requirement": "QA-04"
+    },
+    {
+      "id": "EV-QA-05",
+      "label": "Real provider tool calling",
+      "path": "docs/qa/real-llm.json",
+      "kind": "qa-evidence",
+      "requirement": "QA-05"
+    },
+    {
+      "id": "EV-QA-06",
+      "label": "Fixture benchmark and browser metrics",
+      "path": "docs/benchmarks/benchmark_browser.json",
+      "kind": "qa-evidence",
+      "requirement": "QA-06"
+    },
+    {
+      "id": "EV-QA-07",
+      "label": "GitHub Pages deployment and live smoke",
+      "path": "docs/qa/local-smoke.json",
+      "kind": "qa-evidence",
+      "requirement": "QA-07"
+    },
+    {
+      "id": "EV-A11Y-01",
+      "label": "WCAG 2.1 AA automated checks",
+      "path": "docs/qa/a11y-application.json",
+      "kind": "qa-evidence",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-01-system-architecture",
+      "label": "System architecture",
+      "path": "docs/diagrams/01-system-architecture.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-02-module-dependencies",
+      "label": "Module dependencies",
+      "path": "docs/diagrams/02-module-dependencies.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-03-state-transition",
+      "label": "LangGraph state transition",
+      "path": "docs/diagrams/03-state-transition.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-04-execution-sequence",
+      "label": "Agent execution sequence",
+      "path": "docs/diagrams/04-execution-sequence.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-05-provider-communication",
+      "label": "Provider communication",
+      "path": "docs/diagrams/05-provider-communication.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-06-tool-calling-sequence",
+      "label": "Tool-calling sequence",
+      "path": "docs/diagrams/06-tool-calling-sequence.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-07-workspace-erd",
+      "label": "Workspace / IndexedDB entity relationship",
+      "path": "docs/diagrams/07-workspace-erd.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-08-checkpoint-recovery",
+      "label": "Checkpoint persistence and recovery",
+      "path": "docs/diagrams/08-checkpoint-recovery.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-09-security-boundary",
+      "label": "Security boundary",
+      "path": "docs/diagrams/09-security-boundary.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "DG-10-cicd-pipeline",
+      "label": "CI/CD deployment pipeline",
+      "path": "docs/diagrams/10-cicd-pipeline.svg",
+      "kind": "diagram",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-01-onboarding",
+      "label": "Onboarding — privacy and provider setup",
+      "path": "docs/screenshots/01-onboarding.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-02-desktop-main",
+      "label": "Desktop main — conversation after a tool run",
+      "path": "docs/screenshots/02-desktop-main.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-03-desktop-light",
+      "label": "Desktop light theme with Korean UI",
+      "path": "docs/screenshots/03-desktop-light.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-04-mobile-main",
+      "label": "Mobile main — drawers and composer",
+      "path": "docs/screenshots/04-mobile-main.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-05-runtime-inspector",
+      "label": "Runtime inspector — live graph",
+      "path": "docs/screenshots/05-runtime-inspector.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-06-settings-provider",
+      "label": "Settings — AI provider",
+      "path": "docs/screenshots/06-settings-provider.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-07-samples",
+      "label": "Sample library",
+      "path": "docs/screenshots/07-samples.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-08-approval",
+      "label": "Approval dialog for a sensitive action",
+      "path": "docs/screenshots/08-approval.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-09-chart-artifact",
+      "label": "Chart artifact rendered from a tool result",
+      "path": "docs/screenshots/09-chart-artifact.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-10-workspace-files",
+      "label": "Workspace explorer and files",
+      "path": "docs/screenshots/10-workspace-files.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-11-engineering-dashboard",
+      "label": "Engineering report dashboard",
+      "path": "docs/screenshots/11-engineering-dashboard.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-12-qa-dashboard",
+      "label": "QA dashboard",
+      "path": "docs/screenshots/12-qa-dashboard.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-13-benchmark-dashboard",
+      "label": "Benchmark dashboard",
+      "path": "docs/screenshots/13-benchmark-dashboard.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    },
+    {
+      "id": "SS-14-docs-site",
+      "label": "Documentation site",
+      "path": "docs/screenshots/14-docs-site.png",
+      "kind": "screenshot",
+      "requirement": "BNA-06"
+    }
+  ]
+}

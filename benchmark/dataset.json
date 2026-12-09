@@ -1,0 +1,258 @@
+[
+  {
+    "id": "B01",
+    "category": "arithmetic",
+    "prompt": "[[B01]] Compute (1280 * 1.15) with the calculator.",
+    "plan": [{ "name": "calculator", "args": { "expression": "(1280 * 1.15)" } }],
+    "answer": "B01 result: 1472",
+    "expect": "1472"
+  },
+  {
+    "id": "B02",
+    "category": "arithmetic",
+    "prompt": "[[B02]] Compute sqrt(144) + 12.",
+    "plan": [{ "name": "calculator", "args": { "expression": "sqrt(144) + 12" } }],
+    "answer": "B02 result: 24",
+    "expect": "24"
+  },
+  {
+    "id": "B03",
+    "category": "arithmetic",
+    "prompt": "[[B03]] Compute 2 ^ 10.",
+    "plan": [{ "name": "calculator", "args": { "expression": "2 ^ 10" } }],
+    "answer": "B03 result: 1024",
+    "expect": "1024"
+  },
+  {
+    "id": "B04",
+    "category": "arithmetic",
+    "prompt": "[[B04]] Compute max(3, 9) * min(2, 5).",
+    "plan": [{ "name": "calculator", "args": { "expression": "max(3, 9) * min(2, 5)" } }],
+    "answer": "B04 result: 18",
+    "expect": "18"
+  },
+  {
+    "id": "B05",
+    "category": "arithmetic",
+    "prompt": "[[B05]] Compute (17 % 5) + 3.",
+    "plan": [{ "name": "calculator", "args": { "expression": "(17 % 5) + 3" } }],
+    "answer": "B05 result: 5",
+    "expect": "5"
+  },
+  {
+    "id": "B06",
+    "category": "datetime",
+    "prompt": "[[B06]] What is 45 days after 2026-12-10?",
+    "plan": [{ "name": "datetime", "args": { "operation": "add", "date": "2026-12-10", "amount": 45, "unit": "days", "timeZone": "Asia/Seoul" } }],
+    "answer": "B06 result: 2027-01-24",
+    "expect": "2027-01-24"
+  },
+  {
+    "id": "B07",
+    "category": "datetime",
+    "prompt": "[[B07]] Days between 2026-01-01 and 2026-12-31.",
+    "plan": [{ "name": "datetime", "args": { "operation": "diff", "date": "2026-01-01", "to": "2026-12-31", "unit": "days" } }],
+    "answer": "B07 result: 364",
+    "expect": "364"
+  },
+  {
+    "id": "B08",
+    "category": "datetime",
+    "prompt": "[[B08]] Show 2026-12-10T09:30:00Z in Asia/Seoul.",
+    "plan": [{ "name": "datetime", "args": { "operation": "format", "date": "2026-12-10T09:30:00Z", "timeZone": "Asia/Seoul" } }],
+    "answer": "B08 result: 2026-12-10",
+    "expect": "2026-12-10"
+  },
+  {
+    "id": "B09",
+    "category": "text",
+    "prompt": "[[B09]] Uppercase rúna.",
+    "plan": [{ "name": "text_process", "args": { "operation": "upper", "text": "rúna" } }],
+    "answer": "B09 result: RÚNA",
+    "expect": "RÚNA"
+  },
+  {
+    "id": "B10",
+    "category": "text",
+    "prompt": "[[B10]] Count characters in 가나다라.",
+    "plan": [{ "name": "text_process", "args": { "operation": "length", "text": "가나다라" } }],
+    "answer": "B10 result: 4",
+    "expect": "4"
+  },
+  {
+    "id": "B11",
+    "category": "text",
+    "prompt": "[[B11]] Slugify \"Hello LangGraph World\".",
+    "plan": [{ "name": "text_process", "args": { "operation": "slugify", "text": "Hello LangGraph World" } }],
+    "answer": "B11 result: hello-langgraph-world",
+    "expect": "hello-langgraph-world"
+  },
+  {
+    "id": "B12",
+    "category": "text",
+    "prompt": "[[B12]] Replace dots with dashes in a.b.c.",
+    "plan": [{ "name": "text_process", "args": { "operation": "replace", "text": "a.b.c", "arg": ".", "arg2": "-" } }],
+    "answer": "B12 result: a-b-c",
+    "expect": "a-b-c"
+  },
+  {
+    "id": "B13",
+    "category": "json",
+    "prompt": "[[B13]] Validate {\"a\":1}.",
+    "plan": [{ "name": "json_process", "args": { "operation": "validate", "json": "{\"a\":1}" } }],
+    "answer": "B13 result: valid JSON",
+    "expect": "valid"
+  },
+  {
+    "id": "B14",
+    "category": "json",
+    "prompt": "[[B14]] Read items.0.name.",
+    "plan": [{ "name": "json_process", "args": { "operation": "get", "json": "{\"items\":[{\"name\":\"first\"},{\"name\":\"second\"}]}", "path": "items.0.name" } }],
+    "answer": "B14 result: first",
+    "expect": "first"
+  },
+  {
+    "id": "B15",
+    "category": "json",
+    "prompt": "[[B15]] Merge {\"a\":1} and {\"b\":2}.",
+    "plan": [{ "name": "json_process", "args": { "operation": "merge", "json": "{\"a\":1}", "json2": "{\"b\":2}" } }],
+    "answer": "B15 result: merged 2 keys",
+    "expect": "merged"
+  },
+  {
+    "id": "B16",
+    "category": "csv",
+    "prompt": "[[B16]] Describe a CSV with 1, 2, 3.",
+    "plan": [{ "name": "csv_analyze", "args": { "csv": "x\n1\n2\n3", "operation": "describe" } }],
+    "answer": "B16 result: mean 2",
+    "expect": "mean 2"
+  },
+  {
+    "id": "B17",
+    "category": "csv",
+    "prompt": "[[B17]] Show the first rows of a two-row CSV.",
+    "plan": [{ "name": "csv_analyze", "args": { "csv": "a,b\n1,2\n3,4", "operation": "head", "limit": 5 } }],
+    "answer": "B17 result: 2 rows",
+    "expect": "2 rows"
+  },
+  {
+    "id": "B18",
+    "category": "csv",
+    "prompt": "[[B18]] Count unique values in column g.",
+    "plan": [{ "name": "csv_analyze", "args": { "csv": "g\nx\ny\nx", "operation": "unique", "column": "g" } }],
+    "answer": "B18 result: x appears twice",
+    "expect": "x appears twice"
+  },
+  {
+    "id": "B19",
+    "category": "csv",
+    "prompt": "[[B19]] Sum v grouped by g.",
+    "plan": [{ "name": "csv_analyze", "args": { "csv": "g,v\nx,1\nx,2\ny,5", "operation": "group_by", "groupBy": "g", "valueColumn": "v", "aggregate": "sum" } }],
+    "answer": "B19 result: y 5",
+    "expect": "y 5"
+  },
+  {
+    "id": "B20",
+    "category": "workspace",
+    "prompt": "[[B20]] Write notes/bench.txt with the word fixture.",
+    "plan": [{ "name": "workspace_write_file", "args": { "path": "notes/bench.txt", "content": "fixture line\n" } }],
+    "answer": "B20 result: created notes/bench.txt",
+    "expect": "created notes/bench.txt"
+  },
+  {
+    "id": "B21",
+    "category": "workspace",
+    "prompt": "[[B21]] Read notes/bench.txt.",
+    "plan": [{ "name": "workspace_read_file", "args": { "path": "notes/bench.txt" } }],
+    "answer": "B21 result: fixture line",
+    "expect": "fixture line"
+  },
+  {
+    "id": "B22",
+    "category": "workspace",
+    "prompt": "[[B22]] List workspace files.",
+    "plan": [{ "name": "workspace_list_files", "args": {} }],
+    "answer": "B22 result: bench.txt listed",
+    "expect": "bench.txt"
+  },
+  {
+    "id": "B23",
+    "category": "workspace",
+    "prompt": "[[B23]] Search the workspace for fixture.",
+    "plan": [{ "name": "workspace_search", "args": { "query": "fixture" } }],
+    "answer": "B23 result: notes/bench.txt",
+    "expect": "notes/bench.txt"
+  },
+  {
+    "id": "B24",
+    "category": "chart",
+    "prompt": "[[B24]] Chart monthly units as bars.",
+    "plan": [{ "name": "create_chart", "args": { "type": "bar", "title": "Monthly units", "categories": ["Jan", "Feb", "Mar"], "series": [{ "name": "Units", "values": [120, 98, 143] }] } }],
+    "answer": "B24 result: chart saved",
+    "expect": "chart saved"
+  },
+  {
+    "id": "B25",
+    "category": "chart",
+    "prompt": "[[B25]] Chart the mix as a pie.",
+    "plan": [{ "name": "create_chart", "args": { "type": "pie", "title": "Mix", "categories": ["A", "B", "C"], "series": [{ "name": "Share", "values": [50, 30, 20] }] } }],
+    "answer": "B25 result: chart saved",
+    "expect": "chart saved"
+  },
+  {
+    "id": "B26",
+    "category": "multi-tool",
+    "prompt": "[[B26]] Compute 144/12 and 45 days after 2026-12-10.",
+    "plan": [
+      { "name": "calculator", "args": { "expression": "144 / 12" } },
+      { "name": "datetime", "args": { "operation": "add", "date": "2026-12-10", "amount": 45, "unit": "days", "timeZone": "Asia/Seoul" } }
+    ],
+    "answer": "B26 result: 12 and 2027-01-24",
+    "expect": "2027-01-24"
+  },
+  {
+    "id": "B27",
+    "category": "multi-tool",
+    "prompt": "[[B27]] Write and read notes/roundtrip.txt.",
+    "plan": [
+      { "name": "workspace_write_file", "args": { "path": "notes/roundtrip.txt", "content": "roundtrip ok\n" } },
+      { "name": "workspace_read_file", "args": { "path": "notes/roundtrip.txt" } }
+    ],
+    "answer": "B27 result: roundtrip ok",
+    "expect": "roundtrip ok"
+  },
+  {
+    "id": "B28",
+    "category": "multi-tool",
+    "prompt": "[[B28]] Validate JSON then uppercase valid.",
+    "plan": [
+      { "name": "json_process", "args": { "operation": "validate", "json": "{\"ok\":true}" } },
+      { "name": "text_process", "args": { "operation": "upper", "text": "valid" } }
+    ],
+    "answer": "B28 result: VALID",
+    "expect": "VALID"
+  },
+  {
+    "id": "B29",
+    "category": "multi-tool",
+    "prompt": "[[B29]] Read data/one.csv and describe it.",
+    "plan": [
+      { "name": "workspace_write_file", "args": { "path": "data/one.csv", "content": "v\n4\n6\n" } },
+      { "name": "workspace_read_file", "args": { "path": "data/one.csv" } },
+      { "name": "csv_analyze", "args": { "csv": "v\n4\n6", "operation": "describe" } }
+    ],
+    "answer": "B29 result: mean 5",
+    "expect": "mean 5"
+  },
+  {
+    "id": "B30",
+    "category": "text",
+    "prompt": "[[B30]] Count words in three words here and list JSON keys.",
+    "plan": [
+      { "name": "text_process", "args": { "operation": "word_count", "text": "three words here" } },
+      { "name": "json_process", "args": { "operation": "keys", "json": "{\"a\":1,\"b\":2,\"c\":3}" } }
+    ],
+    "answer": "B30 result: 3 words, 3 keys",
+    "expect": "3 keys"
+  }
+]

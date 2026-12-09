@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-09T18:16:16.956Z",
+  "source": "dist/charts/ (React SVG renderer)",
+  "charts": [
+    {
+      "id": "01-qa-status",
+      "ok": true,
+      "bytes": 1045,
+      "path": "docs/charts/01-qa-status.svg"
+    },
+    {
+      "id": "02-qa-areas",
+      "ok": true,
+      "bytes": 5692,
+      "path": "docs/charts/02-qa-areas.svg"
+    },
+    {
+      "id": "03-task-latency",
+      "ok": true,
+      "bytes": 4096,
+      "path": "docs/charts/03-task-latency.svg"
+    },
+    {
+      "id": "04-bundle-size",
+      "ok": true,
+      "bytes": 5227,
+      "path": "docs/charts/04-bundle-size.svg"
+    },
+    {
+      "id": "05-latency",
+      "ok": true,
+      "bytes": 2333,
+      "path": "docs/charts/05-latency.svg"
+    },
+    {
+      "id": "06-benchmark-categories",
+      "ok": true,
+      "bytes": 3022,
+      "path": "docs/charts/06-benchmark-categories.svg"
+    },
+    {
+      "id": "07-real-vs-agent",
+      "ok": true,
+      "bytes": 1338,
+      "path": "docs/charts/07-real-vs-agent.svg"
+    },
+    {
+      "id": "08-tool-latency",
+      "ok": true,
+      "bytes": 4535,
+      "path": "docs/charts/08-tool-latency.svg"
+    },
+    {
+      "id": "09-visual-matrix",
+      "ok": true,
+      "bytes": 3485,
+      "path": "docs/charts/09-visual-matrix.svg"
+    },
+    {
+      "id": "10-startup-checkpoint",
+      "ok": true,
+      "bytes": 1996,
+      "path": "docs/charts/10-startup-checkpoint.svg"
+    }
+  ]
+}

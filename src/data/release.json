@@ -1,0 +1,16 @@
+{
+  "product": "Rúna",
+  "code": "PKPilot0025",
+  "version": "0.1.0",
+  "date": "2026-12-10",
+  "commit": "working-tree",
+  "status": "local release candidate — remote publication pending",
+  "initials": "R",
+  "tagline": "Browser-Native AI Agent",
+  "repository": "https://github.com/HyangDan2/PKPilot0025",
+  "appUrl": "https://hyangdan2.github.io/PKPilot0025/app/",
+  "reportUrl": "https://hyangdan2.github.io/PKPilot0025/report/",
+  "qaUrl": "https://hyangdan2.github.io/PKPilot0025/qa/",
+  "benchmarkUrl": "https://hyangdan2.github.io/PKPilot0025/benchmark/",
+  "docsUrl": "https://hyangdan2.github.io/PKPilot0025/docs/"
+}

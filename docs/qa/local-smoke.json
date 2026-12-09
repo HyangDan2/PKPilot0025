@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-09T16:06:48.775Z",
+  "base": "/PKPilot0025/",
+  "results": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "Rúna — Browser-Native AI Agent | HD2Lab",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "route": "/app/",
+      "status": 200,
+      "title": "Rúna — Browser-Native AI Agent",
+      "errors": []
+    },
+    {
+      "route": "/docs/",
+      "status": 200,
+      "title": "Rúna — Documentation | HD2Lab",
+      "errors": []
+    },
+    {
+      "route": "/report/",
+      "status": 200,
+      "title": "Rúna — Engineering | HD2Lab",
+      "errors": []
+    },
+    {
+      "route": "/qa/",
+      "status": 200,
+      "title": "Rúna — QA | HD2Lab",
+      "errors": []
+    },
+    {
+      "route": "/benchmark/",
+      "status": 200,
+      "title": "Rúna — Benchmark | HD2Lab",
+      "errors": []
+    },
+    {
+      "route": "/does-not-exist",
+      "status": 404,
+      "title": "Page not found — Rúna",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ]
+}

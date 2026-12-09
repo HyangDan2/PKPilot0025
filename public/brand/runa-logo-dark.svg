@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80">
+  <g transform="translate(6,8)"><path d="M32 4.5 54 17.25v29.5L32 59.5 10 46.75v-29.5Z" fill="none" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="2.4"/><path d="M24.5 45.5V18.5h11.2l6.3 6.3v6.4l-6.3 6.3H24.5M36.4 37.5l7.6 8" fill="none" stroke="#A78BFA" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/></g>
+  <text x="82" y="42" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700" letter-spacing="-1" fill="#EEF2FF">Rúna</text>
+  <text x="83" y="60" font-family="monospace" font-size="9" letter-spacing="3.2" fill="#94A3C4">HD2LAB</text>
+</svg>

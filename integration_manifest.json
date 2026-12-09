@@ -1,0 +1,46 @@
+{
+  "product": "Rúna",
+  "code": "PKPilot0025",
+  "version": "0.1.0",
+  "basePath": "/PKPilot0025/",
+  "stack": {
+    "runtime": "1.7.7",
+    "core": "1.5.3",
+    "checkpointer": "1.2.3",
+    "react": "19.2.0",
+    "vite": "^7.3.8",
+    "zod": "^4.6.7",
+    "storage": "IndexedDB (database \"runa\", version 1)",
+    "provider": "OpenAI-compatible /chat/completions, SSE"
+  },
+  "routes": [
+    "/PKPilot0025/",
+    "/PKPilot0025/app/",
+    "/PKPilot0025/docs/",
+    "/PKPilot0025/report/",
+    "/PKPilot0025/qa/",
+    "/PKPilot0025/benchmark/"
+  ],
+  "branding": {
+    "hd2labMark": "public/brand/hd2lab-favicon-official.svg (official, unmodified)",
+    "hd2labSource": "HyangDan2/HyangDan2.github.io @9ae4fd942b54000d1a978d208b5abe973d32fbbe",
+    "tokensSource": "HyangDan2/ApplicationHub css/style.css @e19d0a2a65605cb8b2f111a8816b65b68ec70044",
+    "runaMark": "public/brand/runa-mark.svg (original)",
+    "contact": "hyperdimensionaldesignlab@gmail.com"
+  },
+  "limits": {
+    "maxUploadBytes": 5242880,
+    "maxImportFiles": 500,
+    "maxImportBytes": 52428800,
+    "traceEvents": 400
+  },
+  "evidence": {
+    "qa": "docs/qa/",
+    "benchmarks": "docs/benchmarks/",
+    "diagrams": "docs/diagrams/",
+    "screenshots": "docs/screenshots/",
+    "charts": "docs/charts/"
+  },
+  "releaseManifest": "RELEASE_MANIFEST.json",
+  "generatedAt": "2026-12-09T18:16:51.394Z"
+}

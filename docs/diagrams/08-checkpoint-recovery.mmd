@@ -1,0 +1,17 @@
+flowchart TD
+  A["Graph step completes"] --> B["put(checkpoint, metadata)"]
+  B --> C["putWrites(pending writes)"]
+  C --> D{"next task?"}
+  D -- yes --> E["run next node"]
+  D -- no --> F["END · status completed"]
+  X["Tab closed / reload"] --> Y["getState(thread)"]
+  Y --> Z{"checkpoint exists?"}
+  Z -- no --> N["new empty session"]
+  Z -- yes --> R["restore messages + channels · replay delta writes"]
+  R --> S{"next non-empty?"}
+  S -- yes --> T["status interrupted · show Resume"]
+  T --> U["resume: streamEvents(null)"]
+  U --> V["completed tool writes are reused · tool is not executed twice"]
+  S -- no --> W["show restored conversation"]
+  Y --> C1{"decode fails?"}
+  C1 -- yes --> C2["checkpoint_corrupt · offer new session"]

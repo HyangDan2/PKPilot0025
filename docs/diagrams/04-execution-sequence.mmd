@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant UI as React UI
+  participant RT as AgentRuntime
+  participant G as LangGraph
+  participant M as Provider
+  participant T as Tool
+  participant DB as IndexedDB
+  U->>UI: prompt
+  UI->>RT: send(text)
+  RT->>G: streamEvents(input, config)
+  G->>DB: checkpoint (input)
+  G->>M: POST /chat/completions (stream)
+  M-->>G: SSE token deltas
+  G-->>RT: on_chat_model_stream
+  RT-->>UI: streamingText (rAF batched)
+  M-->>G: finish_reason = tool_calls
+  G->>G: validate args + permission
+  G->>T: execute(args)
+  T->>DB: read/write workspace
+  T-->>G: ToolMessage + trace
+  G->>DB: checkpoint + pending writes
+  G->>M: messages incl. tool result
+  M-->>G: final answer stream
+  G->>DB: checkpoint (END)
+  G-->>RT: on_chain_end
+  RT-->>UI: messages · metrics · checkpoint

@@ -1,0 +1,20 @@
+flowchart TB
+  APP["src/app · shell · chat · inspector · settings"]
+  DASH["src/dashboard · engineering · QA · benchmark"]
+  DOCS["src/docs · documentation site"]
+  RT["src/runtime · controller"]
+  AG["src/agent · graph · model · provider · errors · prompt"]
+  TL["src/tools · 11 tools · policy · schemas"]
+  ST["src/storage · idb · workspace · checkpointer"]
+  UI["src/ui · src/brand · src/i18n · src/styles"]
+  APP --> RT
+  APP --> ST
+  APP --> UI
+  DASH --> UI
+  DOCS --> UI
+  RT --> AG
+  RT --> TL
+  RT --> ST
+  AG --> TL
+  TL --> ST
+  AG --> UI

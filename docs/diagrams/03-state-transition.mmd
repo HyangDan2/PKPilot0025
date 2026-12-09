@@ -1,0 +1,15 @@
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Running: user sends
+  Running --> AwaitingApproval: pendingApprovals
+  AwaitingApproval --> Running: approve / deny
+  Running --> Completed: END
+  Running --> Interrupted: tab closed / reload with pending node
+  Interrupted --> Running: resume
+  Running --> Cancelled: stop
+  Running --> Failed: provider / graph error
+  Running --> MaxIterations: iteration cap
+  Completed --> Idle
+  Cancelled --> Idle
+  Failed --> Idle
+  MaxIterations --> Idle

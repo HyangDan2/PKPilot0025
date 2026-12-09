@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-12-09T18:16:12.086Z",
+  "durationMs": 38937,
+  "environment": {
+    "node": "v22.14.0",
+    "platform": "linux",
+    "cwd": "/workspace/repos/PKPilot0025"
+  },
+  "results": [
+    {
+      "id": "STATIC-01",
+      "name": "TypeScript strict typecheck",
+      "status": "PASS",
+      "detail": "0 errors",
+      "durationMs": 12550
+    },
+    {
+      "id": "STATIC-02",
+      "name": "ESLint (typescript-eslint, no-eval)",
+      "status": "PASS",
+      "detail": "0 errors, 0 warnings across 94 files",
+      "durationMs": 7697
+    },
+    {
+      "id": "STATIC-03",
+      "name": "Runtime dependency audit (--omit=dev)",
+      "status": "PASS",
+      "detail": "{\"info\":0,\"low\":0,\"moderate\":0,\"high\":0,\"critical\":0,\"total\":0}",
+      "durationMs": 2258
+    },
+    {
+      "id": "STATIC-03-DEV",
+      "name": "Full dependency audit (dev tooling, informational)",
+      "status": "INFO",
+      "detail": "{\"info\":0,\"low\":1,\"moderate\":1,\"high\":8,\"critical\":2,\"total\":12}; dev-only: none. Dev-server advisories do not ship: CI runs the static build and unit tests, never the Vitest UI server.",
+      "durationMs": 3416
+    },
+    {
+      "id": "STATIC-04",
+      "name": "Production build",
+      "status": "PASS",
+      "detail": "built in 12302 ms",
+      "durationMs": 12302
+    },
+    {
+      "id": "STATIC-05",
+      "name": "Secret scan (published artifacts)",
+      "status": "PASS",
+      "detail": "0 findings in dist, docs, public, src",
+      "findings": []
+    },
+    {
+      "id": "STATIC-06",
+      "name": "Bundle Node-only API scan",
+      "status": "PASS",
+      "detail": "no node: specifiers or async_hooks in 14 bundles (informational: [{\"file\":\"dist/assets/benchmark-Cd5okY8M.js\",\"signal\":\"process.env\",\"count\":6},{\"file\":\"dist/assets/benchmark-Cd5okY8M.js\",\"signal\":\"Buffer.from\",\"count\":6},{\"file\":\"dist/assets/langgraph-B4kP_NWS.js\",\"signal\":\"process.env\",\"count\":1},{\"file\":\"dist/assets/langgraph-B4kP_NWS.js\",\"signal\":\"Buffer.from\",\"count\":3}])",
+      "informational": [
+        {
+          "file": "dist/assets/benchmark-Cd5okY8M.js",
+          "signal": "process.env",
+          "count": 6
+        },
+        {
+          "file": "dist/assets/benchmark-Cd5okY8M.js",
+          "signal": "Buffer.from",
+          "count": 6
+        },
+        {
+          "file": "dist/assets/langgraph-B4kP_NWS.js",
+          "signal": "process.env",
+          "count": 1
+        },
+        {
+          "file": "dist/assets/langgraph-B4kP_NWS.js",
+          "signal": "Buffer.from",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "STATIC-07",
+      "name": "Artifact inventory",
+      "status": "PASS",
+      "detail": "65 files, 4.88 MB in dist/",
+      "files": 65,
+      "bytes": 5118664
+    }
+  ],
+  "summary": {
+    "pass": 7,
+    "fail": 0,
+    "blocked": 0
+  }
+}

@@ -1,0 +1,16 @@
+flowchart LR
+  DEV["Developer push · beta"] --> CI["GitHub Actions"]
+  CI --> A["checkout + node 22"]
+  A --> B["npm ci"]
+  B --> C["typecheck"]
+  C --> D["unit + integration"]
+  D --> E{"all pass?"}
+  E -- no --> F["stop · no deploy"]
+  E -- yes --> G["vite build · landing · app · docs · report · qa · benchmark"]
+  G --> H["upload-pages-artifact dist/"]
+  H --> I["deploy-pages · github-pages environment"]
+  I --> J["https://hyangdan2.github.io/PKPilot0025/"]
+  J --> K["smoke: 5 routes 200 · agent run · IndexedDB"]
+  K --> L{"ok?"}
+  L -- no --> M["withdraw / roll back"]
+  L -- yes --> N["tag v0.1.0 · release notes"]

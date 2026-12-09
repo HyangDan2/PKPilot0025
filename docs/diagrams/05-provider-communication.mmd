@@ -1,0 +1,18 @@
+sequenceDiagram
+  autonumber
+  participant A as Adapter
+  participant P as Provider
+  participant C as Capability probe
+  A->>P: GET /models (Authorization)
+  P-->>A: model list
+  C->>P: POST stream:true, tools:[]
+  P-->>C: SSE first token or 400
+  C->>P: POST stream:false, tools:[probe]
+  P-->>C: tool_calls or text
+  Note over C: streaming supported / unsupported · tool calling supported / unknown
+  A->>P: POST /chat/completions stream:true
+  P-->>A: data: delta.content
+  P-->>A: data: delta.tool_calls[index]
+  P-->>A: data: finish_reason + usage
+  P-->>A: data: [DONE]
+  Note over A: 401/403 authentication · 429 rate_limit · 404 invalid_model · 400 capability · 5xx server · timeout · CORS/network · mixed_content

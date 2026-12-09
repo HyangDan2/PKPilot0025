@@ -1,0 +1,218 @@
+{
+  "generatedAt": "2026-12-09T18:16:12.340Z",
+  "environment": {
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+    "viewport": "1440x900",
+    "node": "v22.14.0",
+    "runDurationMs": 17626
+  },
+  "bundle": [
+    {
+      "file": "assets/Icons-D4C7fuJJ.js",
+      "rawBytes": 3750,
+      "gzipBytes": 1756,
+      "kind": "js"
+    },
+    {
+      "file": "assets/Markdown-C6a0Piov.js",
+      "rawBytes": 47730,
+      "gzipBytes": 14278,
+      "kind": "js"
+    },
+    {
+      "file": "assets/app-C2BzDg_s.js",
+      "rawBytes": 253378,
+      "gzipBytes": 81803,
+      "kind": "js"
+    },
+    {
+      "file": "assets/app-CwTLuURY.css",
+      "rawBytes": 39195,
+      "gzipBytes": 7081,
+      "kind": "css"
+    },
+    {
+      "file": "assets/base-DG1K1CIj.css",
+      "rawBytes": 8249,
+      "gzipBytes": 2435,
+      "kind": "css"
+    },
+    {
+      "file": "assets/base-Zhqen_00.js",
+      "rawBytes": 181649,
+      "gzipBytes": 57104,
+      "kind": "js"
+    },
+    {
+      "file": "assets/benchmark-Cd5okY8M.js",
+      "rawBytes": 48733,
+      "gzipBytes": 10238,
+      "kind": "js"
+    },
+    {
+      "file": "assets/charts-CkyWqpCY.js",
+      "rawBytes": 4859,
+      "gzipBytes": 2195,
+      "kind": "js"
+    },
+    {
+      "file": "assets/docs-B4LoM77v.js",
+      "rawBytes": 67370,
+      "gzipBytes": 27076,
+      "kind": "js"
+    },
+    {
+      "file": "assets/docs-DS--_oRK.css",
+      "rawBytes": 4202,
+      "gzipBytes": 1194,
+      "kind": "css"
+    },
+    {
+      "file": "assets/landing-Bi8Mfd9c.css",
+      "rawBytes": 8605,
+      "gzipBytes": 1931,
+      "kind": "css"
+    },
+    {
+      "file": "assets/landing-pFWYzGQ2.js",
+      "rawBytes": 12053,
+      "gzipBytes": 3681,
+      "kind": "js"
+    },
+    {
+      "file": "assets/langgraph-B4kP_NWS.js",
+      "rawBytes": 1040144,
+      "gzipBytes": 284631,
+      "kind": "js"
+    },
+    {
+      "file": "assets/main-dashboard-BZRFkOD3.css",
+      "rawBytes": 16662,
+      "gzipBytes": 3208,
+      "kind": "css"
+    },
+    {
+      "file": "assets/main-dashboard-BZvI8g-v.js",
+      "rawBytes": 57198,
+      "gzipBytes": 16659,
+      "kind": "js"
+    },
+    {
+      "file": "assets/markdown-DKB5KF8X.js",
+      "rawBytes": 92738,
+      "gzipBytes": 32698,
+      "kind": "js"
+    },
+    {
+      "file": "assets/react-Bfuij6NQ.js",
+      "rawBytes": 11256,
+      "gzipBytes": 4061,
+      "kind": "js"
+    },
+    {
+      "file": "assets/release-C-UlgY5U.js",
+      "rawBytes": 159,
+      "gzipBytes": 163,
+      "kind": "js"
+    }
+  ],
+  "bundleTotals": {
+    "raw": 1897930,
+    "gzip": 552192
+  },
+  "initial": {
+    "appGzipBytes": 437115,
+    "landingGzipBytes": 69212
+  },
+  "load": {
+    "domInteractiveMs": 13,
+    "domContentLoadedMs": 95,
+    "loadEventMs": 95,
+    "firstPaintMs": 40,
+    "firstContentfulPaintMs": 112
+  },
+  "latency": {
+    "ttft": {
+      "p50": 31,
+      "p95": 36
+    },
+    "total": {
+      "p50": 75,
+      "p95": 83
+    },
+    "tool": {
+      "p50": 1,
+      "p95": 4
+    },
+    "task": {
+      "p50": 158,
+      "p95": 200
+    }
+  },
+  "checkpoint": {
+    "saveMs": 2,
+    "restoreMs": 16,
+    "restoreWallMs": 154,
+    "note": "restoreMs is reported by the runtime around getState(); restoreWallMs includes a full page reload and repaint."
+  },
+  "memory": {
+    "usedJSHeapMB": 29.75,
+    "jsHeapLimitMB": 2088.55,
+    "domInteractiveMs": 13,
+    "domContentLoadedMs": 95,
+    "loadEventMs": 95,
+    "firstPaintMs": 40,
+    "firstContentfulPaintMs": 112,
+    "transferKB": 3
+  },
+  "budget": [
+    {
+      "item": "Initial app JS (gzip)",
+      "target": "≤ 1.0 MB",
+      "actual": "426.9 KB",
+      "status": "PASS"
+    },
+    {
+      "item": "All JS + CSS (gzip)",
+      "target": "≤ 1.2 MB",
+      "actual": "539.3 KB",
+      "status": "PASS"
+    },
+    {
+      "item": "First Contentful Paint (local)",
+      "target": "≤ 1500 ms",
+      "actual": "112 ms",
+      "status": "PASS"
+    },
+    {
+      "item": "TTFT P50 (fixture)",
+      "target": "≤ 500 ms",
+      "actual": "31 ms",
+      "status": "PASS"
+    },
+    {
+      "item": "Task latency P95 (fixture)",
+      "target": "≤ 2000 ms",
+      "actual": "200 ms",
+      "status": "PASS"
+    },
+    {
+      "item": "Checkpoint save",
+      "target": "≤ 50 ms",
+      "actual": "2 ms",
+      "status": "PASS"
+    },
+    {
+      "item": "Checkpoint restore",
+      "target": "≤ 100 ms",
+      "actual": "16 ms",
+      "status": "PASS"
+    },
+    {
+      "item": "JS heap after 30 tasks",
+      "target": "≤ 150 MB",
+      "actual": "29.75 MB",
+      "status": "PASS"
+    }
+  ]
+}

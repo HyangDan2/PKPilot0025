@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-09T17:36:35.868Z",
+  "provider": {
+    "baseUrl": "https://text.pollinations.ai/openai",
+    "model": "openai",
+    "tier": "anonymous free tier",
+    "credential": "none (anonymous)"
+  },
+  "runtime": "official @langchain/langgraph in Chromium, production build",
+  "tasks": [
+    {
+      "id": "REAL-01",
+      "status": "PASS",
+      "durationMs": 49188,
+      "answer": "1484",
+      "tools": []
+    },
+    {
+      "id": "REAL-02",
+      "status": "PASS",
+      "durationMs": 90291,
+      "answer": "2027-01-24",
+      "tools": []
+    },
+    {
+      "id": "REAL-03",
+      "status": "PASS",
+      "durationMs": 93426,
+      "answer": "Created and read back notes/real.txt. It contains exactly:\n\nverified by a real model",
+      "tools": []
+    }
+  ],
+  "status": "PASS",
+  "note": "REAL-03 was re-run with a longer timeout on the same endpoint (see real-llm-workspace.json) because the anonymous queue exceeded the first run's 120 s wait."
+}

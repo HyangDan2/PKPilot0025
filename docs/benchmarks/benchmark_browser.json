@@ -1,0 +1,658 @@
+{
+  "generatedAt": "2026-12-09T17:34:38.577Z",
+  "mode": "fixture pipeline (deterministic OpenAI-compatible server, model mock-model-1)",
+  "disclaimer": "This benchmark measures the graph, tools, storage and UI. It is not a measure of model intelligence. Real-model results are in docs/qa/real-llm.json and docs/qa/real-llm-workspace.json.",
+  "implementation": "official @langchain/langgraph 1.7.7 · React 19 · Vite 7 · Chromium",
+  "environment": {
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+    "viewport": "1440x900",
+    "node": "v22.14.0",
+    "runDurationMs": 17626
+  },
+  "dataset": {
+    "tasks": 30,
+    "categories": [
+      "arithmetic",
+      "datetime",
+      "text",
+      "json",
+      "csv",
+      "workspace",
+      "chart",
+      "multi-tool"
+    ]
+  },
+  "tasks": [
+    {
+      "taskId": "B01",
+      "category": "arithmetic",
+      "success": true,
+      "latencyMs": 200,
+      "ttftMs": 65,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B02",
+      "category": "arithmetic",
+      "success": true,
+      "latencyMs": 154,
+      "ttftMs": 36,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B03",
+      "category": "arithmetic",
+      "success": true,
+      "latencyMs": 158,
+      "ttftMs": 30,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B04",
+      "category": "arithmetic",
+      "success": true,
+      "latencyMs": 158,
+      "ttftMs": 28,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B05",
+      "category": "arithmetic",
+      "success": true,
+      "latencyMs": 154,
+      "ttftMs": 26,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B06",
+      "category": "datetime",
+      "success": true,
+      "latencyMs": 162,
+      "ttftMs": 35,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B07",
+      "category": "datetime",
+      "success": true,
+      "latencyMs": 159,
+      "ttftMs": 28,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B08",
+      "category": "datetime",
+      "success": true,
+      "latencyMs": 159,
+      "ttftMs": 30,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B09",
+      "category": "text",
+      "success": true,
+      "latencyMs": 160,
+      "ttftMs": 34,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B10",
+      "category": "text",
+      "success": true,
+      "latencyMs": 154,
+      "ttftMs": 29,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B11",
+      "category": "text",
+      "success": true,
+      "latencyMs": 152,
+      "ttftMs": 32,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B12",
+      "category": "text",
+      "success": true,
+      "latencyMs": 154,
+      "ttftMs": 28,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B13",
+      "category": "json",
+      "success": true,
+      "latencyMs": 156,
+      "ttftMs": 35,
+      "iterations": 2,
+      "tokens": 242,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B14",
+      "category": "json",
+      "success": true,
+      "latencyMs": 154,
+      "ttftMs": 35,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B15",
+      "category": "json",
+      "success": true,
+      "latencyMs": 152,
+      "ttftMs": 28,
+      "iterations": 2,
+      "tokens": 243,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B16",
+      "category": "csv",
+      "success": true,
+      "latencyMs": 175,
+      "ttftMs": 34,
+      "iterations": 2,
+      "tokens": 242,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B17",
+      "category": "csv",
+      "success": true,
+      "latencyMs": 155,
+      "ttftMs": 29,
+      "iterations": 2,
+      "tokens": 242,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B18",
+      "category": "csv",
+      "success": true,
+      "latencyMs": 152,
+      "ttftMs": 33,
+      "iterations": 2,
+      "tokens": 243,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B19",
+      "category": "csv",
+      "success": true,
+      "latencyMs": 158,
+      "ttftMs": 32,
+      "iterations": 2,
+      "tokens": 242,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B20",
+      "category": "workspace",
+      "success": true,
+      "latencyMs": 169,
+      "ttftMs": 44,
+      "iterations": 2,
+      "tokens": 242,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B21",
+      "category": "workspace",
+      "success": true,
+      "latencyMs": 151,
+      "ttftMs": 34,
+      "iterations": 2,
+      "tokens": 242,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B22",
+      "category": "workspace",
+      "success": true,
+      "latencyMs": 158,
+      "ttftMs": 29,
+      "iterations": 2,
+      "tokens": 242,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B23",
+      "category": "workspace",
+      "success": true,
+      "latencyMs": 151,
+      "ttftMs": 35,
+      "iterations": 2,
+      "tokens": 241,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B24",
+      "category": "chart",
+      "success": true,
+      "latencyMs": 162,
+      "ttftMs": 36,
+      "iterations": 2,
+      "tokens": 242,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B25",
+      "category": "chart",
+      "success": true,
+      "latencyMs": 174,
+      "ttftMs": 33,
+      "iterations": 2,
+      "tokens": 242,
+      "expectedTools": 1
+    },
+    {
+      "taskId": "B26",
+      "category": "multi-tool",
+      "success": true,
+      "latencyMs": 187,
+      "ttftMs": 53,
+      "iterations": 3,
+      "tokens": 357,
+      "expectedTools": 2
+    },
+    {
+      "taskId": "B27",
+      "category": "multi-tool",
+      "success": true,
+      "latencyMs": 179,
+      "ttftMs": 55,
+      "iterations": 3,
+      "tokens": 356,
+      "expectedTools": 2
+    },
+    {
+      "taskId": "B28",
+      "category": "multi-tool",
+      "success": true,
+      "latencyMs": 150,
+      "ttftMs": 51,
+      "iterations": 3,
+      "tokens": 355,
+      "expectedTools": 2
+    },
+    {
+      "taskId": "B29",
+      "category": "multi-tool",
+      "success": true,
+      "latencyMs": 208,
+      "ttftMs": 79,
+      "iterations": 4,
+      "tokens": 470,
+      "expectedTools": 3
+    },
+    {
+      "taskId": "B30",
+      "category": "text",
+      "success": true,
+      "latencyMs": 199,
+      "ttftMs": 52,
+      "iterations": 3,
+      "tokens": 358,
+      "expectedTools": 2
+    }
+  ],
+  "summary": {
+    "successRate": "100%",
+    "success": 30,
+    "failure": 0,
+    "latencyP50": 158,
+    "latencyP95": 200,
+    "byCategory": {
+      "arithmetic": {
+        "tasks": 5,
+        "success": 5,
+        "p50": 158
+      },
+      "datetime": {
+        "tasks": 3,
+        "success": 3,
+        "p50": 159
+      },
+      "text": {
+        "tasks": 5,
+        "success": 5,
+        "p50": 154
+      },
+      "json": {
+        "tasks": 3,
+        "success": 3,
+        "p50": 154
+      },
+      "csv": {
+        "tasks": 4,
+        "success": 4,
+        "p50": 155
+      },
+      "workspace": {
+        "tasks": 4,
+        "success": 4,
+        "p50": 151
+      },
+      "chart": {
+        "tasks": 2,
+        "success": 2,
+        "p50": 162
+      },
+      "multi-tool": {
+        "tasks": 4,
+        "success": 4,
+        "p50": 179
+      }
+    }
+  },
+  "latencySamples": {
+    "count": 10,
+    "ttftP50": 31,
+    "ttftP95": 36,
+    "totalP50": 75,
+    "totalP95": 83,
+    "samples": [
+      {
+        "ttft": 25,
+        "total": 70,
+        "iterations": 2,
+        "tokens": 241
+      },
+      {
+        "ttft": 28,
+        "total": 78,
+        "iterations": 2,
+        "tokens": 241
+      },
+      {
+        "ttft": 34,
+        "total": 76,
+        "iterations": 2,
+        "tokens": 241
+      },
+      {
+        "ttft": 33,
+        "total": 74,
+        "iterations": 2,
+        "tokens": 241
+      },
+      {
+        "ttft": 31,
+        "total": 72,
+        "iterations": 2,
+        "tokens": 241
+      },
+      {
+        "ttft": 34,
+        "total": 75,
+        "iterations": 2,
+        "tokens": 241
+      },
+      {
+        "ttft": 28,
+        "total": 70,
+        "iterations": 2,
+        "tokens": 241
+      },
+      {
+        "ttft": 31,
+        "total": 83,
+        "iterations": 2,
+        "tokens": 241
+      },
+      {
+        "ttft": 34,
+        "total": 76,
+        "iterations": 2,
+        "tokens": 241
+      },
+      {
+        "ttft": 36,
+        "total": 80,
+        "iterations": 2,
+        "tokens": 241
+      }
+    ]
+  },
+  "toolLatency": {
+    "count": 36,
+    "p50": 1,
+    "p95": 4,
+    "samples": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      12,
+      1,
+      2,
+      1,
+      4,
+      2,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "checkpoint": {
+    "saveMs": 2,
+    "restoreMs": 16,
+    "restoreWallMs": 154,
+    "note": "restoreMs is reported by the runtime around getState(); restoreWallMs includes a full page reload and repaint."
+  },
+  "memory": {
+    "usedJSHeapMB": 29.75,
+    "jsHeapLimitMB": 2088.55,
+    "domInteractiveMs": 13,
+    "domContentLoadedMs": 95,
+    "loadEventMs": 95,
+    "firstPaintMs": 40,
+    "firstContentfulPaintMs": 112,
+    "transferKB": 3
+  },
+  "tokens": {
+    "perRunTotal": 241,
+    "note": "fixture usage is fixed by the mock provider; real token counts are recorded in the real-LLM evidence."
+  },
+  "assets": [
+    {
+      "file": "assets/Markdown-DBbaSJjE.js",
+      "rawBytes": 47730
+    },
+    {
+      "file": "assets/Markdown-DBbaSJjE.js.map",
+      "rawBytes": 152965
+    },
+    {
+      "file": "assets/app-CucLyEow.js",
+      "rawBytes": 252804
+    },
+    {
+      "file": "assets/app-CucLyEow.js.map",
+      "rawBytes": 674600
+    },
+    {
+      "file": "assets/app-n49GrQq6.css",
+      "rawBytes": 39120
+    },
+    {
+      "file": "assets/base-DG1K1CIj.css",
+      "rawBytes": 8249
+    },
+    {
+      "file": "assets/base-ZiVwmbGg.js",
+      "rawBytes": 185347
+    },
+    {
+      "file": "assets/base-ZiVwmbGg.js.map",
+      "rawBytes": 875377
+    },
+    {
+      "file": "assets/benchmark-BXzs4vOk.js.map",
+      "rawBytes": 102
+    },
+    {
+      "file": "assets/docs-CLqggzzD.js",
+      "rawBytes": 4353
+    },
+    {
+      "file": "assets/docs-CLqggzzD.js.map",
+      "rawBytes": 10062
+    },
+    {
+      "file": "assets/docs-DS--_oRK.css",
+      "rawBytes": 4202
+    },
+    {
+      "file": "assets/landing-Bi8Mfd9c.css",
+      "rawBytes": 8605
+    },
+    {
+      "file": "assets/landing-V1_OpClv.js",
+      "rawBytes": 12020
+    },
+    {
+      "file": "assets/landing-V1_OpClv.js.map",
+      "rawBytes": 21169
+    },
+    {
+      "file": "assets/langgraph-B4kP_NWS.js",
+      "rawBytes": 1040144
+    },
+    {
+      "file": "assets/langgraph-B4kP_NWS.js.map",
+      "rawBytes": 4485860
+    },
+    {
+      "file": "assets/main-dashboard-BZRFkOD3.css",
+      "rawBytes": 16662
+    },
+    {
+      "file": "assets/main-dashboard-Cf75h2qe.js",
+      "rawBytes": 45400
+    },
+    {
+      "file": "assets/main-dashboard-Cf75h2qe.js.map",
+      "rawBytes": 106397
+    },
+    {
+      "file": "assets/markdown-DKB5KF8X.js",
+      "rawBytes": 92738
+    },
+    {
+      "file": "assets/markdown-DKB5KF8X.js.map",
+      "rawBytes": 339874
+    },
+    {
+      "file": "assets/qa-Cb261IEU.js.map",
+      "rawBytes": 95
+    },
+    {
+      "file": "assets/react-Bfuij6NQ.js",
+      "rawBytes": 11256
+    },
+    {
+      "file": "assets/react-Bfuij6NQ.js.map",
+      "rawBytes": 42225
+    },
+    {
+      "file": "assets/release-Cec3gykv.js",
+      "rawBytes": 154
+    },
+    {
+      "file": "assets/release-Cec3gykv.js.map",
+      "rawBytes": 100
+    },
+    {
+      "file": "assets/report-CfjW-QKF.js.map",
+      "rawBytes": 99
+    },
+    {
+      "file": "index.html",
+      "rawBytes": 2795
+    },
+    {
+      "file": "app/index.html",
+      "rawBytes": 2541
+    },
+    {
+      "file": "report/index.html",
+      "rawBytes": 1270
+    },
+    {
+      "file": "qa/index.html",
+      "rawBytes": 1243
+    },
+    {
+      "file": "benchmark/index.html",
+      "rawBytes": 1264
+    },
+    {
+      "file": "docs/index.html",
+      "rawBytes": 1359
+    }
+  ],
+  "gzipBytes": {
+    "assets/Markdown-DBbaSJjE.js": 47730,
+    "assets/app-CucLyEow.js": 252804,
+    "assets/base-ZiVwmbGg.js": 185347,
+    "assets/docs-CLqggzzD.js": 4353,
+    "assets/landing-V1_OpClv.js": 12020,
+    "assets/langgraph-B4kP_NWS.js": 1040144,
+    "assets/main-dashboard-Cf75h2qe.js": 45400,
+    "assets/markdown-DKB5KF8X.js": 92738,
+    "assets/react-Bfuij6NQ.js": 11256,
+    "assets/release-Cec3gykv.js": 154
+  }
+}

@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph Tab["Browser tab — no agent server"]
+    UI["React 19 UI · 3 panels · dashboards"]
+    RT["AgentRuntime · events · metrics · trace"]
+    G["LangGraph StateGraph · START → agent → branch → tools/approval → END"]
+    M["OpenAI-compatible · chat model adapter"]
+    T["11 built-in tools · schemas + permission policy"]
+    W[("IndexedDB workspace · files · sessions")]
+    C[("IndexedDB checkpointer · checkpoints · writes")]
+    UI --> RT --> G
+    G --> M
+    G --> T
+    T --> W
+    G --> C
+    RT --> W
+  end
+  M -->|"HTTPS · SSE · user's key (memory only)"| P["User-configured provider · OpenAI / local / compatible"]
+  SW["Service worker · static shell cache"] -.-> UI

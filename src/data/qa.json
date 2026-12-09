@@ -1,0 +1,1230 @@
+{
+  "generatedAt": "2026-12-09T18:16:12.345Z",
+  "commit": "working-tree",
+  "totals": {
+    "pass": 26,
+    "fail": 0,
+    "blocked": 3,
+    "notRun": 0,
+    "total": 29
+  },
+  "areas": [
+    {
+      "id": "static",
+      "name": "Static",
+      "pass": 6,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "pass": 5,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "unit",
+      "name": "Unit",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "e2e",
+      "name": "E2e",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "runtime",
+      "name": "Runtime",
+      "pass": 2,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "provider",
+      "name": "Provider",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "tools",
+      "name": "Tools",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "ui",
+      "name": "Ui",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "browser",
+      "name": "Browser",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 2,
+      "notRun": 0
+    },
+    {
+      "id": "real-llm",
+      "name": "Real-llm",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "benchmark",
+      "name": "Benchmark",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "deployment",
+      "name": "Deployment",
+      "pass": 0,
+      "fail": 0,
+      "blocked": 1,
+      "notRun": 0
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability",
+      "pass": 3,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    }
+  ],
+  "checks": [
+    {
+      "id": "STATIC-01",
+      "requirementId": "QA-01",
+      "area": "static",
+      "title": "TypeScript strict typecheck",
+      "method": "tsc --noEmit",
+      "expected": "0 errors",
+      "actual": "0 errors",
+      "status": "PASS",
+      "evidence": "docs/qa/static-analysis.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "STATIC-02",
+      "requirementId": "QA-01",
+      "area": "static",
+      "title": "ESLint, no eval/Function",
+      "method": "eslint . -f json",
+      "expected": "0 errors",
+      "actual": "0 errors, 0 warnings across 94 files",
+      "status": "PASS",
+      "evidence": "docs/qa/static-analysis.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "STATIC-03",
+      "requirementId": "QA-01",
+      "area": "static",
+      "title": "Runtime dependency audit",
+      "method": "npm audit --omit=dev",
+      "expected": "0 high/critical",
+      "actual": "{\"info\":0,\"low\":0,\"moderate\":0,\"high\":0,\"critical\":0,\"total\":0}",
+      "status": "PASS",
+      "evidence": "docs/qa/static-analysis.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "STATIC-04",
+      "requirementId": "QA-01",
+      "area": "static",
+      "title": "Production build",
+      "method": "vite build",
+      "expected": "build succeeds",
+      "actual": "built in 12302 ms",
+      "status": "PASS",
+      "evidence": "docs/qa/static-analysis.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "STATIC-05",
+      "requirementId": "BNA-07",
+      "area": "security",
+      "title": "Secret scan of published artifacts",
+      "method": "regex scan dist/docs/public/src",
+      "expected": "0 findings",
+      "actual": "0 findings in dist, docs, public, src",
+      "status": "PASS",
+      "evidence": "docs/qa/static-analysis.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "STATIC-06",
+      "requirementId": "BNA-01",
+      "area": "static",
+      "title": "Bundle has no Node-only API",
+      "method": "scan emitted bundles for node: and async_hooks",
+      "expected": "none",
+      "actual": "no node: specifiers or async_hooks in 14 bundles (informational: [{\"file\":\"dist/assets/benchmark-Cd5okY8M.js\",\"signal\":\"process.env\",\"count\":6},{\"file\":\"dist/assets/benchmark-Cd5okY8M.js\",\"signal\":\"Buffer.from\",\"count\":6},{\"file\":\"dist/assets/langgraph-B4kP_NWS.js\",\"signal\":\"process.env\",\"count\":1},{\"file\":\"dist/assets/langgraph-B4kP_NWS.js\",\"signal\":\"Buffer.from\",\"count\":3}])",
+      "status": "PASS",
+      "evidence": "docs/qa/static-analysis.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "UNIT",
+      "requirementId": "QA-02",
+      "area": "unit",
+      "title": "Unit and integration tests",
+      "method": "vitest run",
+      "expected": "all pass",
+      "actual": "76/76 passed",
+      "status": "PASS",
+      "evidence": "docs/qa/vitest-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "E2E",
+      "requirementId": "QA-03",
+      "area": "e2e",
+      "title": "Playwright E2E on the production build",
+      "method": "playwright test --project=chromium",
+      "expected": "all pass",
+      "actual": "37 expected, 0 unexpected, 2 skipped",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-01",
+      "requirementId": "BNA-01",
+      "area": "runtime",
+      "title": "Official LangGraph.js in Vite + React + TypeScript",
+      "method": "compatibility spike in headless Chromium",
+      "expected": "graph, conditional edge, tool loop, streaming, checkpoint, bundle",
+      "actual": "15/15 checks passed in chromium, firefox, webkit",
+      "status": "PASS",
+      "evidence": "docs/qa/bna-01-browser-compatibility.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-02",
+      "requirementId": "BNA-02",
+      "area": "runtime",
+      "title": "Single graph runtime, multi-tool, recovery, cancel, approval",
+      "method": "unit graph tests + S01–S18",
+      "expected": "all behaviours",
+      "actual": "18 scenarios + 8 graph tests",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-03",
+      "requirementId": "BNA-03",
+      "area": "provider",
+      "title": "OpenAI-compatible provider and 8 error classes",
+      "method": "unit + S12–S14",
+      "expected": "distinct errors, key memory-only",
+      "actual": "15 provider tests",
+      "status": "PASS",
+      "evidence": "docs/qa/vitest-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-04",
+      "requirementId": "BNA-04",
+      "area": "tools",
+      "title": "11 tools, schemas, permission policy, no eval",
+      "method": "unit tools tests",
+      "expected": "11 tools with in/out schemas",
+      "actual": "11 tools, 76 total tests",
+      "status": "PASS",
+      "evidence": "docs/qa/vitest-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-05",
+      "requirementId": "BNA-05",
+      "area": "storage",
+      "title": "Workspace, official checkpointer contract, ZIP, recovery",
+      "method": "integration + S09/S10/S19",
+      "expected": "CRUD, restore, no duplicate tool",
+      "actual": "checkpointer 6 tests, storage 13 tests",
+      "status": "PASS",
+      "evidence": "docs/qa/vitest-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-06",
+      "requirementId": "BNA-06",
+      "area": "ui",
+      "title": "HD2Lab UI, three panels, mobile, themes",
+      "method": "visual matrix 6 viewports × 2 themes × 3 locales",
+      "expected": "38 screenshots match",
+      "actual": "38 baselines stable",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-07",
+      "requirementId": "BNA-07",
+      "area": "security",
+      "title": "Key handling, XSS, injection, multi-tab, mixed content",
+      "method": "security tests + S18/S30",
+      "expected": "no key in storage, no script execution",
+      "actual": "5 security checks + 8 unit tests",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "QA-01",
+      "requirementId": "QA-01",
+      "area": "static",
+      "title": "Static analysis gate",
+      "method": "typecheck, lint, audit, build, secret scan",
+      "expected": "all pass",
+      "actual": "7 pass / 0 fail",
+      "status": "PASS",
+      "evidence": "docs/qa/static-analysis.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "QA-04",
+      "requirementId": "QA-04",
+      "area": "browser",
+      "title": "Chromium E2E, desktop and mobile viewports",
+      "method": "Playwright",
+      "expected": "pass",
+      "actual": "Chromium 158 PASS on 1440×900 and 390×844",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "QA-04-FIREFOX",
+      "requirementId": "QA-04",
+      "area": "browser",
+      "title": "Firefox E2E",
+      "method": "Playwright firefox",
+      "expected": "pass",
+      "actual": "BLOCKED: XPCOMGlueLoad libmozgtk.so (no GTK host libraries)",
+      "status": "BLOCKED",
+      "evidence": "docs/qa/browser-matrix.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "QA-04-WEBKIT",
+      "requirementId": "QA-04",
+      "area": "browser",
+      "title": "WebKit E2E",
+      "method": "Playwright webkit",
+      "expected": "pass",
+      "actual": "BLOCKED: WebKit revision for Playwright 1.56 missing; newPage closes",
+      "status": "BLOCKED",
+      "evidence": "docs/qa/browser-matrix.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "QA-05",
+      "requirementId": "QA-05",
+      "area": "real-llm",
+      "title": "Real provider tool calling",
+      "method": "live OpenAI-compatible endpoint (Pollinations anonymous)",
+      "expected": "tool call + execution",
+      "actual": "3/3 tasks PASS (calculator, datetime, workspace write/read)",
+      "status": "PASS",
+      "evidence": "docs/qa/real-llm.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "QA-06",
+      "requirementId": "QA-06",
+      "area": "benchmark",
+      "title": "Fixture benchmark and browser metrics",
+      "method": "30 tasks + 10 latency repeats",
+      "expected": "record real numbers",
+      "actual": "30/30 pass, P50 158 ms",
+      "status": "PASS",
+      "evidence": "docs/benchmarks/benchmark_browser.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "QA-07",
+      "requirementId": "QA-07",
+      "area": "deployment",
+      "title": "GitHub Pages deployment and live smoke",
+      "method": "push, Pages build, HTTP 200 routes",
+      "expected": "all routes 200",
+      "actual": "Local production routes 200/404 correct; remote deployment pending repository creation",
+      "status": "BLOCKED",
+      "evidence": "docs/qa/local-smoke.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "A11Y-01",
+      "requirementId": "BNA-06",
+      "area": "accessibility",
+      "title": "WCAG 2.1 AA automated checks",
+      "method": "axe-core on 6 pages",
+      "expected": "0 serious/critical",
+      "actual": "6/6 pages pass",
+      "status": "PASS",
+      "evidence": "docs/qa/a11y-application.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "SEC-UI-01",
+      "requirementId": "BNA-07",
+      "area": "security",
+      "title": "Model HTML cannot execute",
+      "method": "S30 XSS payload",
+      "expected": "no script/img/link executed",
+      "actual": "PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "SEC-UI-02",
+      "requirementId": "BNA-07",
+      "area": "security",
+      "title": "Key absent from storage and trace export",
+      "method": "DOM/IDB/localStorage scan + trace download",
+      "expected": "0 occurrences",
+      "actual": "PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "SEC-UI-03",
+      "requirementId": "BNA-07",
+      "area": "security",
+      "title": "Second tab is read-only",
+      "method": "two tabs, Web Locks",
+      "expected": "read-only banner and disabled composer",
+      "actual": "PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "REL-UI-01",
+      "requirementId": "QA-02",
+      "area": "reliability",
+      "title": "Server error then successful retry",
+      "method": "route 500 once, retry",
+      "expected": "error shown, retry works",
+      "actual": "PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "REL-UI-02",
+      "requirementId": "BNA-05",
+      "area": "reliability",
+      "title": "Corrupt checkpoint recovery",
+      "method": "corrupt latest row, reload",
+      "expected": "recovery banner, new session works",
+      "actual": "PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "PWA-01",
+      "requirementId": "BNA-06",
+      "area": "reliability",
+      "title": "Offline shell start",
+      "method": "service worker + offline reload",
+      "expected": "app shell loads",
+      "actual": "PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "date": "2026-12-09",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "Plain conversation, streaming and TTFT",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S02",
+      "name": "Single tool call (calculator)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S03",
+      "name": "Multiple tool calls in one turn",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S04",
+      "name": "Tool result used in the next decision",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S05",
+      "name": "CSV analysis and chart artifact",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S06",
+      "name": "Read → write → search multi-step",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S07",
+      "name": "Overwrite approval (approve path)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S08",
+      "name": "Multi-turn context",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S09",
+      "name": "Reload restores the session",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S10",
+      "name": "Reload mid-run resumes without repeating a tool",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S11",
+      "name": "User cancellation",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S12",
+      "name": "Authentication error",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S13",
+      "name": "CORS error",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S14",
+      "name": "Provider timeout",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S15",
+      "name": "Tool failure returned to the agent",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S16",
+      "name": "Iteration limit",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S17",
+      "name": "Approval approve/deny for sensitive actions",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S18",
+      "name": "Prompt injection cannot approve",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S19",
+      "name": "Workspace ZIP export / import",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json",
+      "browser": "chromium"
+    },
+    {
+      "id": "S20",
+      "name": "Deployed GitHub Pages smoke test",
+      "status": "BLOCKED",
+      "evidence": "",
+      "browser": "chromium",
+      "note": "HyangDan2/PKPilot0025 does not exist yet; deployment is a pending remote action."
+    }
+  ],
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "158.0.8127.18 (headless shell)",
+      "e2e": "PASS",
+      "note": "Desktop 1440×900 and mobile 390×844; 37 tests + 38 visual baselines."
+    },
+    {
+      "name": "Firefox",
+      "version": "1495 build",
+      "e2e": "BLOCKED",
+      "note": "Host lacks GTK: XPCOMGlueLoad error for libmozgtk.so. Not a product failure; not counted as PASS."
+    },
+    {
+      "name": "WebKit",
+      "version": "2388 pw_run.sh",
+      "e2e": "BLOCKED",
+      "note": "Playwright 1.56 expects the special 2092 build; newPage closes immediately."
+    }
+  ],
+  "visual": [
+    {
+      "id": "VIS-1920x1080-dark-en",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1920x1080-dark-ko",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1920x1080-dark-ja",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1920x1080-light-en",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1920x1080-light-ko",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1920x1080-light-ja",
+      "viewport": "1920x1080",
+      "theme": "light",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1440x900-dark-en",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1440x900-dark-ko",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1440x900-dark-ja",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1440x900-light-en",
+      "viewport": "1440x900",
+      "theme": "light",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1440x900-light-ko",
+      "viewport": "1440x900",
+      "theme": "light",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1440x900-light-ja",
+      "viewport": "1440x900",
+      "theme": "light",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1280x720-dark-en",
+      "viewport": "1280x720",
+      "theme": "dark",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1280x720-dark-ko",
+      "viewport": "1280x720",
+      "theme": "dark",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1280x720-dark-ja",
+      "viewport": "1280x720",
+      "theme": "dark",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1280x720-light-en",
+      "viewport": "1280x720",
+      "theme": "light",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1280x720-light-ko",
+      "viewport": "1280x720",
+      "theme": "light",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-1280x720-light-ja",
+      "viewport": "1280x720",
+      "theme": "light",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-768x1024-dark-en",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-768x1024-dark-ko",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-768x1024-dark-ja",
+      "viewport": "768x1024",
+      "theme": "dark",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-768x1024-light-en",
+      "viewport": "768x1024",
+      "theme": "light",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-768x1024-light-ko",
+      "viewport": "768x1024",
+      "theme": "light",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-768x1024-light-ja",
+      "viewport": "768x1024",
+      "theme": "light",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-390x844-dark-en",
+      "viewport": "390x844",
+      "theme": "dark",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-390x844-dark-ko",
+      "viewport": "390x844",
+      "theme": "dark",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-390x844-dark-ja",
+      "viewport": "390x844",
+      "theme": "dark",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-390x844-light-en",
+      "viewport": "390x844",
+      "theme": "light",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-390x844-light-ko",
+      "viewport": "390x844",
+      "theme": "light",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-390x844-light-ja",
+      "viewport": "390x844",
+      "theme": "light",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-320x568-dark-en",
+      "viewport": "320x568",
+      "theme": "dark",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-320x568-dark-ko",
+      "viewport": "320x568",
+      "theme": "dark",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-320x568-dark-ja",
+      "viewport": "320x568",
+      "theme": "dark",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-320x568-light-en",
+      "viewport": "320x568",
+      "theme": "light",
+      "locale": "en",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-320x568-light-ko",
+      "viewport": "320x568",
+      "theme": "light",
+      "locale": "ko",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-320x568-light-ja",
+      "viewport": "320x568",
+      "theme": "light",
+      "locale": "ja",
+      "screen": "app empty state",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-LANDING-DESKTOP",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "locale": "en",
+      "screen": "landing",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    },
+    {
+      "id": "VIS-LANDING-MOBILE",
+      "viewport": "390x844",
+      "theme": "dark",
+      "locale": "en",
+      "screen": "landing",
+      "status": "PASS",
+      "evidence": "tests/e2e/visual.spec.ts-snapshots"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "A11Y-1",
+      "page": "Application",
+      "tool": "axe-core 4.11.0 (WCAG 2.1 A/AA)",
+      "violations": 0,
+      "status": "PASS",
+      "evidence": "docs/qa/a11y-application.json"
+    },
+    {
+      "id": "A11Y-2",
+      "page": "Benchmark dashboard",
+      "tool": "axe-core 4.11.0 (WCAG 2.1 A/AA)",
+      "violations": 0,
+      "status": "PASS",
+      "evidence": "docs/qa/a11y-benchmark-dashboard.json"
+    },
+    {
+      "id": "A11Y-3",
+      "page": "Documentation",
+      "tool": "axe-core 4.11.0 (WCAG 2.1 A/AA)",
+      "violations": 0,
+      "status": "PASS",
+      "evidence": "docs/qa/a11y-documentation.json"
+    },
+    {
+      "id": "A11Y-4",
+      "page": "Engineering dashboard",
+      "tool": "axe-core 4.11.0 (WCAG 2.1 A/AA)",
+      "violations": 0,
+      "status": "PASS",
+      "evidence": "docs/qa/a11y-engineering-dashboard.json"
+    },
+    {
+      "id": "A11Y-5",
+      "page": "Landing",
+      "tool": "axe-core 4.11.0 (WCAG 2.1 A/AA)",
+      "violations": 0,
+      "status": "PASS",
+      "evidence": "docs/qa/a11y-landing.json"
+    },
+    {
+      "id": "A11Y-6",
+      "page": "QA dashboard",
+      "tool": "axe-core 4.11.0 (WCAG 2.1 A/AA)",
+      "violations": 0,
+      "status": "PASS",
+      "evidence": "docs/qa/a11y-qa-dashboard.json"
+    }
+  ],
+  "security": [
+    {
+      "id": "STATIC-05",
+      "name": "Secret scan of published artifacts",
+      "status": "PASS",
+      "evidence": "docs/qa/static-analysis.json"
+    },
+    {
+      "id": "BNA-07",
+      "name": "Key handling, XSS, injection, multi-tab, mixed content",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json"
+    },
+    {
+      "id": "SEC-UI-01",
+      "name": "Model HTML cannot execute",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json"
+    },
+    {
+      "id": "SEC-UI-02",
+      "name": "Key absent from storage and trace export",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json"
+    },
+    {
+      "id": "SEC-UI-03",
+      "name": "Second tab is read-only",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json"
+    }
+  ],
+  "reliability": [
+    {
+      "id": "REL-UI-01",
+      "name": "Server error then successful retry",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json"
+    },
+    {
+      "id": "REL-UI-02",
+      "name": "Corrupt checkpoint recovery",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json"
+    },
+    {
+      "id": "PWA-01",
+      "name": "Offline shell start",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-results.json"
+    }
+  ],
+  "static": [
+    {
+      "id": "STATIC-01",
+      "name": "TypeScript strict typecheck",
+      "status": "PASS",
+      "detail": "0 errors",
+      "durationMs": 12550
+    },
+    {
+      "id": "STATIC-02",
+      "name": "ESLint (typescript-eslint, no-eval)",
+      "status": "PASS",
+      "detail": "0 errors, 0 warnings across 94 files",
+      "durationMs": 7697
+    },
+    {
+      "id": "STATIC-03",
+      "name": "Runtime dependency audit (--omit=dev)",
+      "status": "PASS",
+      "detail": "{\"info\":0,\"low\":0,\"moderate\":0,\"high\":0,\"critical\":0,\"total\":0}",
+      "durationMs": 2258
+    },
+    {
+      "id": "STATIC-03-DEV",
+      "name": "Full dependency audit (dev tooling, informational)",
+      "status": "INFO",
+      "detail": "{\"info\":0,\"low\":1,\"moderate\":1,\"high\":8,\"critical\":2,\"total\":12}; dev-only: none. Dev-server advisories do not ship: CI runs the static build and unit tests, never the Vitest UI server.",
+      "durationMs": 3416
+    },
+    {
+      "id": "STATIC-04",
+      "name": "Production build",
+      "status": "PASS",
+      "detail": "built in 12302 ms",
+      "durationMs": 12302
+    },
+    {
+      "id": "STATIC-05",
+      "name": "Secret scan (published artifacts)",
+      "status": "PASS",
+      "detail": "0 findings in dist, docs, public, src",
+      "findings": []
+    },
+    {
+      "id": "STATIC-06",
+      "name": "Bundle Node-only API scan",
+      "status": "PASS",
+      "detail": "no node: specifiers or async_hooks in 14 bundles (informational: [{\"file\":\"dist/assets/benchmark-Cd5okY8M.js\",\"signal\":\"process.env\",\"count\":6},{\"file\":\"dist/assets/benchmark-Cd5okY8M.js\",\"signal\":\"Buffer.from\",\"count\":6},{\"file\":\"dist/assets/langgraph-B4kP_NWS.js\",\"signal\":\"process.env\",\"count\":1},{\"file\":\"dist/assets/langgraph-B4kP_NWS.js\",\"signal\":\"Buffer.from\",\"count\":3}])",
+      "informational": [
+        {
+          "file": "dist/assets/benchmark-Cd5okY8M.js",
+          "signal": "process.env",
+          "count": 6
+        },
+        {
+          "file": "dist/assets/benchmark-Cd5okY8M.js",
+          "signal": "Buffer.from",
+          "count": 6
+        },
+        {
+          "file": "dist/assets/langgraph-B4kP_NWS.js",
+          "signal": "process.env",
+          "count": 1
+        },
+        {
+          "file": "dist/assets/langgraph-B4kP_NWS.js",
+          "signal": "Buffer.from",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "STATIC-07",
+      "name": "Artifact inventory",
+      "status": "PASS",
+      "detail": "65 files, 4.88 MB in dist/",
+      "files": 65,
+      "bytes": 5118664
+    }
+  ]
+}

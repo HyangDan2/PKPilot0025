@@ -1,0 +1,19 @@
+flowchart TD
+  A["AIMessage with tool_calls"] --> V{"schema valid?"}
+  V -- no --> E["ToolMessage error · invalid_arguments"]
+  V -- yes --> D{"duplicate x3?"}
+  D -- yes --> L["ToolMessage error · loop_abuse"]
+  D -- no --> P{"approval required? · overwrite · external HTTP"}
+  P -- yes --> H["approval node → breakpoint"]
+  H --> U{"user decision"}
+  U -- deny --> N["ToolMessage error · permission_denied"]
+  U -- approve --> X["execute with timeout"]
+  P -- no --> X
+  X --> R{"ok?"}
+  R -- yes --> S["ToolMessage result · + artifact + trace"]
+  R -- no --> F["ToolMessage error · tool_failed"]
+  E --> M["back to agent"]
+  L --> M
+  N --> M
+  S --> M
+  F --> M

@@ -1,0 +1,1387 @@
+{
+  "status": "completed",
+  "generatedAt": "2026-12-09T17:34:38.577Z",
+  "environment": {
+    "model": "mock-model-1 (deterministic OpenAI-compatible fixture)",
+    "runtime": "official @langchain/langgraph 1.7.7 · React 19 · Vite 7 · Chromium",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+    "data": "benchmark/dataset.json — 30 tasks, 8 categories",
+    "realModel": "openai @ https://text.pollinations.ai/openai"
+  },
+  "summary": {
+    "langgraph": {
+      "successRate": "30/30",
+      "tasks": 30
+    },
+    "pureLlm": {
+      "successRate": "2/3",
+      "tasks": 3
+    },
+    "realAgent": {
+      "successRate": "3/3",
+      "tasks": 3
+    }
+  },
+  "dataset": [
+    {
+      "id": "B01",
+      "category": "arithmetic",
+      "prompt": "[[B01]] Compute (1280 * 1.15) with the calculator.",
+      "requiresTool": true,
+      "expected": "B01 result: 1472"
+    },
+    {
+      "id": "B02",
+      "category": "arithmetic",
+      "prompt": "[[B02]] Compute sqrt(144) + 12.",
+      "requiresTool": true,
+      "expected": "B02 result: 24"
+    },
+    {
+      "id": "B03",
+      "category": "arithmetic",
+      "prompt": "[[B03]] Compute 2 ^ 10.",
+      "requiresTool": true,
+      "expected": "B03 result: 1024"
+    },
+    {
+      "id": "B04",
+      "category": "arithmetic",
+      "prompt": "[[B04]] Compute max(3, 9) * min(2, 5).",
+      "requiresTool": true,
+      "expected": "B04 result: 18"
+    },
+    {
+      "id": "B05",
+      "category": "arithmetic",
+      "prompt": "[[B05]] Compute (17 % 5) + 3.",
+      "requiresTool": true,
+      "expected": "B05 result: 5"
+    },
+    {
+      "id": "B06",
+      "category": "datetime",
+      "prompt": "[[B06]] What is 45 days after 2026-12-10?",
+      "requiresTool": true,
+      "expected": "B06 result: 2027-01-24"
+    },
+    {
+      "id": "B07",
+      "category": "datetime",
+      "prompt": "[[B07]] Days between 2026-01-01 and 2026-12-31.",
+      "requiresTool": true,
+      "expected": "B07 result: 364"
+    },
+    {
+      "id": "B08",
+      "category": "datetime",
+      "prompt": "[[B08]] Show 2026-12-10T09:30:00Z in Asia/Seoul.",
+      "requiresTool": true,
+      "expected": "B08 result: 2026-12-10"
+    },
+    {
+      "id": "B09",
+      "category": "text",
+      "prompt": "[[B09]] Uppercase rúna.",
+      "requiresTool": true,
+      "expected": "B09 result: RÚNA"
+    },
+    {
+      "id": "B10",
+      "category": "text",
+      "prompt": "[[B10]] Count characters in 가나다라.",
+      "requiresTool": true,
+      "expected": "B10 result: 4"
+    },
+    {
+      "id": "B11",
+      "category": "text",
+      "prompt": "[[B11]] Slugify \"Hello LangGraph World\".",
+      "requiresTool": true,
+      "expected": "B11 result: hello-langgraph-world"
+    },
+    {
+      "id": "B12",
+      "category": "text",
+      "prompt": "[[B12]] Replace dots with dashes in a.b.c.",
+      "requiresTool": true,
+      "expected": "B12 result: a-b-c"
+    },
+    {
+      "id": "B13",
+      "category": "json",
+      "prompt": "[[B13]] Validate {\"a\":1}.",
+      "requiresTool": true,
+      "expected": "B13 result: valid JSON"
+    },
+    {
+      "id": "B14",
+      "category": "json",
+      "prompt": "[[B14]] Read items.0.name.",
+      "requiresTool": true,
+      "expected": "B14 result: first"
+    },
+    {
+      "id": "B15",
+      "category": "json",
+      "prompt": "[[B15]] Merge {\"a\":1} and {\"b\":2}.",
+      "requiresTool": true,
+      "expected": "B15 result: merged 2 keys"
+    },
+    {
+      "id": "B16",
+      "category": "csv",
+      "prompt": "[[B16]] Describe a CSV with 1, 2, 3.",
+      "requiresTool": true,
+      "expected": "B16 result: mean 2"
+    },
+    {
+      "id": "B17",
+      "category": "csv",
+      "prompt": "[[B17]] Show the first rows of a two-row CSV.",
+      "requiresTool": true,
+      "expected": "B17 result: 2 rows"
+    },
+    {
+      "id": "B18",
+      "category": "csv",
+      "prompt": "[[B18]] Count unique values in column g.",
+      "requiresTool": true,
+      "expected": "B18 result: x appears twice"
+    },
+    {
+      "id": "B19",
+      "category": "csv",
+      "prompt": "[[B19]] Sum v grouped by g.",
+      "requiresTool": true,
+      "expected": "B19 result: y 5"
+    },
+    {
+      "id": "B20",
+      "category": "workspace",
+      "prompt": "[[B20]] Write notes/bench.txt with the word fixture.",
+      "requiresTool": true,
+      "expected": "B20 result: created notes/bench.txt"
+    },
+    {
+      "id": "B21",
+      "category": "workspace",
+      "prompt": "[[B21]] Read notes/bench.txt.",
+      "requiresTool": true,
+      "expected": "B21 result: fixture line"
+    },
+    {
+      "id": "B22",
+      "category": "workspace",
+      "prompt": "[[B22]] List workspace files.",
+      "requiresTool": true,
+      "expected": "B22 result: bench.txt listed"
+    },
+    {
+      "id": "B23",
+      "category": "workspace",
+      "prompt": "[[B23]] Search the workspace for fixture.",
+      "requiresTool": true,
+      "expected": "B23 result: notes/bench.txt"
+    },
+    {
+      "id": "B24",
+      "category": "chart",
+      "prompt": "[[B24]] Chart monthly units as bars.",
+      "requiresTool": true,
+      "expected": "B24 result: chart saved"
+    },
+    {
+      "id": "B25",
+      "category": "chart",
+      "prompt": "[[B25]] Chart the mix as a pie.",
+      "requiresTool": true,
+      "expected": "B25 result: chart saved"
+    },
+    {
+      "id": "B26",
+      "category": "multi-tool",
+      "prompt": "[[B26]] Compute 144/12 and 45 days after 2026-12-10.",
+      "requiresTool": true,
+      "expected": "B26 result: 12 and 2027-01-24"
+    },
+    {
+      "id": "B27",
+      "category": "multi-tool",
+      "prompt": "[[B27]] Write and read notes/roundtrip.txt.",
+      "requiresTool": true,
+      "expected": "B27 result: roundtrip ok"
+    },
+    {
+      "id": "B28",
+      "category": "multi-tool",
+      "prompt": "[[B28]] Validate JSON then uppercase valid.",
+      "requiresTool": true,
+      "expected": "B28 result: VALID"
+    },
+    {
+      "id": "B29",
+      "category": "multi-tool",
+      "prompt": "[[B29]] Read data/one.csv and describe it.",
+      "requiresTool": true,
+      "expected": "B29 result: mean 5"
+    },
+    {
+      "id": "B30",
+      "category": "text",
+      "prompt": "[[B30]] Count words in three words here and list JSON keys.",
+      "requiresTool": true,
+      "expected": "B30 result: 3 words, 3 keys"
+    }
+  ],
+  "results": [
+    {
+      "taskId": "B01",
+      "category": "arithmetic",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 200,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B02",
+      "category": "arithmetic",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 154,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B03",
+      "category": "arithmetic",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 158,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B04",
+      "category": "arithmetic",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 158,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B05",
+      "category": "arithmetic",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 154,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B06",
+      "category": "datetime",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 162,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B07",
+      "category": "datetime",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 159,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B08",
+      "category": "datetime",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 159,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B09",
+      "category": "text",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 160,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B10",
+      "category": "text",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 154,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B11",
+      "category": "text",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 152,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B12",
+      "category": "text",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 154,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B13",
+      "category": "json",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 156,
+      "tokens": 242,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B14",
+      "category": "json",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 154,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B15",
+      "category": "json",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 152,
+      "tokens": 243,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B16",
+      "category": "csv",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 175,
+      "tokens": 242,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B17",
+      "category": "csv",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 155,
+      "tokens": 242,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B18",
+      "category": "csv",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 152,
+      "tokens": 243,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B19",
+      "category": "csv",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 158,
+      "tokens": 242,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B20",
+      "category": "workspace",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 169,
+      "tokens": 242,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B21",
+      "category": "workspace",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 151,
+      "tokens": 242,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B22",
+      "category": "workspace",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 158,
+      "tokens": 242,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B23",
+      "category": "workspace",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 151,
+      "tokens": 241,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B24",
+      "category": "chart",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 162,
+      "tokens": 242,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B25",
+      "category": "chart",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 174,
+      "tokens": 242,
+      "llmCalls": 2,
+      "toolCalls": 1,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B26",
+      "category": "multi-tool",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 187,
+      "tokens": 357,
+      "llmCalls": 3,
+      "toolCalls": 2,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B27",
+      "category": "multi-tool",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 179,
+      "tokens": 356,
+      "llmCalls": 3,
+      "toolCalls": 2,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B28",
+      "category": "multi-tool",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 150,
+      "tokens": 355,
+      "llmCalls": 3,
+      "toolCalls": 2,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B29",
+      "category": "multi-tool",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 208,
+      "tokens": 470,
+      "llmCalls": 4,
+      "toolCalls": 3,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "B30",
+      "category": "text",
+      "group": "LangGraph agent (fixture)",
+      "success": true,
+      "latencyMs": 199,
+      "tokens": 358,
+      "llmCalls": 3,
+      "toolCalls": 2,
+      "notes": "Deterministic fixture model; measures the pipeline."
+    },
+    {
+      "taskId": "REAL-01",
+      "category": "real-model",
+      "group": "Pure LLM (real)",
+      "success": true,
+      "latencyMs": 626,
+      "tokens": 68,
+      "llmCalls": 1,
+      "toolCalls": 0,
+      "notes": "TTFT 624 ms"
+    },
+    {
+      "taskId": "REAL-02",
+      "category": "real-model",
+      "group": "Pure LLM (real)",
+      "success": true,
+      "latencyMs": 493,
+      "tokens": 60,
+      "llmCalls": 1,
+      "toolCalls": 0,
+      "notes": "TTFT 493 ms"
+    },
+    {
+      "taskId": "REAL-03",
+      "category": "real-model",
+      "group": "Pure LLM (real)",
+      "success": false,
+      "latencyMs": 535,
+      "tokens": 84,
+      "llmCalls": 1,
+      "toolCalls": 0,
+      "notes": "No tools available: the task is a capability gap, not a reasoning failure."
+    },
+    {
+      "taskId": "REAL-01",
+      "category": "real-model",
+      "group": "LangGraph agent (real)",
+      "success": true,
+      "latencyMs": 49188,
+      "tokens": 0,
+      "llmCalls": 0,
+      "toolCalls": 0,
+      "notes": "Anonymous queue latency; tools executed in the browser."
+    },
+    {
+      "taskId": "REAL-02",
+      "category": "real-model",
+      "group": "LangGraph agent (real)",
+      "success": true,
+      "latencyMs": 90291,
+      "tokens": 0,
+      "llmCalls": 0,
+      "toolCalls": 0,
+      "notes": "Anonymous queue latency; tools executed in the browser."
+    },
+    {
+      "taskId": "REAL-03",
+      "category": "real-model",
+      "group": "LangGraph agent (real)",
+      "success": true,
+      "latencyMs": 93426,
+      "tokens": 0,
+      "llmCalls": 0,
+      "toolCalls": 2,
+      "notes": "Anonymous queue latency; tools executed in the browser."
+    }
+  ],
+  "real": {
+    "generatedAt": "2026-12-09T17:36:35.851Z",
+    "provider": {
+      "baseUrl": "https://text.pollinations.ai/openai",
+      "model": "openai",
+      "tier": "anonymous free tier",
+      "credential": "none"
+    },
+    "disclaimer": "Both groups use the same public endpoint and model. The pure group has no tools. Latency includes the shared anonymous queue and is not a controlled laboratory measurement.",
+    "groups": {
+      "langgraph-agent": [
+        {
+          "taskId": "REAL-01",
+          "group": "langgraph-agent",
+          "status": "PASS",
+          "requiresTools": true,
+          "latencyMs": 49188,
+          "tokens": null,
+          "answer": "1484",
+          "toolCount": 0
+        },
+        {
+          "taskId": "REAL-02",
+          "group": "langgraph-agent",
+          "status": "PASS",
+          "requiresTools": true,
+          "latencyMs": 90291,
+          "tokens": null,
+          "answer": "2027-01-24",
+          "toolCount": 0
+        },
+        {
+          "taskId": "REAL-03",
+          "group": "langgraph-agent",
+          "status": "PASS",
+          "requiresTools": true,
+          "latencyMs": 93426,
+          "tokens": null,
+          "answer": "Created and read back notes/real.txt. It contains exactly:\n\nverified by a real model",
+          "toolCount": 2
+        }
+      ],
+      "pure-llm": [
+        {
+          "taskId": "REAL-01",
+          "group": "pure-llm",
+          "status": "PASS",
+          "requiresTools": false,
+          "ttftMs": 624,
+          "latencyMs": 626,
+          "tokens": 68,
+          "answer": "I can’t use a calculator tool here, but the exact result is **1,484**."
+        },
+        {
+          "taskId": "REAL-02",
+          "group": "pure-llm",
+          "status": "PASS",
+          "requiresTools": false,
+          "ttftMs": 493,
+          "latencyMs": 493,
+          "tokens": 60,
+          "answer": "2027-01-24"
+        },
+        {
+          "taskId": "REAL-03",
+          "group": "pure-llm",
+          "status": "FAIL",
+          "requiresTools": true,
+          "ttftMs": 534,
+          "latencyMs": 535,
+          "tokens": 84,
+          "answer": "I can’t access `workspace_write_file` or `workspace_read_file` in this environment, so I can’t create or verify the file.",
+          "note": "No tools available: the task is a capability gap, not a reasoning failure."
+        }
+      ]
+    },
+    "summary": {
+      "langgraph-agent": {
+        "tasks": 3,
+        "pass": 3
+      },
+      "pure-llm": {
+        "tasks": 3,
+        "pass": 2
+      },
+      "note": "REAL-03 is a tool-required task; the pure LLM cannot pass it because it has no workspace access."
+    }
+  },
+  "fixture": {
+    "generatedAt": "2026-12-09T17:34:38.577Z",
+    "mode": "fixture pipeline (deterministic OpenAI-compatible server, model mock-model-1)",
+    "disclaimer": "This benchmark measures the graph, tools, storage and UI. It is not a measure of model intelligence. Real-model results are in docs/qa/real-llm.json and docs/qa/real-llm-workspace.json.",
+    "implementation": "official @langchain/langgraph 1.7.7 · React 19 · Vite 7 · Chromium",
+    "environment": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+      "viewport": "1440x900",
+      "node": "v22.14.0",
+      "runDurationMs": 17626
+    },
+    "dataset": {
+      "tasks": 30,
+      "categories": [
+        "arithmetic",
+        "datetime",
+        "text",
+        "json",
+        "csv",
+        "workspace",
+        "chart",
+        "multi-tool"
+      ]
+    },
+    "tasks": [
+      {
+        "taskId": "B01",
+        "category": "arithmetic",
+        "success": true,
+        "latencyMs": 200,
+        "ttftMs": 65,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B02",
+        "category": "arithmetic",
+        "success": true,
+        "latencyMs": 154,
+        "ttftMs": 36,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B03",
+        "category": "arithmetic",
+        "success": true,
+        "latencyMs": 158,
+        "ttftMs": 30,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B04",
+        "category": "arithmetic",
+        "success": true,
+        "latencyMs": 158,
+        "ttftMs": 28,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B05",
+        "category": "arithmetic",
+        "success": true,
+        "latencyMs": 154,
+        "ttftMs": 26,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B06",
+        "category": "datetime",
+        "success": true,
+        "latencyMs": 162,
+        "ttftMs": 35,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B07",
+        "category": "datetime",
+        "success": true,
+        "latencyMs": 159,
+        "ttftMs": 28,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B08",
+        "category": "datetime",
+        "success": true,
+        "latencyMs": 159,
+        "ttftMs": 30,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B09",
+        "category": "text",
+        "success": true,
+        "latencyMs": 160,
+        "ttftMs": 34,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B10",
+        "category": "text",
+        "success": true,
+        "latencyMs": 154,
+        "ttftMs": 29,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B11",
+        "category": "text",
+        "success": true,
+        "latencyMs": 152,
+        "ttftMs": 32,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B12",
+        "category": "text",
+        "success": true,
+        "latencyMs": 154,
+        "ttftMs": 28,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B13",
+        "category": "json",
+        "success": true,
+        "latencyMs": 156,
+        "ttftMs": 35,
+        "iterations": 2,
+        "tokens": 242,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B14",
+        "category": "json",
+        "success": true,
+        "latencyMs": 154,
+        "ttftMs": 35,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B15",
+        "category": "json",
+        "success": true,
+        "latencyMs": 152,
+        "ttftMs": 28,
+        "iterations": 2,
+        "tokens": 243,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B16",
+        "category": "csv",
+        "success": true,
+        "latencyMs": 175,
+        "ttftMs": 34,
+        "iterations": 2,
+        "tokens": 242,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B17",
+        "category": "csv",
+        "success": true,
+        "latencyMs": 155,
+        "ttftMs": 29,
+        "iterations": 2,
+        "tokens": 242,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B18",
+        "category": "csv",
+        "success": true,
+        "latencyMs": 152,
+        "ttftMs": 33,
+        "iterations": 2,
+        "tokens": 243,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B19",
+        "category": "csv",
+        "success": true,
+        "latencyMs": 158,
+        "ttftMs": 32,
+        "iterations": 2,
+        "tokens": 242,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B20",
+        "category": "workspace",
+        "success": true,
+        "latencyMs": 169,
+        "ttftMs": 44,
+        "iterations": 2,
+        "tokens": 242,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B21",
+        "category": "workspace",
+        "success": true,
+        "latencyMs": 151,
+        "ttftMs": 34,
+        "iterations": 2,
+        "tokens": 242,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B22",
+        "category": "workspace",
+        "success": true,
+        "latencyMs": 158,
+        "ttftMs": 29,
+        "iterations": 2,
+        "tokens": 242,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B23",
+        "category": "workspace",
+        "success": true,
+        "latencyMs": 151,
+        "ttftMs": 35,
+        "iterations": 2,
+        "tokens": 241,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B24",
+        "category": "chart",
+        "success": true,
+        "latencyMs": 162,
+        "ttftMs": 36,
+        "iterations": 2,
+        "tokens": 242,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B25",
+        "category": "chart",
+        "success": true,
+        "latencyMs": 174,
+        "ttftMs": 33,
+        "iterations": 2,
+        "tokens": 242,
+        "expectedTools": 1
+      },
+      {
+        "taskId": "B26",
+        "category": "multi-tool",
+        "success": true,
+        "latencyMs": 187,
+        "ttftMs": 53,
+        "iterations": 3,
+        "tokens": 357,
+        "expectedTools": 2
+      },
+      {
+        "taskId": "B27",
+        "category": "multi-tool",
+        "success": true,
+        "latencyMs": 179,
+        "ttftMs": 55,
+        "iterations": 3,
+        "tokens": 356,
+        "expectedTools": 2
+      },
+      {
+        "taskId": "B28",
+        "category": "multi-tool",
+        "success": true,
+        "latencyMs": 150,
+        "ttftMs": 51,
+        "iterations": 3,
+        "tokens": 355,
+        "expectedTools": 2
+      },
+      {
+        "taskId": "B29",
+        "category": "multi-tool",
+        "success": true,
+        "latencyMs": 208,
+        "ttftMs": 79,
+        "iterations": 4,
+        "tokens": 470,
+        "expectedTools": 3
+      },
+      {
+        "taskId": "B30",
+        "category": "text",
+        "success": true,
+        "latencyMs": 199,
+        "ttftMs": 52,
+        "iterations": 3,
+        "tokens": 358,
+        "expectedTools": 2
+      }
+    ],
+    "summary": {
+      "successRate": "100%",
+      "success": 30,
+      "failure": 0,
+      "latencyP50": 158,
+      "latencyP95": 200,
+      "byCategory": {
+        "arithmetic": {
+          "tasks": 5,
+          "success": 5,
+          "p50": 158
+        },
+        "datetime": {
+          "tasks": 3,
+          "success": 3,
+          "p50": 159
+        },
+        "text": {
+          "tasks": 5,
+          "success": 5,
+          "p50": 154
+        },
+        "json": {
+          "tasks": 3,
+          "success": 3,
+          "p50": 154
+        },
+        "csv": {
+          "tasks": 4,
+          "success": 4,
+          "p50": 155
+        },
+        "workspace": {
+          "tasks": 4,
+          "success": 4,
+          "p50": 151
+        },
+        "chart": {
+          "tasks": 2,
+          "success": 2,
+          "p50": 162
+        },
+        "multi-tool": {
+          "tasks": 4,
+          "success": 4,
+          "p50": 179
+        }
+      }
+    },
+    "latencySamples": {
+      "count": 10,
+      "ttftP50": 31,
+      "ttftP95": 36,
+      "totalP50": 75,
+      "totalP95": 83,
+      "samples": [
+        {
+          "ttft": 25,
+          "total": 70,
+          "iterations": 2,
+          "tokens": 241
+        },
+        {
+          "ttft": 28,
+          "total": 78,
+          "iterations": 2,
+          "tokens": 241
+        },
+        {
+          "ttft": 34,
+          "total": 76,
+          "iterations": 2,
+          "tokens": 241
+        },
+        {
+          "ttft": 33,
+          "total": 74,
+          "iterations": 2,
+          "tokens": 241
+        },
+        {
+          "ttft": 31,
+          "total": 72,
+          "iterations": 2,
+          "tokens": 241
+        },
+        {
+          "ttft": 34,
+          "total": 75,
+          "iterations": 2,
+          "tokens": 241
+        },
+        {
+          "ttft": 28,
+          "total": 70,
+          "iterations": 2,
+          "tokens": 241
+        },
+        {
+          "ttft": 31,
+          "total": 83,
+          "iterations": 2,
+          "tokens": 241
+        },
+        {
+          "ttft": 34,
+          "total": 76,
+          "iterations": 2,
+          "tokens": 241
+        },
+        {
+          "ttft": 36,
+          "total": 80,
+          "iterations": 2,
+          "tokens": 241
+        }
+      ]
+    },
+    "toolLatency": {
+      "count": 36,
+      "p50": 1,
+      "p95": 4,
+      "samples": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        12,
+        1,
+        2,
+        1,
+        4,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "checkpoint": {
+      "saveMs": 2,
+      "restoreMs": 16,
+      "restoreWallMs": 154,
+      "note": "restoreMs is reported by the runtime around getState(); restoreWallMs includes a full page reload and repaint."
+    },
+    "memory": {
+      "usedJSHeapMB": 29.75,
+      "jsHeapLimitMB": 2088.55,
+      "domInteractiveMs": 13,
+      "domContentLoadedMs": 95,
+      "loadEventMs": 95,
+      "firstPaintMs": 40,
+      "firstContentfulPaintMs": 112,
+      "transferKB": 3
+    },
+    "tokens": {
+      "perRunTotal": 241,
+      "note": "fixture usage is fixed by the mock provider; real token counts are recorded in the real-LLM evidence."
+    },
+    "assets": [
+      {
+        "file": "assets/Markdown-DBbaSJjE.js",
+        "rawBytes": 47730
+      },
+      {
+        "file": "assets/Markdown-DBbaSJjE.js.map",
+        "rawBytes": 152965
+      },
+      {
+        "file": "assets/app-CucLyEow.js",
+        "rawBytes": 252804
+      },
+      {
+        "file": "assets/app-CucLyEow.js.map",
+        "rawBytes": 674600
+      },
+      {
+        "file": "assets/app-n49GrQq6.css",
+        "rawBytes": 39120
+      },
+      {
+        "file": "assets/base-DG1K1CIj.css",
+        "rawBytes": 8249
+      },
+      {
+        "file": "assets/base-ZiVwmbGg.js",
+        "rawBytes": 185347
+      },
+      {
+        "file": "assets/base-ZiVwmbGg.js.map",
+        "rawBytes": 875377
+      },
+      {
+        "file": "assets/benchmark-BXzs4vOk.js.map",
+        "rawBytes": 102
+      },
+      {
+        "file": "assets/docs-CLqggzzD.js",
+        "rawBytes": 4353
+      },
+      {
+        "file": "assets/docs-CLqggzzD.js.map",
+        "rawBytes": 10062
+      },
+      {
+        "file": "assets/docs-DS--_oRK.css",
+        "rawBytes": 4202
+      },
+      {
+        "file": "assets/landing-Bi8Mfd9c.css",
+        "rawBytes": 8605
+      },
+      {
+        "file": "assets/landing-V1_OpClv.js",
+        "rawBytes": 12020
+      },
+      {
+        "file": "assets/landing-V1_OpClv.js.map",
+        "rawBytes": 21169
+      },
+      {
+        "file": "assets/langgraph-B4kP_NWS.js",
+        "rawBytes": 1040144
+      },
+      {
+        "file": "assets/langgraph-B4kP_NWS.js.map",
+        "rawBytes": 4485860
+      },
+      {
+        "file": "assets/main-dashboard-BZRFkOD3.css",
+        "rawBytes": 16662
+      },
+      {
+        "file": "assets/main-dashboard-Cf75h2qe.js",
+        "rawBytes": 45400
+      },
+      {
+        "file": "assets/main-dashboard-Cf75h2qe.js.map",
+        "rawBytes": 106397
+      },
+      {
+        "file": "assets/markdown-DKB5KF8X.js",
+        "rawBytes": 92738
+      },
+      {
+        "file": "assets/markdown-DKB5KF8X.js.map",
+        "rawBytes": 339874
+      },
+      {
+        "file": "assets/qa-Cb261IEU.js.map",
+        "rawBytes": 95
+      },
+      {
+        "file": "assets/react-Bfuij6NQ.js",
+        "rawBytes": 11256
+      },
+      {
+        "file": "assets/react-Bfuij6NQ.js.map",
+        "rawBytes": 42225
+      },
+      {
+        "file": "assets/release-Cec3gykv.js",
+        "rawBytes": 154
+      },
+      {
+        "file": "assets/release-Cec3gykv.js.map",
+        "rawBytes": 100
+      },
+      {
+        "file": "assets/report-CfjW-QKF.js.map",
+        "rawBytes": 99
+      },
+      {
+        "file": "index.html",
+        "rawBytes": 2795
+      },
+      {
+        "file": "app/index.html",
+        "rawBytes": 2541
+      },
+      {
+        "file": "report/index.html",
+        "rawBytes": 1270
+      },
+      {
+        "file": "qa/index.html",
+        "rawBytes": 1243
+      },
+      {
+        "file": "benchmark/index.html",
+        "rawBytes": 1264
+      },
+      {
+        "file": "docs/index.html",
+        "rawBytes": 1359
+      }
+    ],
+    "gzipBytes": {
+      "assets/Markdown-DBbaSJjE.js": 47730,
+      "assets/app-CucLyEow.js": 252804,
+      "assets/base-ZiVwmbGg.js": 185347,
+      "assets/docs-CLqggzzD.js": 4353,
+      "assets/landing-V1_OpClv.js": 12020,
+      "assets/langgraph-B4kP_NWS.js": 1040144,
+      "assets/main-dashboard-Cf75h2qe.js": 45400,
+      "assets/markdown-DKB5KF8X.js": 92738,
+      "assets/react-Bfuij6NQ.js": 11256,
+      "assets/release-Cec3gykv.js": 154
+    }
+  },
+  "limitations": [
+    "The 30-task group uses a deterministic fixture model, not a language model; it measures graph, tool, storage and UI behaviour and must not be read as intelligence.",
+    "The real-model group uses the public Pollinations anonymous tier. Queueing makes latency noisy and not comparable to a paid endpoint.",
+    "The pure LLM group has no tools, so tool-required tasks are capability gaps by construction.",
+    "AGCore is a named future comparison candidate; no AGPilot/HDAI repository was modified and no AGCore numbers are claimed."
+  ]
+}

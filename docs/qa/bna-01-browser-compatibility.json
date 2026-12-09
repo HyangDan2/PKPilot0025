@@ -1,0 +1,110 @@
+{
+  "requirement": "BNA-01 Browser Compatibility Verification",
+  "generatedAt": "2026-12-09T15:55:36.588Z",
+  "bundle": "dist-spike (production Vite build)",
+  "servedUnder": "/PKPilot0025/",
+  "nodeVersion": "v22.14.0",
+  "results": [
+    {
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.18",
+      "durationMs": 134,
+      "consoleErrors": [],
+      "ok": true,
+      "checks": [
+        {
+          "id": "graph.structure",
+          "ok": true,
+          "detail": "nodes=__start__,agent,approval,tools,limit,__end__ edges=9"
+        },
+        {
+          "id": "graph.tool_loop",
+          "ok": true,
+          "detail": "llm calls=2 tool messages=1"
+        },
+        {
+          "id": "graph.final_answer",
+          "ok": true,
+          "detail": "last=The result is 1320."
+        },
+        {
+          "id": "graph.streaming",
+          "ok": true,
+          "detail": "token events=4 all={\"on_chain_start\":8,\"on_chain_end\":8,\"on_chat_model_start\":2,\"on_chat_model_end\":2,\"on_chain_stream\":3,\"on_chat_model_stream\":4}"
+        },
+        {
+          "id": "model.direct_stream",
+          "ok": true,
+          "detail": "chunks=6"
+        },
+        {
+          "id": "graph.messages_mode",
+          "ok": true,
+          "detail": "events=m:|m:|m:|m:|m:|m: total=6"
+        },
+        {
+          "id": "checkpoint.restore_state",
+          "ok": true,
+          "detail": "restored=4 original=4"
+        },
+        {
+          "id": "checkpoint.multi_turn_context",
+          "ok": true,
+          "detail": "last=Context retained."
+        },
+        {
+          "id": "approval.pause",
+          "ok": true,
+          "detail": "pending=1 next=tools"
+        },
+        {
+          "id": "approval.denied_no_write",
+          "ok": true,
+          "detail": "file=original"
+        },
+        {
+          "id": "approval.pause_before_write",
+          "ok": true,
+          "detail": "next=tools"
+        },
+        {
+          "id": "approval.approved_write",
+          "ok": true,
+          "detail": "file=approved"
+        },
+        {
+          "id": "provider.auth_error",
+          "ok": true,
+          "detail": "kind=authentication"
+        },
+        {
+          "id": "checkpoint.indexeddb_rows",
+          "ok": true,
+          "detail": "rows=8"
+        },
+        {
+          "id": "bundle.no_node_globals",
+          "ok": true,
+          "detail": "present=none"
+        }
+      ],
+      "errors": [],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+      "at": "2026-12-09T15:55:35.549Z"
+    },
+    {
+      "browser": "firefox",
+      "ok": false,
+      "blocked": true,
+      "durationMs": 131,
+      "error": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /workspace/.cache/ms-playwright/firefox-1495/firefox/firefox -no-remote -headless -profile /tmp/playwright_firefoxdev_profile-SzsWNi -juggler-pipe -silent\n<launched> pid=137\n[pid=137][err] [137] Sandbox: CanCreateUserNamespace() clone() failure: EPERM\n[pid=137][err] XPCOMGlueLoad error for file /workspace/.cache/ms-playwright/firefox-1495/firefox/libmozgtk.so:\n[pid=137][err] libharfbuzz.so.0: cannot open shared object file: No such file or directory"
+    },
+    {
+      "browser": "webkit",
+      "ok": false,
+      "blocked": true,
+      "durationMs": 840,
+      "error": "browserContext.newPage: Target page, context or browser has been closed"
+    }
+  ]
+}

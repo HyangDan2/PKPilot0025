@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph Trusted["Page origin"]
+    K["API key — module Map only"]
+    S["Settings — no secret persisted"]
+    R["Redactor — traces and errors"]
+    MD["Markdown: escape HTML → DOMPurify"]
+    L["Web Locks — one writer per workspace"]
+  end
+  subgraph Boundary["Policy boundary"]
+    P["Path normaliser · no traversal / absolute / backslash"]
+    H["HTTP guard · no private / loopback / credentials / mixed content"]
+    AP["Approval · overwrite · external HTTP · sensitive data"]
+    Z["ZIP guard · manifest · paths · 500 files / 50 MB"]
+  end
+  subgraph Untrusted["Untrusted input"]
+    M["Model output"]
+    F["Workspace files"]
+    T["Tool results"]
+    R2["Remote HTTP responses"]
+  end
+  M --> MD
+  M --> AP
+  F --> P
+  F --> MD
+  T --> MD
+  T --> AP
+  R2 --> T
+  K --> R
+  S --> K
+  P --> L
+  H --> AP
+  Z --> P

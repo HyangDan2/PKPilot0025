@@ -1,0 +1,48 @@
+erDiagram
+  WORKSPACE ||--o{ FILE : contains
+  WORKSPACE ||--o{ SESSION : has
+  SESSION ||--o{ CHECKPOINT : checkpoints
+  CHECKPOINT ||--o{ WRITE : pending_writes
+  WORKSPACE {
+    string id PK
+    string name
+    number createdAt
+    number updatedAt
+  }
+  FILE {
+    string workspaceId FK
+    string path PK
+    string kind
+    string mime
+    number size
+    blob content
+    number updatedAt
+  }
+  SESSION {
+    string id PK
+    string workspaceId FK
+    string title
+    string threadId
+    number messageCount
+    string status
+    number updatedAt
+  }
+  CHECKPOINT {
+    string threadId PK
+    string ns PK
+    string checkpointId PK
+    string parentId
+    bytes checkpoint
+    bytes metadata
+  }
+  WRITE {
+    string threadId PK
+    string ns PK
+    string checkpointId PK
+    string writeKey PK
+    string channel
+    string taskId
+    string taskPath
+    number idx
+    bytes value
+  }
