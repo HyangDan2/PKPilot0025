@@ -3,7 +3,7 @@
   "code": "PKPilot0025",
   "version": "0.1.0",
   "date": "2026-12-10",
-  "generatedAt": "2026-12-09T18:17:39.318Z",
+  "generatedAt": "2026-12-09T18:18:11.651Z",
   "commit": "6583767",
   "builtFrom": "6583767",
   "workingTreeDirty": true,
@@ -391,18 +391,18 @@
     },
     {
       "path": "docs/screenshots/01-onboarding.png",
-      "bytes": 163953,
-      "sha256": "3ae5fedf35228f2d4ac4d8bea0f135b2ea966c6330cb348b75c7b62e817c5fde"
+      "bytes": 163979,
+      "sha256": "382209299b7326a63a89454a68682de656e6778f65004e993826436a3ccc10a4"
     },
     {
       "path": "docs/screenshots/02-desktop-main.png",
-      "bytes": 193919,
-      "sha256": "d3ee89bd56085ffc260630722b98152d00ed1e8b88b3850b58ea3aa21424562f"
+      "bytes": 193825,
+      "sha256": "7521d19dce13a2bdb02766fa9cdf88fb78a913492a08e571eb582a3af2ddc3b8"
     },
     {
       "path": "docs/screenshots/03-desktop-light.png",
-      "bytes": 190673,
-      "sha256": "cdfbf3d37326855a5da1949b61e4b118624a18e953266b1b29d4611768794750"
+      "bytes": 190632,
+      "sha256": "311c349b4bf85354628ab43aaf233a92f2246d8b7708cf7baf8574dacf2e816e"
     },
     {
       "path": "docs/screenshots/04-mobile-main.png",
@@ -411,48 +411,48 @@
     },
     {
       "path": "docs/screenshots/05-runtime-inspector.png",
-      "bytes": 193919,
-      "sha256": "d3ee89bd56085ffc260630722b98152d00ed1e8b88b3850b58ea3aa21424562f"
+      "bytes": 193825,
+      "sha256": "7521d19dce13a2bdb02766fa9cdf88fb78a913492a08e571eb582a3af2ddc3b8"
     },
     {
       "path": "docs/screenshots/06-settings-provider.png",
-      "bytes": 151046,
-      "sha256": "bb02065737c36676297dd63c2a685d5492523bae1f7d5fffd14b7f27f7aa5764"
+      "bytes": 150969,
+      "sha256": "d50c4314427498763ef125a05399c361f3003675cffc327478682bede966113f"
     },
     {
       "path": "docs/screenshots/07-samples.png",
-      "bytes": 156288,
-      "sha256": "4dfcfb0522bd1dab033e2de97f896392e7b4ce785dcfc1e1ce0b567170a33b1e"
+      "bytes": 156224,
+      "sha256": "15c300d189f2b238d195b071bec2840ba96e4e63eefbeed73e869e457a487756"
     },
     {
       "path": "docs/screenshots/08-approval.png",
-      "bytes": 171038,
-      "sha256": "94a3dfc540f8639718fd48e09b240c58a5d78f002a36c4fd4d236f557e3af02c"
+      "bytes": 171097,
+      "sha256": "aaaf33478e507a1e49e55b5d1153dc360eb6cb1d198c7a5ce01110a5383521a7"
     },
     {
       "path": "docs/screenshots/09-chart-artifact.png",
-      "bytes": 193058,
-      "sha256": "6773367c2b4e7efae2aebe57b7c5f5e6484309b61f0f61ede082d3c5d2c06978"
+      "bytes": 193051,
+      "sha256": "8fac281f18faa3379d55e67c173428440f33b38191e78f923a84954ca3aaf981"
     },
     {
       "path": "docs/screenshots/10-workspace-files.png",
-      "bytes": 216216,
-      "sha256": "0db0be0bb9234542a12cf815e962c7ad24fa6cbb15615ffa4ad9bf948bdec4b8"
+      "bytes": 216207,
+      "sha256": "7d13ae268ece7d1f903015c8d68fcd66b824375b4bbc0600f6c79071fc17dc8e"
     },
     {
       "path": "docs/screenshots/11-engineering-dashboard.png",
-      "bytes": 107513,
-      "sha256": "0b54059bb76ab083df395c4818d90e1ac8ea87cfd9ff28d7daa5d957d1c0f563"
+      "bytes": 107241,
+      "sha256": "823510e650271355e1fc5334fb491d837ad44fb9132d54ec1caefca99133c610"
     },
     {
       "path": "docs/screenshots/12-qa-dashboard.png",
-      "bytes": 97039,
-      "sha256": "c7896a5943b7ceafaef3f82fc54b8c041ec421f742c4de2392144dbed34f4d07"
+      "bytes": 96975,
+      "sha256": "dba79c34ab7e29470d007d6c873d2e23d91927b4ccb20ccc75eec54b965fc9e5"
     },
     {
       "path": "docs/screenshots/13-benchmark-dashboard.png",
-      "bytes": 58024,
-      "sha256": "a02e64e6618967e80d7ca9ffdf3392bc02d6c1e5b9841d89665691df52185a77"
+      "bytes": 57957,
+      "sha256": "55bb73f5381a874f04d27e78c164c99a144ff9d6d332f1b1a17a384a46fc1040"
     },
     {
       "path": "docs/screenshots/14-docs-site.png",
@@ -910,7 +910,7 @@
   "artifactCount": 174,
   "package": {
     "path": "release/runa-pkpilot0025-v0.1.0.zip",
-    "bytes": 7124966,
-    "sha256": "5f4cfa3216f45ecad8d423f815056cbba0e735ccbea7aa174bd37ed3b1896983"
+    "bytes": 7124319,
+    "sha256": "02155e7de81d9dab1c6269511f747081c40c67cdd75e6f9d80cfd16bf40682c3"
   }
 }
