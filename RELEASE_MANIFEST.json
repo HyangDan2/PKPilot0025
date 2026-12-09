@@ -3,7 +3,7 @@
   "code": "PKPilot0025",
   "version": "0.1.0",
   "date": "2026-12-10",
-  "generatedAt": "2026-12-09T18:18:11.651Z",
+  "generatedAt": "2026-12-09T18:18:44.377Z",
   "commit": "6583767",
   "builtFrom": "6583767",
   "workingTreeDirty": true,
@@ -902,15 +902,85 @@
       "sha256": "ccfd7885774633f699298c024794f5b4d665064271e2c58b447a3c8c2afd4a3a"
     },
     {
+      "path": "dist/screenshots/01-onboarding.png",
+      "bytes": 163979,
+      "sha256": "382209299b7326a63a89454a68682de656e6778f65004e993826436a3ccc10a4"
+    },
+    {
+      "path": "dist/screenshots/02-desktop-main.png",
+      "bytes": 193825,
+      "sha256": "7521d19dce13a2bdb02766fa9cdf88fb78a913492a08e571eb582a3af2ddc3b8"
+    },
+    {
+      "path": "dist/screenshots/03-desktop-light.png",
+      "bytes": 190632,
+      "sha256": "311c349b4bf85354628ab43aaf233a92f2246d8b7708cf7baf8574dacf2e816e"
+    },
+    {
+      "path": "dist/screenshots/04-mobile-main.png",
+      "bytes": 28200,
+      "sha256": "8cb28f4e2082f2ab9976c015f4ea2b3432a66797cd2c7288d55ecfff0a36b5f2"
+    },
+    {
+      "path": "dist/screenshots/05-runtime-inspector.png",
+      "bytes": 193825,
+      "sha256": "7521d19dce13a2bdb02766fa9cdf88fb78a913492a08e571eb582a3af2ddc3b8"
+    },
+    {
+      "path": "dist/screenshots/06-settings-provider.png",
+      "bytes": 150969,
+      "sha256": "d50c4314427498763ef125a05399c361f3003675cffc327478682bede966113f"
+    },
+    {
+      "path": "dist/screenshots/07-samples.png",
+      "bytes": 156224,
+      "sha256": "15c300d189f2b238d195b071bec2840ba96e4e63eefbeed73e869e457a487756"
+    },
+    {
+      "path": "dist/screenshots/08-approval.png",
+      "bytes": 171097,
+      "sha256": "aaaf33478e507a1e49e55b5d1153dc360eb6cb1d198c7a5ce01110a5383521a7"
+    },
+    {
+      "path": "dist/screenshots/09-chart-artifact.png",
+      "bytes": 193051,
+      "sha256": "8fac281f18faa3379d55e67c173428440f33b38191e78f923a84954ca3aaf981"
+    },
+    {
+      "path": "dist/screenshots/10-workspace-files.png",
+      "bytes": 216207,
+      "sha256": "7d13ae268ece7d1f903015c8d68fcd66b824375b4bbc0600f6c79071fc17dc8e"
+    },
+    {
+      "path": "dist/screenshots/11-engineering-dashboard.png",
+      "bytes": 107241,
+      "sha256": "823510e650271355e1fc5334fb491d837ad44fb9132d54ec1caefca99133c610"
+    },
+    {
+      "path": "dist/screenshots/12-qa-dashboard.png",
+      "bytes": 96975,
+      "sha256": "dba79c34ab7e29470d007d6c873d2e23d91927b4ccb20ccc75eec54b965fc9e5"
+    },
+    {
+      "path": "dist/screenshots/13-benchmark-dashboard.png",
+      "bytes": 57957,
+      "sha256": "55bb73f5381a874f04d27e78c164c99a144ff9d6d332f1b1a17a384a46fc1040"
+    },
+    {
+      "path": "dist/screenshots/14-docs-site.png",
+      "bytes": 123949,
+      "sha256": "8af281cf6b0559d52981ee76a9aacebe14ecdf85e8b53df5a626ed5a87e2bd39"
+    },
+    {
       "path": "dist/sw.js",
       "bytes": 3385,
       "sha256": "890e8fa2f3aa3f1966f949198b74a4cb9199ab735e6e3049ad9f772a8e62d905"
     }
   ],
-  "artifactCount": 174,
+  "artifactCount": 188,
   "package": {
     "path": "release/runa-pkpilot0025-v0.1.0.zip",
-    "bytes": 7124319,
-    "sha256": "02155e7de81d9dab1c6269511f747081c40c67cdd75e6f9d80cfd16bf40682c3"
+    "bytes": 9086540,
+    "sha256": "aa03ae75b31193e281ffa9623c959b4cfc1b072c2aae2258cc31e3e705863eec"
   }
 }
