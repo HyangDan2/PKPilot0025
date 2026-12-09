@@ -97,7 +97,7 @@ export function Landing() {
           </div>
           <figure className="hero-visual">
             <div className="hero-frame">
-              <img src={`${BASE}screenshots/01-desktop-main.png`} alt="Rúna desktop interface: workspace explorer, conversation and runtime inspector." loading="eager" width="1440" height="900" />
+              <img src={`${BASE}screenshots/02-desktop-main.png`} alt="Rúna desktop interface: workspace explorer, conversation and runtime inspector." loading="eager" width="1440" height="900" />
             </div>
             <figcaption>Desktop workspace: file explorer, conversation, and the live LangGraph inspector.</figcaption>
           </figure>
@@ -128,19 +128,19 @@ export function Landing() {
           </div>
           <div className="screen-grid">
             <figure>
-              <img src={`${BASE}screenshots/05-agent-streaming.png`} alt="Streaming answer with the agent node active in the runtime inspector." loading="lazy" />
+              <img src={`${BASE}screenshots/05-runtime-inspector.png`} alt="Streaming answer with the agent node active in the runtime inspector." loading="lazy" />
               <figcaption>Streaming response and live node state</figcaption>
             </figure>
             <figure>
-              <img src={`${BASE}screenshots/07-multi-tool.png`} alt="Two tool calls executed in sequence with results shown in the inspector." loading="lazy" />
+              <img src={`${BASE}screenshots/10-workspace-files.png`} alt="Two tool calls executed in sequence with results shown in the inspector." loading="lazy" />
               <figcaption>Multi-tool execution</figcaption>
             </figure>
             <figure>
-              <img src={`${BASE}screenshots/08-csv-chart.png`} alt="CSV analysis with a bar chart rendered from the create_chart tool." loading="lazy" />
+              <img src={`${BASE}screenshots/09-chart-artifact.png`} alt="CSV analysis with a bar chart rendered from the create_chart tool." loading="lazy" />
               <figcaption>CSV analysis and chart artifact</figcaption>
             </figure>
             <figure>
-              <img src={`${BASE}screenshots/02-mobile-main.png`} alt="Rúna mobile layout with collapsible panels and conversation-first layout." loading="lazy" />
+              <img src={`${BASE}screenshots/04-mobile-main.png`} alt="Rúna mobile layout with collapsible panels and conversation-first layout." loading="lazy" />
               <figcaption>Mobile, conversation-first</figcaption>
             </figure>
           </div>

@@ -1,19 +1,12 @@
 {
-  "generatedAt": "2026-12-09T16:06:48.775Z",
+  "generatedAt": "2026-12-09T18:20:04.816Z",
   "base": "/PKPilot0025/",
   "results": [
     {
       "route": "/",
       "status": 200,
       "title": "Rúna — Browser-Native AI Agent | HD2Lab",
-      "errors": [
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "Failed to load resource: the server responded with a status of 404 (Not Found)"
-      ]
+      "errors": []
     },
     {
       "route": "/app/",

@@ -3,7 +3,7 @@
   "code": "PKPilot0025",
   "version": "0.1.0",
   "date": "2026-12-10",
-  "generatedAt": "2026-12-09T18:18:44.377Z",
+  "generatedAt": "2026-12-09T18:21:25.815Z",
   "commit": "6583767",
   "builtFrom": "6583767",
   "workingTreeDirty": true,
@@ -356,8 +356,8 @@
     },
     {
       "path": "docs/qa/local-smoke.json",
-      "bytes": 1632,
-      "sha256": "a8914e21ea4d37b87308c9cf8c92d2fe9017f37b1a7608ba91febc2f4e0f437a"
+      "bytes": 1086,
+      "sha256": "c0f96ee143286e1b33d54086a899e862d96eec193462dc39cf155268b122d069"
     },
     {
       "path": "docs/qa/playwright-results.json",
@@ -503,8 +503,8 @@
   "dist": [
     {
       "path": "dist/404.html",
-      "bytes": 2751,
-      "sha256": "12c0adf1da6c6177896db8c8ca1f9f6b103ede64e859b9c8f0aca54013037950"
+      "bytes": 2763,
+      "sha256": "599510be65c2c2438ce892de633b8940f306e9d6fc9fc8d100fb069c2822d5f5"
     },
     {
       "path": "dist/app/index.html",
@@ -592,14 +592,14 @@
       "sha256": "4f742b9a4dea90e0ad6350a672b30b2af6d7742020b294ca433379d54c3556d1"
     },
     {
-      "path": "dist/assets/landing-6mG-mwkZ.js",
-      "bytes": 12053,
-      "sha256": "dfddc34db51003407f8dc7dcccb9bef7c2755948157716a82b0ba9bc247b8a70"
+      "path": "dist/assets/landing-AhZDeRuH.js",
+      "bytes": 12065,
+      "sha256": "dd242a0e85b45534d58843d115d24ed62c45569701cda5d14f3199d31b117ada"
     },
     {
-      "path": "dist/assets/landing-6mG-mwkZ.js.map",
-      "bytes": 21169,
-      "sha256": "5a598fe6afab1d38d995701ef6cc180a4792034fb156fd2cf7de5602a1afd473"
+      "path": "dist/assets/landing-AhZDeRuH.js.map",
+      "bytes": 21181,
+      "sha256": "b27395391423433b2fbecb6ef02bc1229d4494ad35a25f4ae30265eb8abaf4ae"
     },
     {
       "path": "dist/assets/landing-Bi8Mfd9c.css",
@@ -884,7 +884,7 @@
     {
       "path": "dist/index.html",
       "bytes": 2883,
-      "sha256": "6bc9dff8d917447e95166791f652f162791de125ef11b7d2491c3bff22d143eb"
+      "sha256": "0f305555d35279ecac448f5222b76ee444bca92e3f47c16dbd43a2bacce2c772"
     },
     {
       "path": "dist/manifest.webmanifest",
@@ -980,7 +980,7 @@
   "artifactCount": 188,
   "package": {
     "path": "release/runa-pkpilot0025-v0.1.0.zip",
-    "bytes": 9086540,
-    "sha256": "aa03ae75b31193e281ffa9623c959b4cfc1b072c2aae2258cc31e3e705863eec"
+    "bytes": 9086533,
+    "sha256": "24fdb8155eeb94191606e4f6ce5ab436c59cc3d7e89f345fe49ede99ad463b49"
   }
 }
