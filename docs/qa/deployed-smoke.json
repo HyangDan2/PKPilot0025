@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-10T04:29:33.263Z",
+  "base": "https://hyangdan2.github.io/PKPilot0025/",
+  "results": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "Rúna — Browser-Native AI Agent | HD2Lab",
+      "errors": []
+    },
+    {
+      "route": "/app/",
+      "status": 200,
+      "title": "Rúna — Browser-Native AI Agent",
+      "errors": []
+    },
+    {
+      "route": "/docs/",
+      "status": 200,
+      "title": "Rúna — Documentation | HD2Lab",
+      "errors": []
+    },
+    {
+      "route": "/report/",
+      "status": 200,
+      "title": "Rúna — Engineering | HD2Lab",
+      "errors": []
+    },
+    {
+      "route": "/qa/",
+      "status": 200,
+      "title": "Rúna — QA | HD2Lab",
+      "errors": []
+    },
+    {
+      "route": "/benchmark/",
+      "status": 200,
+      "title": "Rúna — Benchmark | HD2Lab",
+      "errors": []
+    },
+    {
+      "route": "/does-not-exist",
+      "status": 404,
+      "title": "Page not found — Rúna",
+      "errors": []
+    }
+  ],
+  "pass": true
+}

@@ -1,25 +1,69 @@
 {
-  "generatedAt": "2026-12-10T01:17:00Z",
+  "generatedAt": "2026-12-10T04:46:00Z",
   "workOrder": "WO-BNA-02",
-  "status": "BLOCKED",
+  "status": "PASS",
   "url": "https://hyangdan2.github.io/PKPilot0025/",
   "demoUrl": "https://hyangdan2.github.io/PKPilot0025/app/?mode=mock",
-  "attempted": [
-    "git remote add origin https://github.com/HyangDan2/PKPilot0025.git",
-    "git push -u origin beta"
+  "workflow": {
+    "name": "Deploy Rúna to GitHub Pages",
+    "runId": 48472144136,
+    "runUrl": "https://github.com/HyangDan2/PKPilot0025/actions/runs/48472144136",
+    "headSha": "70bc474ed3de3a2faaab1590804a722acf227498",
+    "event": "push",
+    "branch": "main",
+    "conclusion": "success",
+    "buildSeconds": 44,
+    "deploySeconds": 10,
+    "createdAt": "2026-12-10T04:27:57Z",
+    "updatedAt": "2026-12-10T04:28:59Z"
+  },
+  "pages": {
+    "buildType": "workflow",
+    "sourceBranch": "main",
+    "httpsEnforced": true,
+    "public": true,
+    "deploymentSha": "70bc474ed3de3a2faaab1590804a722acf227498"
+  },
+  "routes": [
+    { "route": "/", "status": 200, "title": "Rúna — Browser-Native AI Agent | HD2Lab" },
+    { "route": "/app/", "status": 200, "title": "Rúna — Browser-Native AI Agent" },
+    { "route": "/app/?mode=mock", "status": 200, "title": "Rúna — Browser-Native AI Agent" },
+    { "route": "/docs/", "status": 200, "title": "Rúna — Documentation | HD2Lab" },
+    { "route": "/report/", "status": 200, "title": "Rúna — Engineering | HD2Lab" },
+    { "route": "/qa/", "status": 200, "title": "Rúna — QA | HD2Lab" },
+    { "route": "/benchmark/", "status": 200, "title": "Rúna — Benchmark | HD2Lab" },
+    { "route": "/does-not-exist", "status": 404, "title": "Page not found — Rúna" }
   ],
-  "error": "! [remote rejected] beta -> beta (refusing to allow a GitHub App to create or update workflow `.github/workflows/pages.yml` without `workflows` permission)",
-  "cause": "The Pickle GitHub App installation on HyangDan2 has contents:write and actions:write but not workflows:write or pages:write (installation 179718766). GitHub rejects any push that adds or modifies a workflow file without that permission. The repository is empty, so the baseline commit abfa7d4 (which adds .github/workflows/pages.yml) is part of the first push.",
-  "notDone": [
-    "No branch was pushed. The remote repository is still empty.",
-    "GitHub Pages is not enabled; has_pages=false.",
-    "No live smoke test was run, and no tag was pushed."
-  ],
-  "unblock": "Grant the app Workflows: read and write and Pages: read and write at https://github.com/settings/installations/179718766, then push beta, merge to main, enable Pages (GitHub Actions source) and run scripts/smoke-deployed.mjs against the live URL.",
-  "localEvidence": {
-    "build": "vite build PASS (dist served locally under /PKPilot0025/)",
-    "mockE2E": "16/16 PASS in Chromium against the production build",
-    "realE2E": "30/30 PASS",
-    "realLlm": "3/3 PASS"
-  }
+  "assets": {
+    "manifest": "/PKPilot0025/manifest.webmanifest 200 application/manifest+json",
+    "serviceWorker": "/PKPilot0025/sw.js 200 application/javascript",
+    "icons": "/PKPilot0025/icons/favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png — all 200",
+    "ogImage": "/PKPilot0025/brand/og-image.png 200 (244 KB)",
+    "internalReferences": "22 same-origin href/src references across the six published pages, 0 broken"
+  },
+  "mockMode": {
+    "banner": "MOCK MODE — Simulated model, real runtime. visible on /app/?mode=mock",
+    "M02": "calculator executed by the real runtime: (1280 * 1.15) + sqrt(144) = 1484, tool trace in the inspector",
+    "M04": "chart toggle renders the CSV chart artifact",
+    "M07": "workspace write visible in the file explorer",
+    "M08": "approval gate shown for a sensitive action, approve path completes the run",
+    "mobile390x844": "Mock Mode boots, banner and composer usable",
+    "firstVisit": "onboarding modal offers 'Try Demo Without API Key' and opens Mock Mode",
+    "landingDemoCta": "landing 'Try the Demo' opens /PKPilot0025/app/?mode=mock"
+  },
+  "consoleErrors": 0,
+  "evidence": {
+    "smokeScript": "scripts/smoke-deployed.mjs (6 routes + 404, console errors 0) — exit 0",
+    "evidenceScript": "scripts/smoke-live-evidence.mjs (17 checks, 13 screenshots)",
+    "screenshots": "/workspace/downloads/pkpilot0025-bna-02/live/"
+  },
+  "history": [
+    {
+      "generatedAt": "2026-12-10T01:17:00Z",
+      "status": "BLOCKED",
+      "error": "! [remote rejected] beta -> beta (refusing to allow a GitHub App to create or update workflow `.github/workflows/pages.yml` without `workflows` permission)",
+      "cause": "The Pickle GitHub App installation on HyangDan2 had contents:write and actions:write but not workflows:write or pages:write (installation 179718766).",
+      "resolvedBy": "The Pages workflow was added back through the GitHub web UI as .github/workflows/pages.yml (commit 70bc474), which triggered run 48472144136."
+    }
+  ]
 }

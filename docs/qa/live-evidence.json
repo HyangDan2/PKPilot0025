@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-10T04:30:42.748Z",
+  "base": "https://hyangdan2.github.io/PKPilot0025/",
+  "shots": [
+    "/workspace/downloads/pkpilot0025-bna-02/live/landing.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/app-mock-first-visit.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/app-mock-after-onboarding.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/app-mock.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/app-mock-m02-tool-trace.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/app-mock-m04-chart.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/app-mock-m07-workspace.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/app-mock-m08-approval.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/app-mock-mobile.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/report.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/qa.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/docs.png",
+    "/workspace/downloads/pkpilot0025-bna-02/live/benchmark.png"
+  ],
+  "checks": [
+    {
+      "name": "landing 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "landing title",
+      "ok": true,
+      "detail": "Rúna — Browser-Native AI Agent | HD2Lab"
+    },
+    {
+      "name": "app/?mode=mock 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "first-visit onboarding modal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding opens Mock Mode",
+      "ok": true
+    },
+    {
+      "name": "seeded app/?mode=mock 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mock banner visible",
+      "ok": true
+    },
+    {
+      "name": "mock banner bar",
+      "ok": true
+    },
+    {
+      "name": "M02 produced messages",
+      "ok": true,
+      "detail": "messages=3"
+    },
+    {
+      "name": "M02 tool trace rendered",
+      "ok": true,
+      "detail": "rows=1 text=\"calculator\\n1ms\\n{\\n  \\\"expression\\\": \\\"(1280 * 1.15) + sqrt(144)\\\"\\n}\\n{\\\"expression\\\":\\\"(1280 * 1.15) + sqrt(144)\\\",\\\"result\\\":1484,\\\"formatted\\\":\\\"1484\\\"}\""
+    },
+    {
+      "name": "M04 chart toggle",
+      "ok": true
+    },
+    {
+      "name": "M08 approval gate appears",
+      "ok": true
+    },
+    {
+      "name": "mobile mock bar",
+      "ok": true
+    },
+    {
+      "name": "report/ 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "qa/ 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "docs/ 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "benchmark/ 200",
+      "ok": true,
+      "detail": "status=200"
+    }
+  ],
+  "consoleErrors": [],
+  "pass": true
+}

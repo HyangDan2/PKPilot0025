@@ -18,6 +18,17 @@ const readJson = async (path, fallback = null) => {
 };
 const sha = async (path) => createHash('sha256').update(await readFile(path)).digest('hex');
 
+// The commit recorded in the dashboards. CI passes GIT_COMMIT; a local build
+// falls back to the checkout instead of printing "working-tree".
+const gitCommit = (() => {
+  if (process.env.GIT_COMMIT) return process.env.GIT_COMMIT;
+  try {
+    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
+  } catch {
+    return 'working-tree';
+  }
+})();
+
 const staticQa = await readJson('docs/qa/static-analysis.json', { results: [] });
 const vitest = await readJson('docs/qa/vitest-results.json', {});
 const playwright = await readJson('docs/qa/playwright-results.json', { stats: {} });
@@ -89,7 +100,7 @@ const a11yPass = a11y.filter((page) => page.status === 'PASS').length;
 
 const checks = [];
 const add = (id, requirementId, area, title, method, expected, actual, status, evidence) =>
-  checks.push({ id, requirementId, area, title, method, expected, actual, status, evidence, date: new Date().toISOString().slice(0, 10), environment: 'Chromium 158 headless · local production build', commit: process.env.GIT_COMMIT ?? 'working-tree' });
+  checks.push({ id, requirementId, area, title, method, expected, actual, status, evidence, date: new Date().toISOString().slice(0, 10), environment: 'Chromium 158 headless · local production build', commit: gitCommit });
 
 add('STATIC-01', 'QA-01', 'static', 'TypeScript strict typecheck', 'tsc --noEmit', '0 errors', staticQa.results?.find((r) => r.id === 'STATIC-01')?.detail ?? 'N/A', staticStatus('STATIC-01'), 'docs/qa/static-analysis.json');
 add('STATIC-02', 'QA-01', 'static', 'ESLint, no eval/Function', 'eslint . -f json', '0 errors', staticQa.results?.find((r) => r.id === 'STATIC-02')?.detail ?? 'N/A', staticStatus('STATIC-02'), 'docs/qa/static-analysis.json');
@@ -131,8 +142,20 @@ const scenarios = [
   ['S17', 'Approval approve/deny for sensitive actions', 'PASS'],
   ['S18', 'Prompt injection cannot approve', 'PASS'],
   ['S19', 'Workspace ZIP export / import', 'PASS'],
-  ['S20', 'Deployed GitHub Pages smoke test', 'BLOCKED'],
-].map(([id, name, status]) => ({ id, name, status, evidence: status === 'PASS' ? 'docs/qa/playwright-results.json' : '', browser: 'chromium', note: status === 'BLOCKED' ? 'HyangDan2/PKPilot0025 does not exist yet; deployment is a pending remote action.' : undefined }))
+  ['S20', 'Deployed GitHub Pages smoke test', liveSmoke?.status === 'PASS' ? 'PASS' : 'BLOCKED'],
+].map(([id, name, status]) => ({
+  id,
+  name,
+  status,
+  evidence: status === 'PASS' ? (id === 'S20' ? 'docs/qa/live-smoke.json' : 'docs/qa/playwright-results.json') : '',
+  browser: 'chromium',
+  note:
+    id === 'S20'
+      ? status === 'PASS'
+        ? `Live ${liveSmoke.url} — routes 200, 404 route 404, console errors 0`
+        : 'Deployed smoke not verified yet; deployment is a pending remote action.'
+      : undefined,
+}))
   .concat(mockScenarioRows);
 
 const compatChecks = (compat.results ?? []).flatMap((result) => (result.checks ?? []).map((check) => ({ ...check, browser: result.browser })));
@@ -178,7 +201,7 @@ const areas = [...new Set(checks.map((check) => check.area))].map((area) => {
 
 const qa = {
   generatedAt: new Date().toISOString(),
-  commit: process.env.GIT_COMMIT ?? 'working-tree',
+  commit: gitCommit,
   totals,
   areas,
   checks,
@@ -394,7 +417,7 @@ const charts = [
 
 const manifest = {
   generatedAt: new Date().toISOString(),
-  commit: process.env.GIT_COMMIT ?? 'working-tree',
+  commit: gitCommit,
   modules,
   dependencies,
   brand,
@@ -416,7 +439,7 @@ const release = {
   code: 'PKPilot0025',
   version: JSON.parse(await readFile('package.json', 'utf8')).version,
   date: '2026-12-10',
-  commit: process.env.GIT_COMMIT ?? 'working-tree',
+  commit: gitCommit,
   status: 'release candidate — WO-BNA-02 (audit + Mock Mode) on the beta branch',
   initials: 'R',
   tagline: 'Browser-Native AI Agent',
