@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-10T01:17:00Z",
+  "workOrder": "WO-BNA-02",
+  "status": "BLOCKED",
+  "url": "https://hyangdan2.github.io/PKPilot0025/",
+  "demoUrl": "https://hyangdan2.github.io/PKPilot0025/app/?mode=mock",
+  "attempted": [
+    "git remote add origin https://github.com/HyangDan2/PKPilot0025.git",
+    "git push -u origin beta"
+  ],
+  "error": "! [remote rejected] beta -> beta (refusing to allow a GitHub App to create or update workflow `.github/workflows/pages.yml` without `workflows` permission)",
+  "cause": "The Pickle GitHub App installation on HyangDan2 has contents:write and actions:write but not workflows:write or pages:write (installation 179718766). GitHub rejects any push that adds or modifies a workflow file without that permission. The repository is empty, so the baseline commit abfa7d4 (which adds .github/workflows/pages.yml) is part of the first push.",
+  "notDone": [
+    "No branch was pushed. The remote repository is still empty.",
+    "GitHub Pages is not enabled; has_pages=false.",
+    "No live smoke test was run, and no tag was pushed."
+  ],
+  "unblock": "Grant the app Workflows: read and write and Pages: read and write at https://github.com/settings/installations/179718766, then push beta, merge to main, enable Pages (GitHub Actions source) and run scripts/smoke-deployed.mjs against the live URL.",
+  "localEvidence": {
+    "build": "vite build PASS (dist served locally under /PKPilot0025/)",
+    "mockE2E": "16/16 PASS in Chromium against the production build",
+    "realE2E": "30/30 PASS",
+    "realLlm": "3/3 PASS"
+  }
+}
