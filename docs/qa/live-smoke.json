@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-10T04:46:00Z",
+  "generatedAt": "2026-12-10T09:00:29Z",
   "workOrder": "WO-BNA-02",
   "status": "PASS",
   "url": "https://hyangdan2.github.io/PKPilot0025/",
   "demoUrl": "https://hyangdan2.github.io/PKPilot0025/app/?mode=mock",
   "workflow": {
     "name": "Deploy Rúna to GitHub Pages",
-    "runId": 48472144136,
-    "runUrl": "https://github.com/HyangDan2/PKPilot0025/actions/runs/48472144136",
-    "headSha": "70bc474ed3de3a2faaab1590804a722acf227498",
+    "runId": 48509759914,
+    "runUrl": "https://github.com/HyangDan2/PKPilot0025/actions/runs/48509759914",
+    "headSha": "7336348ea15f67447aa54ddfd3ef4b835d897a9b",
     "event": "push",
     "branch": "main",
     "conclusion": "success",
-    "buildSeconds": 44,
-    "deploySeconds": 10,
-    "createdAt": "2026-12-10T04:27:57Z",
-    "updatedAt": "2026-12-10T04:28:59Z"
+    "buildSeconds": 36,
+    "deploySeconds": 11,
+    "createdAt": "2026-12-10T08:58:25Z",
+    "updatedAt": "2026-12-10T08:59:19Z"
   },
   "pages": {
     "buildType": "workflow",
     "sourceBranch": "main",
     "httpsEnforced": true,
     "public": true,
-    "deploymentSha": "70bc474ed3de3a2faaab1590804a722acf227498"
+    "deploymentSha": "7336348ea15f67447aa54ddfd3ef4b835d897a9b"
   },
   "routes": [
     { "route": "/", "status": 200, "title": "Rúna — Browser-Native AI Agent | HD2Lab" },
@@ -39,7 +39,7 @@
     "serviceWorker": "/PKPilot0025/sw.js 200 application/javascript",
     "icons": "/PKPilot0025/icons/favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png — all 200",
     "ogImage": "/PKPilot0025/brand/og-image.png 200 (244 KB)",
-    "internalReferences": "22 same-origin href/src references across the six published pages, 0 broken"
+    "internalReferences": "22 same-origin href/src references across the six published pages, 0 broken (measured 2026-12-10T04:46Z, unchanged since)"
   },
   "mockMode": {
     "banner": "MOCK MODE — Simulated model, real runtime. visible on /app/?mode=mock",
@@ -49,11 +49,21 @@
     "M08": "approval gate shown for a sensitive action, approve path completes the run",
     "mobile390x844": "Mock Mode boots, banner and composer usable",
     "firstVisit": "onboarding modal offers 'Try Demo Without API Key' and opens Mock Mode",
-    "landingDemoCta": "landing 'Try the Demo' opens /PKPilot0025/app/?mode=mock"
+    "landingDemoCta": "landing 'Try Demo' opens /PKPilot0025/app/?mode=mock"
+  },
+  "reportDashboard": {
+    "checkedAt": "2026-12-10T08:59:39Z",
+    "url": "https://hyangdan2.github.io/PKPilot0025/report/",
+    "verdictInputs": "GitHub Pages deployment — PASS, 7 published URLs return 200",
+    "smokeTest": "3/3 PASS — routes, asset paths, live Mock Mode with 0 console errors",
+    "conclusion": "BLOCKED — release gates incomplete: 30/32 checks pass, Firefox and WebKit E2E remain blocked by container host limits",
+    "consoleErrors": 0,
+    "evidence": "/workspace/downloads/pkpilot0025-bna-02/live/report-fixed.png"
   },
   "consoleErrors": 0,
   "evidence": {
-    "smokeScript": "scripts/smoke-deployed.mjs (6 routes + 404, console errors 0) — exit 0",
+    "smokeScript": "scripts/smoke-deployed.mjs (6 routes + 404, console errors 0) — exit 0 at 2026-12-10T08:59:50Z",
+    "routeTable": "docs/qa/deployed-smoke.json",
     "evidenceScript": "scripts/smoke-live-evidence.mjs (17 checks, 13 screenshots)",
     "screenshots": "/workspace/downloads/pkpilot0025-bna-02/live/"
   },
@@ -64,6 +74,16 @@
       "error": "! [remote rejected] beta -> beta (refusing to allow a GitHub App to create or update workflow `.github/workflows/pages.yml` without `workflows` permission)",
       "cause": "The Pickle GitHub App installation on HyangDan2 had contents:write and actions:write but not workflows:write or pages:write (installation 179718766).",
       "resolvedBy": "The Pages workflow was added back through the GitHub web UI as .github/workflows/pages.yml (commit 70bc474), which triggered run 48472144136."
+    },
+    {
+      "generatedAt": "2026-12-10T04:46:00Z",
+      "status": "PASS",
+      "note": "First live smoke after the Pages deployment: run 48472144136 (70bc474) deployed the site, routes 200, 404 route 404, Mock Mode walkthrough recorded."
+    },
+    {
+      "generatedAt": "2026-12-10T09:00:29Z",
+      "status": "PASS",
+      "note": "Re-smoked after commit 7336348 (the /report/ deployment data fix) was deployed by run 48509759914: 6 routes 200 with 0 console errors, /does-not-exist 404, /app/?mode=mock 200 with the banner, manifest/service worker/icons/OG image 200, and the live /report/ tabs read the recorded deployment instead of the pre-repository text."
     }
   ]
 }

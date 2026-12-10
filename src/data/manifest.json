@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T04:37:59.789Z",
-  "commit": "70bc474",
+  "generatedAt": "2026-12-10T09:00:37.031Z",
+  "commit": "7336348",
   "modules": [
     {
       "path": "src/agent/chatModel.ts",
@@ -169,7 +169,7 @@
     },
     {
       "path": "src/dashboard/Dashboard.tsx",
-      "lines": 1041,
+      "lines": 1158,
       "purpose": "Engineering, QA and benchmark dashboards"
     },
     {
