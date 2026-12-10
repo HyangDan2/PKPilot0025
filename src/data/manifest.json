@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T11:32:00.775Z",
-  "commit": "cd7f941",
+  "generatedAt": "2026-12-10T11:46:00.142Z",
+  "commit": "3ef602a",
   "modules": [
     {
       "path": "src/agent/chatModel.ts",
@@ -164,7 +164,7 @@
     },
     {
       "path": "src/app/useWorkspaceLock.ts",
-      "lines": 137,
+      "lines": 156,
       "purpose": "Module"
     },
     {

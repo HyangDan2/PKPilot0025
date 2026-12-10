@@ -36,7 +36,8 @@ export type WorkspaceLock = {
   retry: () => void;
 };
 
-const CONTENTION_GRACE_MS = 120;
+/** How often a queued request re-checks whether someone else holds the lock. */
+const CONTENTION_POLL_MS = 250;
 
 export function useWorkspaceLock(
   workspaceId: string | undefined,
@@ -74,20 +75,38 @@ export function useWorkspaceLock(
     const hold = new Promise<void>((resolve) => {
       release = resolve;
     });
-    let graceTimer: ReturnType<typeof setTimeout> | null = null;
     let acquired = false;
+    let assessment: ReturnType<typeof setInterval> | null = null;
 
     note('acquiring', name);
-    graceTimer = setTimeout(() => {
-      if (!fresh() || acquired) return;
-      note('contended', 'another tab holds the workspace; waiting for it to release');
-    }, CONTENTION_GRACE_MS);
+    /**
+     * A request that is merely slow to start must not be mistaken for
+     * contention (a slow service-worker / first paint used to flip a healthy
+     * tab to read-only for good). Contention means the browser reports the lock
+     * as *held* by someone else while our request is still queued.
+     */
+    const assess = () => {
+      void (async () => {
+        if (!fresh() || acquired) return;
+        try {
+          const snapshot = await locks.query();
+          if (!fresh() || acquired) return;
+          if ((snapshot.held ?? []).some((lock) => lock.name === name)) {
+            note('contended', 'another tab holds the workspace; waiting for it to release');
+          }
+        } catch {
+          /* query() is a diagnostic; a failure must not change ownership */
+        }
+      })();
+    };
+    assessment = setInterval(assess, CONTENTION_POLL_MS);
+    setTimeout(assess, 150);
 
     locks
       .request(name, { mode: 'exclusive', signal: controller.signal }, async () => {
         if (!fresh()) return;
         acquired = true;
-        if (graceTimer) clearTimeout(graceTimer);
+        if (assessment) clearInterval(assessment);
         note('held', name);
         await hold;
       })
@@ -98,7 +117,7 @@ export function useWorkspaceLock(
       });
 
     return () => {
-      if (graceTimer) clearTimeout(graceTimer);
+      if (assessment) clearInterval(assessment);
       // Stop accepting callbacks from this generation before releasing, so a
       // late holder callback cannot flip the next workspace's state.
       generationRef.current += 1;

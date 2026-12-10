@@ -2,8 +2,8 @@
   "workOrder": "WO-BNA-HF01",
   "addendum": "FIX-07 — Workspace Lock Lifecycle & Read-Only Recovery",
   "product": "Rúna (PKPilot0025)",
-  "generatedAt": "2026-12-10T11:31:54.471Z",
-  "commit": "cd7f941",
+  "generatedAt": "2026-12-10T11:45:56.473Z",
+  "commit": "3ef602a",
   "environment": {
     "browser": "Chromium (headless shell 1254)",
     "build": "vite build · production bundle",
@@ -11,8 +11,8 @@
     "node": "v22.20.0"
   },
   "totals": {
-    "total": 33,
-    "pass": 33,
+    "total": 34,
+    "pass": 34,
     "fail": 0,
     "notRun": 0
   },
@@ -22,7 +22,7 @@
       "title": "HF01-T01 · boot: lock held, runtime ready, no read-only flash, composer enabled",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 2116,
+      "durationMs": 2054,
       "file": "hf01-runtime.spec.ts"
     },
     {
@@ -30,7 +30,7 @@
       "title": "HF01-T02 · M01→M04 complete in one session with real tool results and checkpoints",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 9122,
+      "durationMs": 9572,
       "file": "hf01-runtime.spec.ts"
     },
     {
@@ -38,7 +38,7 @@
       "title": "HF01-T03 · the same scenario re-runs in later turns (run-scoped loop guard)",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 4882,
+      "durationMs": 5266,
       "file": "hf01-runtime.spec.ts"
     },
     {
@@ -46,7 +46,7 @@
       "title": "HF01-T04 · a new session starts clean and runs the same scenario again",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 3831,
+      "durationMs": 3507,
       "file": "hf01-runtime.spec.ts"
     },
     {
@@ -54,7 +54,7 @@
       "title": "HF01-T05 · 30 consecutive runs in one session never reject a tool call",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 50261,
+      "durationMs": 50091,
       "file": "hf01-runtime.spec.ts"
     },
     {
@@ -62,7 +62,7 @@
       "title": "HF01-T06 · a double send starts exactly one run",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1772,
+      "durationMs": 1762,
       "file": "hf01-runtime.spec.ts"
     },
     {
@@ -70,7 +70,7 @@
       "title": "HF01-T07 · Stop cancels the run and the next send works",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 3306,
+      "durationMs": 3328,
       "file": "hf01-runtime.spec.ts"
     },
     {
@@ -78,7 +78,7 @@
       "title": "HF01-T08 · mode switch during a run cancels first and leaves no mock runtime behind",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1084,
+      "durationMs": 961,
       "file": "hf01-runtime.spec.ts"
     },
     {
@@ -86,7 +86,7 @@
       "title": "HF01-T09 · a corrupt checkpoint fails closed (no send until recovery)",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 3689,
+      "durationMs": 3973,
       "file": "hf01-runtime.spec.ts"
     },
     {
@@ -94,7 +94,7 @@
       "title": "HF01-T10 · CSV opens as a table and the chat tab keeps history and draft",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 926,
+      "durationMs": 897,
       "file": "hf01-viewer.spec.ts"
     },
     {
@@ -102,7 +102,7 @@
       "title": "HF01-T11 · JSON is formatted and Markdown is rendered",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 652,
+      "durationMs": 728,
       "file": "hf01-viewer.spec.ts"
     },
     {
@@ -110,7 +110,7 @@
       "title": "HF01-T12 · a tool-generated chart (SVG + JSON) opens from the workspace",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 3593,
+      "durationMs": 3597,
       "file": "hf01-viewer.spec.ts"
     },
     {
@@ -118,7 +118,7 @@
       "title": "HF01-T13 · images, empty files and unsupported binary files degrade clearly",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 828,
+      "durationMs": 916,
       "file": "hf01-viewer.spec.ts"
     },
     {
@@ -126,7 +126,7 @@
       "title": "HF01-T14 · a malicious SVG is sanitized before display (no script execution)",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 672,
+      "durationMs": 684,
       "file": "hf01-viewer.spec.ts"
     },
     {
@@ -134,7 +134,7 @@
       "title": "HF01-T15 · a PDF opens in the browser preview with a download fallback",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 573,
+      "durationMs": 648,
       "file": "hf01-viewer.spec.ts"
     },
     {
@@ -142,7 +142,7 @@
       "title": "HF01-T16 · container width matrix: no overlap, clipping or horizontal scroll",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1682,
+      "durationMs": 1675,
       "file": "hf01-responsive.spec.ts"
     },
     {
@@ -150,7 +150,7 @@
       "title": "HF01-T17 · the overflow menu stays operable and keyboard reachable below 480px",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1114,
+      "durationMs": 1118,
       "file": "hf01-responsive.spec.ts"
     },
     {
@@ -158,7 +158,7 @@
       "title": "HF01-T18 · sidebar resize and collapse drive the bar, every locale and theme",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 3922,
+      "durationMs": 3781,
       "file": "hf01-responsive.spec.ts"
     },
     {
@@ -166,7 +166,7 @@
       "title": "HF01-T19 · zoom 125% and 150% stay overlap-free",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 567,
+      "durationMs": 594,
       "file": "hf01-responsive.spec.ts"
     },
     {
@@ -174,7 +174,7 @@
       "title": "LOCK-01 · a single tab acquires the lock before it writes (no stuck read-only, no early write)",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1817,
+      "durationMs": 1811,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -182,7 +182,7 @@
       "title": "LOCK-02 · a second tab is read-only, says why, and offers a retry",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1433,
+      "durationMs": 1147,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -190,7 +190,7 @@
       "title": "LOCK-03 · the read-only tab can still read: history, file preview, download, inspector, trace",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 24390,
+      "durationMs": 24465,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -198,7 +198,7 @@
       "title": "LOCK-04 · closing the owner tab hands the lock over automatically (no reload)",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1046,
+      "durationMs": 1061,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -206,7 +206,7 @@
       "title": "LOCK-05 · the owner keeps the lock for the whole run; the second tab stays contended",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 2035,
+      "durationMs": 2279,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -214,7 +214,7 @@
       "title": "LOCK-06 · a blocked write never reaches IndexedDB",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1706,
+      "durationMs": 1799,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -222,7 +222,7 @@
       "title": "LOCK-07 · switching workspace/mode drops the pending request and releases the old lock",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1050,
+      "durationMs": 1216,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -230,7 +230,7 @@
       "title": "LOCK-08 · a stale callback cannot flip the state after the workspace changed",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 2143,
+      "durationMs": 2301,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -238,7 +238,7 @@
       "title": "LOCK-09 · a session switch keeps ownership; a delete keeps the lock",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1016,
+      "durationMs": 1175,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -246,7 +246,7 @@
       "title": "LOCK-10 · the lock status detail shows the real lock name and transition history",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 940,
+      "durationMs": 1174,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -254,7 +254,7 @@
       "title": "LOCK-11 · closing an owner mid-run still hands over the lock",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1110,
+      "durationMs": 1286,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -262,7 +262,7 @@
       "title": "LOCK-12 · three tabs: exactly one owner, two queue, and ownership passes in order",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 1236,
+      "durationMs": 1463,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -270,7 +270,7 @@
       "title": "LOCK-13 · an unsupported browser is told it is unprotected (and is not silently read-only)",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 499,
+      "durationMs": 462,
       "file": "hf01-lock.spec.ts"
     },
     {
@@ -278,7 +278,15 @@
       "title": "LOCK-14 · the lock is released on workspace delete and re-acquired for the replacement",
       "status": "PASS",
       "project": "chromium",
-      "durationMs": 20552,
+      "durationMs": 20537,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-15",
+      "title": "LOCK-15 · a slow lock acquisition is not mistaken for contention (and still seeds)",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 2235,
       "file": "hf01-lock.spec.ts"
     }
   ],

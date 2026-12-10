@@ -276,6 +276,37 @@ test.describe('HF01 · Workspace lock lifecycle', () => {
     expect(after.held.filter((name) => name === LOCK_NAME)).toHaveLength(1);
   });
 
+  test('LOCK-15 · a slow lock acquisition is not mistaken for contention (and still seeds)', async ({ context }) => {
+    // Production showed this: on a cold load (service worker install, first
+    // paint) the lock callback can take a few hundred milliseconds. The tab
+    // must stay writable and must seed the demo workspace, not boot read-only.
+    await context.addInitScript(() => {
+      const manager = navigator.locks;
+      const original = manager.request.bind(manager);
+      // @ts-expect-error test shim
+      manager.request = (name, optionsOrCallback, maybeCallback) => {
+        const callback = typeof optionsOrCallback === 'function' ? optionsOrCallback : maybeCallback;
+        const options = typeof optionsOrCallback === 'function' ? undefined : optionsOrCallback;
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            (original(name, options, callback) as Promise<unknown>).then(resolve, reject);
+          }, 450);
+        });
+      };
+    });
+    const page = await newTab(context);
+    await waitForState(page, 'held', 30_000);
+    await expect(page.getByTestId('readonly-badge')).toHaveCount(0);
+    await expect(page.locator('.sidebar')).toContainText('sales-demo.csv', { timeout: 25_000 });
+    await expect(page.locator('.message-assistant')).toHaveCount(0);
+    // And it can run a scenario (i.e. it really owns the workspace).
+    await page.getByTestId('scenario-select').selectOption('M02');
+    await page.getByTestId('use-sample-prompt').click();
+    await page.getByTestId('send-button').click();
+    await page.getByTestId('stop-button').waitFor({ state: 'detached', timeout: 90_000 });
+    await expect(page.locator('.message-assistant .markdown').last()).toContainText('1484');
+  });
+
   test('LOCK-13 · an unsupported browser is told it is unprotected (and is not silently read-only)', async ({ context }) => {
     await context.addInitScript(() => {
       Object.defineProperty(navigator, 'locks', { value: undefined, configurable: true });

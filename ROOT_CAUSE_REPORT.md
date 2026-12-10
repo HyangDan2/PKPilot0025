@@ -94,10 +94,11 @@ UNSUPPORTED (no Web Locks) · ERROR (request rejected)
 - One queued `locks.request` (no `ifAvailable`) with an `AbortController`; a 120 ms grace window marks `contended` and the **same request stays queued**, so ownership transfers automatically when the holder closes the tab. Nothing is stolen and nothing is polled.
 - Writes are refused until the state is `HELD` (`UNSUPPORTED` allows writes and says it is unprotected). The gate lives in `src/storage/writePolicy.ts` and is enforced by every mutating function of `workspaceStore` — the UI handler and the storage layer share one policy.
 - Workspace/mode change aborts the pending request and releases the old lock **after** the runtime has stopped (`beforeRelease` barrier), and a generation token ignores late callbacks from the previous acquisition.
+- Contention is *reported*, not *assumed*: a queued request polls `navigator.locks.query()` and is only marked `contended` when the lock is really held by another client. A slow first acquisition (cold load, service-worker install) used to be mistaken for contention and booted the tab read-only with an unseeded demo workspace — the production symptom that LOCK-15 now pins down.
 - UI: the banner names the cause, offers **Retry connection**, shows the lock status detail (real lock name, owner/waiting, the last transitions) and a toast when the workspace is handed back automatically.
 - Read-only keeps every read path: conversation history, file viewer/preview/download, inspector, trace export, settings, workspace switching. Write paths are disabled in the UI *and* blocked in storage: agent run, file changes, session create/delete, workspace data changes, Reset Demo, approval resume, imports, clear-data.
 
-**Verification.** `LOCK-01`…`LOCK-14` with multiple pages in one browser context against real IndexedDB + Web Locks (including `navigator.locks.query()` assertions), plus LOCK-13 (no Web Locks → unsupported, writable, clearly unprotected) and LOCK-04/LOCK-11 (hand-over after the owner closes, even mid-run).
+**Verification.** `LOCK-01`…`LOCK-15` with multiple pages in one browser context against real IndexedDB + Web Locks (including `navigator.locks.query()` assertions), plus LOCK-13 (no Web Locks → unsupported, writable, clearly unprotected) and LOCK-04/LOCK-11 (hand-over after the owner closes, even mid-run).
 
 ## What is deliberately unchanged
 
