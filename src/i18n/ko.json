@@ -2,7 +2,10 @@
   "app": {
     "name": "Rúna",
     "tagline": "브라우저 네이티브 AI 에이전트",
-    "subtitle": "브라우저 안에서 완전히 실행되는 LangGraph.js 에이전트입니다."
+    "subtitle": "브라우저 안에서 완전히 실행되는 LangGraph.js 에이전트입니다.",
+    "meta": {
+      "title": "Rúna — 브라우저 네이티브 AI 에이전트"
+    }
   },
   "common": {
     "cancel": "취소",

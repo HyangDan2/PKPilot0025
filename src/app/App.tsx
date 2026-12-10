@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isHumanMessage } from '@langchain/core/messages';
 import { I18nProvider } from '../i18n/I18nProvider';
 import { THEME_EVENT, wireThemeSync } from '../theme/theme';
+import { usePageTitle } from '../i18n/usePageTitle';
 import { useI18n } from '../i18n/I18nProvider';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
@@ -156,6 +157,7 @@ function Shell({
   onProviderKey: (providerId: string, key: string) => void;
 }) {
   const { t, locale } = useI18n();
+  usePageTitle(t('app.meta.title'));
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspaceId, setWorkspaceId] = useState<string | undefined>(settings.activeWorkspaceId);
   const [sessions, setSessions] = useState<SessionRecord[]>([]);

@@ -2,7 +2,10 @@
   "app": {
     "name": "Rúna",
     "tagline": "ブラウザネイティブ AI エージェント",
-    "subtitle": "ブラウザ内だけで動作する LangGraph.js エージェントです。"
+    "subtitle": "ブラウザ内だけで動作する LangGraph.js エージェントです。",
+    "meta": {
+      "title": "Rúna — ブラウザネイティブ AI エージェント"
+    }
   },
   "common": {
     "cancel": "キャンセル",

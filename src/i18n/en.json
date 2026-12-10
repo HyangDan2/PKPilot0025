@@ -2,7 +2,10 @@
   "app": {
     "name": "Rúna",
     "tagline": "Browser-Native AI Agent",
-    "subtitle": "A LangGraph.js agent that runs entirely in your browser."
+    "subtitle": "A LangGraph.js agent that runs entirely in your browser.",
+    "meta": {
+      "title": "Rúna — Browser-Native AI Agent"
+    }
   },
   "common": {
     "cancel": "Cancel",
