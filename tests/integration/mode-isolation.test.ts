@@ -62,7 +62,7 @@ describe('execution parity (Real vs Mock)', () => {
     expect(JSON.stringify(mockGraph.edges)).toEqual(JSON.stringify(realGraph.edges));
 
     const channels = Object.keys((AgentState as unknown as { spec?: Record<string, unknown> }).spec ?? {}).sort();
-    expect(channels).toEqual(['approvals', 'iterations', 'messages', 'pendingApprovals', 'status', 'toolTrace']);
+    expect(channels).toEqual(['approvals', 'iterations', 'messages', 'pendingApprovals', 'status', 'toolTrace', 'turnId', 'turnStartedAt']);
   });
 
   it('uses one tool registry in both modes', () => {

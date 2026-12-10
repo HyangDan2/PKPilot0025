@@ -188,6 +188,9 @@ export function Chat({
   hasProvider,
   mode,
   pendingApprovalCount,
+  lifecycle,
+  lockBlocked,
+  onRetryRestore,
 }: {
   messages: BaseMessage[];
   toolTrace: ToolTraceEntry[];
@@ -214,13 +217,32 @@ export function Chat({
   hasProvider: boolean;
   mode: ExecutionMode;
   pendingApprovalCount: number;
+  /** Runtime readiness: a send is refused until the checkpoint has been restored. */
+  lifecycle: 'initializing' | 'ready' | 'failed';
+  /** Another tab owns the workspace (read-only), as opposed to a transient restore. */
+  lockBlocked: boolean;
+  onRetryRestore: () => void;
 }) {
   const { t } = useI18n();
   const listRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState(false);
+  // The Send button turns into Stop the moment a run starts. Without a short
+  // arming window a fast double-click would land the second click on Stop and
+  // cancel the run the user just started.
+  const [arming, setArming] = useState(false);
   const stickToBottom = useRef(true);
+
+  useEffect(() => {
+    if (!running) {
+      setArming(false);
+      return undefined;
+    }
+    setArming(true);
+    const timer = setTimeout(() => setArming(false), 600);
+    return () => clearTimeout(timer);
+  }, [running]);
 
   useEffect(() => {
     const list = listRef.current;
@@ -231,6 +253,12 @@ export function Chat({
   useEffect(() => {
     const textarea = textareaRef.current;
     if (!textarea) return;
+    if (!draft) {
+      // An empty composer keeps its one-row height: scrollHeight would include
+      // the (wrapped) placeholder and grow the composer before the user types.
+      textarea.style.height = '';
+      return;
+    }
     textarea.style.height = 'auto';
     textarea.style.height = `${Math.min(200, textarea.scrollHeight)}px`;
   }, [draft]);
@@ -408,6 +436,17 @@ export function Chat({
             ))}
           </div>
         ) : null}
+        {readOnly && lockBlocked ? (
+          <p className="composer-notice" data-testid="composer-readonly-note">
+            <Icon name="lock" size={12} /> {t('lock.readOnlyReason')} · {t('lock.autoRecover')}
+          </p>
+        ) : null}
+        {lifecycle === 'failed' ? (
+          <p className="composer-notice is-error" data-testid="composer-restore-note">
+            <Icon name="alert" size={12} /> {t('restore.blocked')}
+            <button type="button" className="text-btn" data-testid="retry-runtime" onClick={onRetryRestore}>{t('lock.retry')}</button>
+          </p>
+        ) : null}
         <div className={`composer ${readOnly ? 'is-locked' : ''}`}>
           <button
             type="button"
@@ -415,7 +454,7 @@ export function Chat({
             onClick={() => fileRef.current?.click()}
             aria-label={t('chat.attach')}
             title={t('chat.attach')}
-            disabled={readOnly || running}
+            disabled={readOnly || running || lifecycle !== 'ready'}
           >
             <Icon name="plus" />
           </button>
@@ -427,16 +466,27 @@ export function Chat({
             onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
-                if (!running && draft.trim()) submit();
+                if (!running && draft.trim() && !readOnly && lifecycle === 'ready') submit();
               }
             }}
-            placeholder={readOnly ? t('sidebar.readOnly') : t('chat.placeholder')}
+            placeholder={readOnly ? t('lock.readOnlyReason') : lifecycle === 'initializing' ? t('lock.acquiringHint') : t('chat.placeholder')}
             aria-label={t('chat.placeholder')}
             rows={1}
             disabled={readOnly}
           />
           {running ? (
-            <button type="button" data-testid="stop-button" className="btn btn-danger composer-send" onClick={onStop} aria-label={t('chat.stop')} title={t('chat.stop')}>
+            <button
+              type="button"
+              data-testid="stop-button"
+              className="btn btn-danger composer-send"
+              onClick={onStop}
+              aria-label={t('chat.stop')}
+              title={t('chat.stop')}
+              /* The button keeps its place (so "is a run active?" is still
+                 readable), but ignores clicks for a moment after the run
+                 starts: a double-click on Send must not cancel the run. */
+              disabled={arming}
+            >
               <Icon name="stop" size={14} />
               {t('chat.stop')}
             </button>
@@ -445,9 +495,9 @@ export function Chat({
               type="button"
               data-testid="send-button" className="btn btn-primary composer-send"
               onClick={submit}
-              disabled={!draft.trim() || readOnly}
+              disabled={!draft.trim() || readOnly || lifecycle !== 'ready'}
+              title={readOnly ? t('lock.readOnlyReason') : lifecycle !== 'ready' ? t('lock.acquiringHint') : t('chat.send')}
               aria-label={t('chat.send')}
-              title={t('chat.send')}
             >
               <Icon name="send" size={14} />
               {t('chat.send')}

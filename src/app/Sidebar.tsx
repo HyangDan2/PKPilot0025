@@ -41,12 +41,14 @@ function FileTree({
   depth = 0,
   onDownload,
   onDelete,
+  onOpen,
   readOnly,
 }: {
   nodes: TreeNode[];
   depth?: number;
   onDownload: (path: string) => void;
   onDelete: (path: string) => void;
+  onOpen: (path: string) => void;
   readOnly: boolean;
 }) {
   const { n } = useI18n();
@@ -60,14 +62,22 @@ function FileTree({
                 <Icon name="folder" size={14} />
                 <span className="file-name" title={node.path}>{node.name}</span>
               </summary>
-              <FileTree nodes={node.children} depth={depth + 1} onDownload={onDownload} onDelete={onDelete} readOnly={readOnly} />
+              <FileTree nodes={node.children} depth={depth + 1} onDownload={onDownload} onDelete={onDelete} onOpen={onOpen} readOnly={readOnly} />
             </details>
           </li>
         ) : (
           <li key={node.path} role="treeitem">
             <div className="file-row" data-testid="file-row" style={{ paddingLeft: `${8 + depth * 12}px` }}>
               <Icon name={/\.(png|jpe?g|svg|webp)$/i.test(node.path) ? 'chart' : 'file'} size={14} />
-              <span className="file-name" title={`${node.path} · ${formatBytes(node.size)}`}>{node.name}</span>
+              <button
+                type="button"
+                className="file-name file-open"
+                data-testid="file-open"
+                title={`${node.path} · ${formatBytes(node.size)}`}
+                onClick={() => onOpen(node.path)}
+              >
+                {node.name}
+              </button>
               <span className="file-actions">
                 <button type="button" className="icon-btn icon-btn-sm" onClick={() => onDownload(node.path)} aria-label={`${node.name} — download`} title="Download">
                   <Icon name="download" size={13} />
@@ -106,6 +116,7 @@ export function Sidebar({
   onUploadFiles,
   onDownloadFile,
   onDeleteFile,
+  onOpenFile,
   onOpenSamples,
   readOnly,
 }: {
@@ -127,6 +138,7 @@ export function Sidebar({
   onUploadFiles: (files: File[]) => void;
   onDownloadFile: (path: string) => void;
   onDeleteFile: (path: string) => void;
+  onOpenFile: (path: string) => void;
   onOpenSamples: () => void;
   readOnly: boolean;
 }) {
@@ -171,10 +183,10 @@ export function Sidebar({
         <div className="panel-heading">
           <h2>{t('sidebar.workspaceExplorer')}</h2>
           <div className="panel-heading-actions">
-            <button type="button" className="icon-btn icon-btn-sm" onClick={onNewWorkspace} aria-label={t('sidebar.newWorkspace')} title={t('sidebar.newWorkspace')}>
+            <button type="button" className="icon-btn icon-btn-sm" onClick={onNewWorkspace} aria-label={t('sidebar.newWorkspace')} title={readOnly ? t('lock.readOnlyReason') : t('sidebar.newWorkspace')} disabled={readOnly}>
               <Icon name="plus" size={14} />
             </button>
-            <button type="button" className="icon-btn icon-btn-sm" onClick={() => importRef.current?.click()} aria-label={t('sidebar.importWorkspace')} title={t('sidebar.importWorkspace')}>
+            <button type="button" className="icon-btn icon-btn-sm" onClick={() => importRef.current?.click()} aria-label={t('sidebar.importWorkspace')} title={readOnly ? t('lock.readOnlyReason') : t('sidebar.importWorkspace')} disabled={readOnly}>
               <Icon name="upload" size={14} />
             </button>
             <button type="button" className="icon-btn icon-btn-sm" onClick={onExportWorkspace} aria-label={t('sidebar.exportWorkspace')} title={t('sidebar.exportWorkspace')}>
@@ -198,10 +210,10 @@ export function Sidebar({
           ))}
         </ul>
         <div className="workspace-actions">
-          <button type="button" className="text-btn" onClick={onRenameWorkspace}>
+          <button type="button" className="text-btn" onClick={onRenameWorkspace} disabled={readOnly} title={readOnly ? t('lock.readOnlyReason') : undefined}>
             <Icon name="edit" size={13} /> {t('common.rename')}
           </button>
-          <button type="button" className="text-btn danger" onClick={onDeleteWorkspace}>
+          <button type="button" className="text-btn danger" onClick={onDeleteWorkspace} disabled={readOnly} title={readOnly ? t('lock.readOnlyReason') : undefined}>
             <Icon name="trash" size={13} /> {t('common.delete')}
           </button>
         </div>
@@ -221,7 +233,7 @@ export function Sidebar({
       <div className="panel-section sessions-section">
         <div className="panel-heading">
           <h2>{t('sidebar.sessionExplorer')}</h2>
-          <button type="button" data-testid="new-session" className="icon-btn icon-btn-sm" onClick={onNewSession} aria-label={t('sidebar.newSession')} title={t('sidebar.newSession')}>
+          <button type="button" data-testid="new-session" className="icon-btn icon-btn-sm" onClick={onNewSession} aria-label={t('sidebar.newSession')} title={readOnly ? t('lock.readOnlyReason') : t('sidebar.newSession')} disabled={readOnly}>
             <Icon name="plus" size={14} />
           </button>
         </div>
@@ -251,7 +263,8 @@ export function Sidebar({
                   type="button"
                   className="icon-btn icon-btn-sm session-delete"
                   aria-label={`${session.title} — ${t('common.delete')}`}
-                  title={t('common.delete')}
+                  title={readOnly ? t('lock.readOnlyReason') : t('common.delete')}
+                  disabled={readOnly}
                   onClick={() => onDeleteSession(session.id)}
                 >
                   <Icon name="trash" size={12} />
@@ -276,7 +289,7 @@ export function Sidebar({
         </label>
         <div className="file-list-wrap">
           {tree.length ? (
-            <FileTree nodes={tree} onDownload={onDownloadFile} onDelete={onDeleteFile} readOnly={readOnly} />
+            <FileTree nodes={tree} onDownload={onDownloadFile} onDelete={onDeleteFile} onOpen={onOpenFile} readOnly={readOnly} />
           ) : (
             <p className="empty-state compact">{t('sidebar.emptyFiles')}</p>
           )}

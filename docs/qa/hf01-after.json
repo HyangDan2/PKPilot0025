@@ -1,0 +1,805 @@
+{
+  "label": "after",
+  "startedAt": "2026-12-10T10:58:31.906Z",
+  "steps": [
+    {
+      "step": "boot",
+      "runtimeStatus": "idle",
+      "turnId": 0,
+      "messages": 0,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": ""
+    },
+    {
+      "step": "M01",
+      "runtimeStatus": "completed",
+      "turnId": 1,
+      "messages": 2,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": "1f1f488b-6b85-67a0-8003-ac45b80a8b93",
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "A state graph and a chain differ in three practical ways:\n\nShared state. A LangGraph graph keeps one typed state object that every node reads and writes; a chain hands the output of one step to the next, so anything a later step needs must be carried through the whole chain.\nControl flow. A graph routes with conditional edges, so the runtime can loop (agent → tools → agent) or stop early; a chain "
+    },
+    {
+      "step": "M02",
+      "runtimeStatus": "completed",
+      "turnId": 2,
+      "messages": 6,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": "1f1f488b-81aa-66c0-8009-1a4e8ac0adaa",
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [
+        {
+          "text": "calculator2ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        }
+      ],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}"
+    },
+    {
+      "step": "M03",
+      "runtimeStatus": "completed",
+      "turnId": 3,
+      "messages": 14,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": "1f1f488b-a5a8-64a0-8013-a9f9ab84d5a0",
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [
+        {
+          "text": "calculator2ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        },
+        {
+          "text": "workspace_read_file1ms{ \"path\": \"data/sales-demo.csv\" }File: data/sales-demo.csv (442 bytes) month,units,unit_price,revenue,cost 2026-01,120",
+          "error": false
+        },
+        {
+          "text": "csv_analyze2ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "csv_analyze1ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        }
+      ],
+      "toolErrors": 0,
+      "lastAssistant": "The statistics and the monthly ranking above were computed by csv_analyze from the real file, not guessed. The first row of the aggregate is the best month by summed revenue; the describe step gives mean/min/max across all 12 rows.\n\nActual tool results (executed by the real runtime, not simulated):\n\nworkspace_read_file (ok):\n\ntextCopyFile: data/sales-demo.csv (442 bytes)\n\nmonth,units,unit_price,re"
+    },
+    {
+      "step": "M04",
+      "runtimeStatus": "completed",
+      "turnId": 4,
+      "messages": 22,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": "1f1f488b-c6df-6b50-801d-1d9a38ac2401",
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [
+        {
+          "text": "calculator2ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        },
+        {
+          "text": "workspace_read_file1ms{ \"path\": \"data/sales-demo.csv\" }File: data/sales-demo.csv (442 bytes) month,units,unit_price,revenue,cost 2026-01,120",
+          "error": false
+        },
+        {
+          "text": "csv_analyze2ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "csv_analyze1ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "workspace_read_file2ms{ \"path\": \"data/sales-demo.csv\" }File: data/sales-demo.csv (442 bytes) month,units,unit_price,revenue,cost 2026-01,120",
+          "error": false
+        },
+        {
+          "text": "csv_analyze0ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "create_chart8ms{ \"type\": \"bar\", \"title\": \"Monthly revenue — demo dataset\", \"categories\": [ \"2026-12\", \"2026-11\", \"2026-10\", \"2026-08\", \"2026",
+          "error": false
+        }
+      ],
+      "toolErrors": 0,
+      "lastAssistant": "The chart was rendered by create_chart from the numbers csv_analyze actually aggregated out of data/sales-demo.csv. The SVG and its JSON spec are saved under charts/ in the demo workspace, and the image is attached to this conversation.\n\nActual tool results (executed by the real runtime, not simulated):\n\nworkspace_read_file (ok):\n\ntextCopyFile: data/sales-demo.csv (442 bytes)\n\nmonth,units,unit_pri"
+    },
+    {
+      "step": "M02-rerun-2",
+      "runtimeStatus": "completed",
+      "turnId": 5,
+      "messages": 26,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": "1f1f488b-e429-6440-8023-e7cffefcd218",
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [
+        {
+          "text": "calculator2ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        },
+        {
+          "text": "workspace_read_file1ms{ \"path\": \"data/sales-demo.csv\" }File: data/sales-demo.csv (442 bytes) month,units,unit_price,revenue,cost 2026-01,120",
+          "error": false
+        },
+        {
+          "text": "csv_analyze2ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "csv_analyze1ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "workspace_read_file2ms{ \"path\": \"data/sales-demo.csv\" }File: data/sales-demo.csv (442 bytes) month,units,unit_price,revenue,cost 2026-01,120",
+          "error": false
+        },
+        {
+          "text": "csv_analyze0ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "create_chart8ms{ \"type\": \"bar\", \"title\": \"Monthly revenue — demo dataset\", \"categories\": [ \"2026-12\", \"2026-11\", \"2026-10\", \"2026-08\", \"2026",
+          "error": false
+        },
+        {
+          "text": "calculator1ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        }
+      ],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+      "round": 2
+    },
+    {
+      "step": "M02-rerun-3",
+      "runtimeStatus": "completed",
+      "turnId": 6,
+      "messages": 30,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": "1f1f488b-fb7c-6f20-8029-812491e09f8c",
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [
+        {
+          "text": "calculator2ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        },
+        {
+          "text": "workspace_read_file1ms{ \"path\": \"data/sales-demo.csv\" }File: data/sales-demo.csv (442 bytes) month,units,unit_price,revenue,cost 2026-01,120",
+          "error": false
+        },
+        {
+          "text": "csv_analyze2ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "csv_analyze1ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "workspace_read_file2ms{ \"path\": \"data/sales-demo.csv\" }File: data/sales-demo.csv (442 bytes) month,units,unit_price,revenue,cost 2026-01,120",
+          "error": false
+        },
+        {
+          "text": "csv_analyze0ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "create_chart8ms{ \"type\": \"bar\", \"title\": \"Monthly revenue — demo dataset\", \"categories\": [ \"2026-12\", \"2026-11\", \"2026-10\", \"2026-08\", \"2026",
+          "error": false
+        },
+        {
+          "text": "calculator1ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        },
+        {
+          "text": "calculator0ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        }
+      ],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+      "round": 3
+    },
+    {
+      "step": "new-session",
+      "runtimeStatus": "idle",
+      "turnId": 0,
+      "messages": 0,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": ""
+    },
+    {
+      "step": "M02-new-session",
+      "runtimeStatus": "completed",
+      "turnId": 1,
+      "messages": 4,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": "1f1f488d-3738-6950-8005-3373f58b12ce",
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [
+        {
+          "text": "calculator0ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        }
+      ],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}"
+    }
+  ],
+  "consoleErrors": [],
+  "fileClick": {
+    "hasViewer": true,
+    "centerText": " Chat sales-demo.csvsales-demo.csvdata/sales-demo.csv Copy text DownloadPath: data/sales-demo.csvSize: 442 BType: text/csvModified: 19:58:32Read-only viewermonthunitsunit_pricerevenuecost2026-0112024000288000017280002026-029824000235200014112002026-03143240003",
+    "chatVisible": true
+  },
+  "lock": {
+    "single": {
+      "supported": true,
+      "held": [
+        "runa-workspace-demo_workspace"
+      ],
+      "pending": []
+    },
+    "tab2": {
+      "supported": true,
+      "held": [
+        "runa-workspace-demo_workspace"
+      ],
+      "pending": [
+        "runa-workspace-demo_workspace"
+      ]
+    },
+    "tab1WhileTab2Open": {
+      "step": "tab2-open-tab1",
+      "runtimeStatus": "idle",
+      "turnId": 6,
+      "messages": 30,
+      "readonlyBadge": true,
+      "lockBannerVisible": true,
+      "appLockState": "contended",
+      "composerDisabled": true,
+      "sendDisabled": true,
+      "checkpointId": "1f1f488b-fb7c-6f20-8029-812491e09f8c",
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": [
+          "runa-workspace-demo_workspace"
+        ]
+      },
+      "toolTrace": [
+        {
+          "text": "calculator2ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        },
+        {
+          "text": "workspace_read_file1ms{ \"path\": \"data/sales-demo.csv\" }File: data/sales-demo.csv (442 bytes) month,units,unit_price,revenue,cost 2026-01,120",
+          "error": false
+        },
+        {
+          "text": "csv_analyze2ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "csv_analyze1ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "workspace_read_file2ms{ \"path\": \"data/sales-demo.csv\" }File: data/sales-demo.csv (442 bytes) month,units,unit_price,revenue,cost 2026-01,120",
+          "error": false
+        },
+        {
+          "text": "csv_analyze0ms{ \"csv\": \"month,units,unit_price,revenue,cost\\n2026-01,120,24000,2880000,1728000\\n2026-02,98,24000,2352000,1411200\\n2026-03,14",
+          "error": false
+        },
+        {
+          "text": "create_chart8ms{ \"type\": \"bar\", \"title\": \"Monthly revenue — demo dataset\", \"categories\": [ \"2026-12\", \"2026-11\", \"2026-10\", \"2026-08\", \"2026",
+          "error": false
+        },
+        {
+          "text": "calculator1ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        },
+        {
+          "text": "calculator0ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        }
+      ],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}"
+    },
+    "tab1AfterTab2Close": {
+      "step": "tab1-after-tab2-close",
+      "runtimeStatus": "completed",
+      "turnId": 1,
+      "messages": 4,
+      "readonlyBadge": false,
+      "lockBannerVisible": false,
+      "appLockState": "held",
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": "1f1f488d-3738-6950-8005-3373f58b12ce",
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [
+        {
+          "text": "calculator0ms{ \"expression\": \"(1280 * 1.15) + sqrt(144)\" }{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+          "error": false
+        }
+      ],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}"
+    }
+  },
+  "responsive": [
+    {
+      "requested": 280,
+      "chatWidth": 892,
+      "geometry": {
+        "barHeight": 44,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "mock-badge-text",
+            "text": "MOCK",
+            "x": 38,
+            "y": 151,
+            "w": 26,
+            "h": 16,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 80,
+            "y": 158,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-summary",
+            "text": "One calculator call and a final answer t",
+            "x": 321,
+            "y": 150,
+            "w": 116,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Use sample prompt",
+            "x": 474,
+            "y": 150,
+            "w": 99,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Export demo result",
+            "x": 615,
+            "y": 150,
+            "w": 96,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Reset demo workspace",
+            "x": 753,
+            "y": 150,
+            "w": 118,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 320,
+      "chatWidth": 280,
+      "geometry": {
+        "barHeight": 44,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 321,
+            "y": 160,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 400,
+      "chatWidth": 360,
+      "geometry": {
+        "barHeight": 44,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 321,
+            "y": 160,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 480,
+      "chatWidth": 480,
+      "geometry": {
+        "barHeight": 44,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "mock-badge-text",
+            "text": "MOCK",
+            "x": 314,
+            "y": 134,
+            "w": 26,
+            "h": 16,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 356,
+            "y": 141,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Use sample prompt",
+            "x": 573,
+            "y": 133,
+            "w": 99,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 600,
+      "chatWidth": 600,
+      "geometry": {
+        "barHeight": 44,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "mock-badge-text",
+            "text": "MOCK",
+            "x": 314,
+            "y": 134,
+            "w": 26,
+            "h": 16,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 356,
+            "y": 141,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Use sample prompt",
+            "x": 693,
+            "y": 133,
+            "w": 99,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 720,
+      "chatWidth": 752,
+      "geometry": {
+        "barHeight": 44,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "mock-badge-text",
+            "text": "MOCK",
+            "x": 314,
+            "y": 134,
+            "w": 26,
+            "h": 16,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 356,
+            "y": 141,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Use sample prompt",
+            "x": 610,
+            "y": 133,
+            "w": 99,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Export demo result",
+            "x": 751,
+            "y": 133,
+            "w": 96,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Reset demo workspace",
+            "x": 889,
+            "y": 133,
+            "w": 118,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 960,
+      "chatWidth": 948,
+      "geometry": {
+        "barHeight": 44,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "mock-badge-text",
+            "text": "MOCK",
+            "x": 314,
+            "y": 134,
+            "w": 26,
+            "h": 16,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 356,
+            "y": 141,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-summary",
+            "text": "One calculator call and a final answer t",
+            "x": 597,
+            "y": 133,
+            "w": 172,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Use sample prompt",
+            "x": 806,
+            "y": 133,
+            "w": 99,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Export demo result",
+            "x": 947,
+            "y": 133,
+            "w": 96,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-action-label",
+            "text": "Reset demo workspace",
+            "x": 1085,
+            "y": 133,
+            "w": 118,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    }
+  ]
+}

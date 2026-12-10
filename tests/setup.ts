@@ -8,8 +8,11 @@ if (!(globalThis as { TextEncoder?: unknown }).TextEncoder) {
 import { afterEach, beforeEach } from 'vitest';
 import { resetDatabaseCache } from '../src/storage/idb';
 import { clearSecrets } from '../src/agent/redact';
+import { setWriteAllowed } from '../src/storage/writePolicy';
 
 beforeEach(async () => {
+  // Tests exercise the storage layer directly, without a Web Lock owner.
+  setWriteAllowed(true, 'test');
   const databases = await indexedDB.databases?.();
   await Promise.all(
     (databases ?? []).map(

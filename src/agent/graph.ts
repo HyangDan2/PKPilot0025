@@ -68,6 +68,16 @@ function lastMessage(state: AgentStateType): BaseMessage | undefined {
   return state.messages[state.messages.length - 1];
 }
 
+/**
+ * Turn identity for the current node. The runtime numbers turns explicitly
+ * (and keeps that number across an approval resume); a graph driven without
+ * the runtime derives the same number from the conversation itself.
+ */
+function turnIdentity(state: AgentStateType): number {
+  if ((state.turnId ?? 0) > 0) return state.turnId;
+  return state.messages.reduce((count, message) => (message.type === 'human' ? count + 1 : count), 0);
+}
+
 function lastAiMessage(state: AgentStateType): AIMessage | undefined {
   const message = lastMessage(state);
   return message && isAIMessage(message) ? message : undefined;
@@ -144,6 +154,7 @@ export function buildAgentGraph(deps: AgentGraphDeps) {
       iterations: state.iterations + 1,
       pendingApprovals: pending,
       status: 'running' as const,
+      turnId: turnIdentity(state),
     };
   };
 
@@ -168,6 +179,11 @@ export function buildAgentGraph(deps: AgentGraphDeps) {
     const messages: BaseMessage[] = [];
     const trace: ToolTraceEntry[] = [];
     const runSignal = config?.signal ?? ctx.signal;
+    // Loop protection is run-scoped. `state.toolTrace` is the session history
+    // (it survives across turns for the inspector and the trace export), so the
+    // guard counts only entries that belong to the turn being executed now.
+    const turnId = turnIdentity(state);
+    const turnTrace = (state.toolTrace ?? []).filter((entry) => (entry.turnId ?? 0) === turnId);
 
     const handled: Array<{ id: string; name: string; args: Record<string, unknown>; error?: string }> = [];
     for (const call of ai.tool_calls ?? []) {
@@ -186,6 +202,7 @@ export function buildAgentGraph(deps: AgentGraphDeps) {
         title: tool?.title ?? call.name,
         args: call.args,
         at: startedAt,
+        turnId,
       };
       if (!tool) {
         const message = `Unknown tool: ${call.name}. Available tools: ${tools.map((t) => t.name).join(', ')}`;
@@ -230,11 +247,14 @@ export function buildAgentGraph(deps: AgentGraphDeps) {
         }
       }
 
-      // Loop-abuse guard: the same call three times in one run is refused.
+      // Loop-abuse guard: the same call three times inside one turn is
+      // refused. Tool-call identity is checked first: a call id that already
+      // executed in this turn is never executed twice.
       const hash = argsHash(call.name, call.args);
-      const repeats = state.toolTrace.filter((entry) => argsHash(entry.name, entry.args) === hash && entry.ok).length;
-      if (repeats >= 2) {
-        const message = 'Identical tool call repeated too many times in this run. Stop and report the result instead of retrying.';
+      const alreadyRan = turnTrace.some((entry) => entry.id && entry.id === call.id && entry.ok && !entry.errorKind);
+      const repeats = turnTrace.filter((entry) => argsHash(entry.name, entry.args) === hash && entry.ok).length;
+      if (alreadyRan || repeats >= 2) {
+        const message = 'Identical tool call repeated too many times in this turn. Stop and report the result instead of retrying.';
         messages.push(new ToolMessage({ content: JSON.stringify({ error: { kind: 'loop_abuse', message } }), tool_call_id: call.id, name: call.name, status: 'error' }));
         trace.push({ ...baseTrace, ok: false, durationMs: 0, resultPreview: message, error: message, errorKind: 'loop_abuse' });
         continue;

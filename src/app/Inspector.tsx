@@ -203,6 +203,7 @@ export function Inspector({
       JSON.stringify(
         {
           status: snapshot.status,
+          turnId: snapshot.turnId,
           mode: snapshot.mode,
           mock: snapshot.mock,
           currentNode: snapshot.currentNode ?? null,
@@ -212,6 +213,7 @@ export function Inspector({
           metrics: snapshot.metrics,
           checkpoint: snapshot.checkpoint,
           pendingApproval: snapshot.pendingApproval?.map((item) => ({ name: item.name, reason: item.reason })) ?? null,
+          pendingNodes: snapshot.pendingNodes,
         },
         null,
         2,

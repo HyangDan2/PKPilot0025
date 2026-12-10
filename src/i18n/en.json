@@ -434,7 +434,8 @@
     "resume": "Resume run",
     "corruptTitle": "This session cannot be restored",
     "corruptBody": "Its checkpoint is damaged or from an incompatible version. Start a new session; your workspace files are untouched.",
-    "newSession": "Start a new session"
+    "newSession": "Start a new session",
+    "blocked": "Sending is blocked until the stored session is restored. Retry, or start a new session."
   },
   "files": {
     "uploadSuccess": "File added",
@@ -503,6 +504,57 @@
     "none": "none",
     "demoWelcomeTitle": "Try the demo",
     "demoWelcomeBody": "Pick a scenario above, press its sample prompt, and watch the real graph, tools, workspace and checkpoints run. No API key is needed, and nothing leaves this browser.",
-    "demoOnly": "The demo workspace is managed by Rúna. Reset it instead of creating, renaming, deleting or importing workspaces."
+    "demoOnly": "The demo workspace is managed by Rúna. Reset it instead of creating, renaming, deleting or importing workspaces.",
+    "moreActions": "More actions",
+    "cancelFailed": "The run did not stop in time, so the mode was not switched. Try Stop, then switch again."
+  },
+  "lock": {
+    "title": "Workspace lock",
+    "acquiring": "Acquiring the workspace lock…",
+    "held": "This tab owns the workspace",
+    "contended": "Another tab is using this workspace",
+    "reacquiring": "Waiting to take over the workspace…",
+    "unsupported": "This browser has no Web Locks API",
+    "released": "Workspace lock released",
+    "error": "The workspace lock request failed",
+    "contendedBody": "This tab is read-only while the other tab holds the workspace. Reading files, previews, downloads and the inspector stay available. Runa switches back to editable automatically when the other tab releases it — no reload needed.",
+    "unsupportedBody": "Cross-tab protection is unavailable in this browser, so two tabs could write at the same time. Writes are allowed but unprotected.",
+    "errorBody": "Runa could not take the workspace lock. Retry, or check whether another tab is stuck.",
+    "retry": "Retry connection",
+    "retrying": "Retrying…",
+    "detail": "Lock status detail",
+    "name": "Lock",
+    "owner": "Owner",
+    "waiting": "Waiting",
+    "events": "Recent lock events",
+    "readOnlyReason": "Read-only: another tab owns this workspace",
+    "blockedWrite": "Read-only — {action} is disabled while another tab owns this workspace.",
+    "autoRecover": "Automatic recovery is active",
+    "recovered": "The other tab released the workspace — editing is available again.",
+    "acquiringHint": "Preparing the workspace lock"
+  },
+  "viewer": {
+    "title": "File",
+    "chat": "Chat",
+    "close": "Close file",
+    "download": "Download",
+    "copy": "Copy text",
+    "copied": "Copied",
+    "empty": "This file is empty.",
+    "notFound": "This file is no longer in the workspace.",
+    "path": "Path",
+    "size": "Size",
+    "modified": "Modified",
+    "type": "Type",
+    "rows": "{count} rows",
+    "large": "Preview limited to the first {size}. Download the file for the rest.",
+    "binary": "Binary file — no inline preview. Download it to open it.",
+    "pdfUnsupported": "This browser cannot embed a PDF preview. Download the file to open it.",
+    "svgSanitized": "Unsafe SVG content (scripts, external references, event handlers) was removed before display.",
+    "noPreview": "No preview for this file type.",
+    "loading": "Loading file…",
+    "error": "The file could not be read",
+    "readOnly": "Read-only viewer",
+    "truncatedNotice": "Truncated preview"
   }
 }

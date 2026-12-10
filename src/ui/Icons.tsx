@@ -44,6 +44,8 @@ const PATHS: Record<string, string> = {
   layers: 'M8 2 2 5l6 3 6-3ZM2 8l6 3 6-3M2 11l6 3 6-3',
   sparkle: 'M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5Z',
   dot: 'M8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  more: 'M4 8h.01M8 8h.01M12 8h.01',
+  fileText: 'M4 2h5l3 3v9H4Z M9 2v3h3M6 8h4M6 10.5h4',
 };
 
 export type IconName = keyof typeof PATHS;

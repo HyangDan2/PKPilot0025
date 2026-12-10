@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T09:00:37.031Z",
-  "commit": "7336348",
+  "generatedAt": "2026-12-10T11:32:00.775Z",
+  "commit": "cd7f941",
   "modules": [
     {
       "path": "src/agent/chatModel.ts",
@@ -19,7 +19,7 @@
     },
     {
       "path": "src/agent/graph.ts",
-      "lines": 400,
+      "lines": 420,
       "purpose": "LangGraph StateGraph, conditional routing, tool node, approval breakpoint, iteration limit"
     },
     {
@@ -59,12 +59,12 @@
     },
     {
       "path": "src/agent/state.ts",
-      "lines": 73,
+      "lines": 90,
       "purpose": "Annotation state channels and reducers"
     },
     {
       "path": "src/app/App.tsx",
-      "lines": 907,
+      "lines": 1124,
       "purpose": "Application shell, settings, onboarding, sessions, file actions"
     },
     {
@@ -74,12 +74,17 @@
     },
     {
       "path": "src/app/Chat.tsx",
-      "lines": 520,
+      "lines": 570,
       "purpose": "Conversation, streaming, approvals, artifacts, composer"
     },
     {
       "path": "src/app/demoWorkspace.ts",
-      "lines": 169,
+      "lines": 193,
+      "purpose": "Module"
+    },
+    {
+      "path": "src/app/FileViewer.tsx",
+      "lines": 332,
       "purpose": "Module"
     },
     {
@@ -94,12 +99,17 @@
     },
     {
       "path": "src/app/Inspector.tsx",
-      "lines": 367,
+      "lines": 369,
       "purpose": "Graph, timeline, tool trace, state, checkpoint views and export"
     },
     {
+      "path": "src/app/LockNotice.tsx",
+      "lines": 73,
+      "purpose": "Module"
+    },
+    {
       "path": "src/app/MockPanel.tsx",
-      "lines": 87,
+      "lines": 187,
       "purpose": "Module"
     },
     {
@@ -129,7 +139,7 @@
     },
     {
       "path": "src/app/Sidebar.tsx",
-      "lines": 317,
+      "lines": 330,
       "purpose": "Module"
     },
     {
@@ -149,12 +159,12 @@
     },
     {
       "path": "src/app/useAgentRuntime.ts",
-      "lines": 169,
+      "lines": 209,
       "purpose": "Runtime lifecycle, provider/key binding, load and recovery"
     },
     {
       "path": "src/app/useWorkspaceLock.ts",
-      "lines": 46,
+      "lines": 137,
       "purpose": "Module"
     },
     {
@@ -224,7 +234,7 @@
     },
     {
       "path": "src/runtime/controller.ts",
-      "lines": 650,
+      "lines": 698,
       "purpose": "Run orchestration, events, metrics, checkpoints, approval, export trace"
     },
     {
@@ -239,8 +249,13 @@
     },
     {
       "path": "src/storage/workspaceStore.ts",
-      "lines": 531,
+      "lines": 546,
       "purpose": "Workspace, sessions, files, ZIP export/import, storage estimate"
+    },
+    {
+      "path": "src/storage/writePolicy.ts",
+      "lines": 36,
+      "purpose": "Module"
     },
     {
       "path": "src/tools/calculator.ts",
@@ -299,7 +314,7 @@
     },
     {
       "path": "src/ui/Icons.tsx",
-      "lines": 72,
+      "lines": 74,
       "purpose": "Module"
     },
     {
@@ -908,6 +923,13 @@
       "path": "docs/qa/live-smoke.json",
       "kind": "qa-evidence",
       "requirement": "QA-07"
+    },
+    {
+      "id": "EV-HF01-RUNTIME",
+      "label": "9 HF01 checks in this group",
+      "path": "docs/qa/hf01-results.json",
+      "kind": "qa-evidence",
+      "requirement": "HF01-RUNTIME"
     },
     {
       "id": "EV-A11Y-01",

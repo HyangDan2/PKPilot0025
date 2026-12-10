@@ -1,0 +1,413 @@
+{
+  "label": "before",
+  "startedAt": "2026-12-10T09:49:16.714Z",
+  "steps": [
+    {
+      "step": "boot",
+      "runtimeStatus": null,
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": ""
+    },
+    {
+      "step": "M01",
+      "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages2Graph iteration1Runtime statuscompletedCheckpoint ID1f1f47f0-9d8e-67b0-8003-aa20f1ecaf36Available tools11Available toolscalculatorreaddatet",
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "A state graph and a chain differ in three practical ways:\n\nShared state. A LangGraph graph keeps one typed state object that every node reads and writes; a chain hands the output of one step to the next, so anything a later step needs must be carried through the whole chain.\nControl flow. A graph routes with conditional edges, so the runtime can loop (agent → tools → agent) or stop early; a chain "
+    },
+    {
+      "step": "M02",
+      "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages6Graph iteration2Runtime statuscompletedCheckpoint ID1f1f47f0-b06b-6950-8009-1a44529b5e9dAvailable tools11Available toolscalculatorreaddatet",
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}"
+    },
+    {
+      "step": "M03",
+      "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages14Graph iteration4Runtime statuscompletedCheckpoint ID1f1f47f0-ce34-6180-8013-b3aa997a14c7Available tools11Available toolscalculatorreaddate",
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "The statistics and the monthly ranking above were computed by csv_analyze from the real file, not guessed. The first row of the aggregate is the best month by summed revenue; the describe step gives mean/min/max across all 12 rows.\n\nActual tool results (executed by the real runtime, not simulated):\n\nworkspace_read_file (ok):\n\ntextCopyFile: data/sales-demo.csv (442 bytes)\n\nmonth,units,unit_price,re"
+    },
+    {
+      "step": "M04",
+      "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages22Graph iteration4Runtime statuscompletedCheckpoint ID1f1f47f0-ec40-6f71-801d-530343cbf8a3Available tools11Available toolscalculatorreaddate",
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "The chart was rendered by create_chart from the numbers csv_analyze actually aggregated out of data/sales-demo.csv. The SVG and its JSON spec are saved under charts/ in the demo workspace, and the image is attached to this conversation.\n\nActual tool results (executed by the real runtime, not simulated):\n\nworkspace_read_file (ok):\n\ntextCopyFile: data/sales-demo.csv (442 bytes)\n\nmonth,units,unit_pri"
+    },
+    {
+      "step": "M02-rerun-2",
+      "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages26Graph iteration2Runtime statuscompletedCheckpoint ID1f1f47f1-06f7-6580-8023-a1640d40cb88Available tools11Available toolscalculatorreaddate",
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+      "round": 2
+    },
+    {
+      "step": "M02-rerun-3",
+      "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages30Graph iteration2Runtime statuscompletedCheckpoint ID1f1f47f1-1d10-6150-8029-3623d26ceb9aAvailable tools11Available toolscalculatorreaddate",
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (error):\n\ntextCopy{\"error\":{\"kind\":\"loop_abuse\",\"message\":\"Identical tool call repeated too many times in this run. Stop and report the result instead of retrying.\"}}",
+      "round": 3
+    },
+    {
+      "step": "new-session",
+      "runtimeStatus": "SessionNew sessionMessages0Graph iteration0Runtime statusidleCheckpoint ID—Available tools11Available toolscalculatorreaddatetimereadtext_processreadjson_processreadcsv_analyzereadworkspace_list_files",
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": ""
+    },
+    {
+      "step": "M02-new-session",
+      "runtimeStatus": "SessionCalculate (1280 1.15) + sqrt(144) exactly, t…Messages4Graph iteration2Runtime statuscompletedCheckpoint ID1f1f47f2-55be-6780-8005-eda358349c35Available tools11Available toolscalculatorreaddatet",
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}"
+    }
+  ],
+  "consoleErrors": [],
+  "fileClick": {
+    "hasViewer": false,
+    "centerText": " MOCKScenarioM09 · External HTTP is blockedM07 · Multi-step workspace chainM04 · Chart from CSV dataM03 · CSV analysisM05 · JSON processingM06 · Document summary to fileM08 · Approval gate (overwrite)M10 · Checkpoint and resumeM12 · Iteration limitM11 · Cancel",
+    "chatVisible": true
+  },
+  "lock": {
+    "single": {
+      "supported": true,
+      "held": [
+        "runa-workspace-demo_workspace"
+      ],
+      "pending": []
+    },
+    "tab2": {
+      "supported": true,
+      "held": [
+        "runa-workspace-demo_workspace"
+      ],
+      "pending": []
+    },
+    "tab1WhileTab2Open": {
+      "step": "tab2-open-tab1",
+      "runtimeStatus": null,
+      "readonlyBadge": true,
+      "composerDisabled": true,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}"
+    },
+    "tab1AfterTab2Close": {
+      "step": "tab1-after-tab2-close",
+      "runtimeStatus": "SessionCalculate (1280 1.15) + sqrt(144) exactly, t…Messages4Graph iteration2Runtime statuscompletedCheckpoint ID1f1f47f2-55be-6780-8005-eda358349c35Available tools11Available toolscalculatorreaddatet",
+      "readonlyBadge": false,
+      "composerDisabled": false,
+      "sendDisabled": true,
+      "checkpointId": null,
+      "lock": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "toolTrace": [],
+      "toolErrors": 0,
+      "lastAssistant": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output.\n\nActual tool results (executed by the real runtime, not simulated):\n\ncalculator (ok):\n\ntextCopy{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}"
+    }
+  },
+  "responsive": [
+    {
+      "requested": 280,
+      "chatWidth": 892,
+      "geometry": {
+        "barHeight": 77,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 80,
+            "y": 122,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 320,
+      "chatWidth": 280,
+      "geometry": {
+        "barHeight": 83,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 360,
+            "y": 124,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 400,
+      "chatWidth": 360,
+      "geometry": {
+        "barHeight": 83,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 360,
+            "y": 124,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-summary",
+            "text": "One calculator call and a final answer t",
+            "x": 613,
+            "y": 116,
+            "w": 7,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 480,
+      "chatWidth": 480,
+      "geometry": {
+        "barHeight": 45,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 360,
+            "y": 105,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 600,
+      "chatWidth": 600,
+      "geometry": {
+        "barHeight": 45,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 360,
+            "y": 105,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 720,
+      "chatWidth": 752,
+      "geometry": {
+        "barHeight": 45,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 360,
+            "y": 105,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    },
+    {
+      "requested": 960,
+      "chatWidth": 948,
+      "geometry": {
+        "barHeight": 45,
+        "items": [
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "text": "Scenario",
+            "x": 360,
+            "y": 105,
+            "w": 1,
+            "h": 1,
+            "visible": true,
+            "clipped": false
+          },
+          {
+            "tag": "span",
+            "cls": "mock-summary",
+            "text": "One calculator call and a final answer t",
+            "x": 613,
+            "y": 97,
+            "w": 148,
+            "h": 17,
+            "visible": true,
+            "clipped": false
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "horizontalScroll": 0
+      }
+    }
+  ]
+}

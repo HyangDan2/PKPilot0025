@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-10T09:00:36.610Z",
-  "commit": "7336348",
+  "generatedAt": "2026-12-10T11:32:00.294Z",
+  "commit": "cd7f941",
   "totals": {
-    "pass": 30,
+    "pass": 35,
     "fail": 0,
     "blocked": 2,
     "notRun": 0,
-    "total": 32
+    "total": 37
   },
   "areas": [
     {
@@ -28,7 +28,7 @@
     {
       "id": "unit",
       "name": "Unit",
-      "pass": 1,
+      "pass": 2,
       "fail": 0,
       "blocked": 0,
       "notRun": 0
@@ -36,7 +36,7 @@
     {
       "id": "e2e",
       "name": "E2e",
-      "pass": 1,
+      "pass": 5,
       "fail": 0,
       "blocked": 0,
       "notRun": 0
@@ -151,7 +151,7 @@
       "evidence": "docs/qa/static-analysis.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "STATIC-02",
@@ -165,7 +165,7 @@
       "evidence": "docs/qa/static-analysis.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "STATIC-03",
@@ -179,7 +179,7 @@
       "evidence": "docs/qa/static-analysis.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "STATIC-04",
@@ -193,7 +193,7 @@
       "evidence": "docs/qa/static-analysis.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "STATIC-05",
@@ -207,7 +207,7 @@
       "evidence": "docs/qa/static-analysis.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "STATIC-06",
@@ -221,7 +221,7 @@
       "evidence": "docs/qa/static-analysis.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "UNIT",
@@ -230,12 +230,12 @@
       "title": "Unit and integration tests",
       "method": "vitest run",
       "expected": "all pass",
-      "actual": "101/101 passed",
+      "actual": "105/105 passed",
       "status": "PASS",
       "evidence": "docs/qa/vitest-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "E2E",
@@ -244,12 +244,12 @@
       "title": "Playwright E2E on the production build",
       "method": "playwright test --project=chromium",
       "expected": "all pass",
-      "actual": "37 expected, 0 unexpected, 2 skipped",
+      "actual": "86 expected, 0 unexpected, 2 skipped",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-01",
@@ -263,7 +263,7 @@
       "evidence": "docs/qa/bna-01-browser-compatibility.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-02",
@@ -277,7 +277,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-03",
@@ -291,7 +291,7 @@
       "evidence": "docs/qa/vitest-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-04",
@@ -300,12 +300,12 @@
       "title": "11 tools, schemas, permission policy, no eval",
       "method": "unit tools tests",
       "expected": "11 tools with in/out schemas",
-      "actual": "11 tools, 101 total tests",
+      "actual": "11 tools, 105 total tests",
       "status": "PASS",
       "evidence": "docs/qa/vitest-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-05",
@@ -319,7 +319,7 @@
       "evidence": "docs/qa/vitest-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-06",
@@ -333,7 +333,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-07",
@@ -347,7 +347,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-08",
@@ -361,7 +361,7 @@
       "evidence": "docs/qa/mock-scenarios.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-09",
@@ -375,7 +375,7 @@
       "evidence": "docs/qa/vitest-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "BNA-10",
@@ -389,7 +389,7 @@
       "evidence": "docs/qa/mock-mode.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "QA-01",
@@ -403,7 +403,7 @@
       "evidence": "docs/qa/static-analysis.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "QA-04",
@@ -417,7 +417,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "QA-04-FIREFOX",
@@ -431,7 +431,7 @@
       "evidence": "docs/qa/browser-matrix.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "QA-04-WEBKIT",
@@ -445,7 +445,7 @@
       "evidence": "docs/qa/browser-matrix.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "QA-05",
@@ -459,7 +459,7 @@
       "evidence": "docs/qa/real-llm.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "QA-06",
@@ -473,7 +473,7 @@
       "evidence": "docs/benchmarks/benchmark_browser.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "QA-07",
@@ -487,7 +487,77 @@
       "evidence": "docs/qa/live-smoke.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
+    },
+    {
+      "id": "HF01-RUNTIME",
+      "requirementId": "HF01-RUNTIME",
+      "area": "e2e",
+      "title": "9 HF01 checks in this group",
+      "method": "Playwright e2e on the production build (Chromium)",
+      "expected": "every check passes with real runtime, storage and locks",
+      "actual": "9/9 PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/hf01-results.json",
+      "date": "2026-12-10",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "cd7f941"
+    },
+    {
+      "id": "HF01-VIEWER",
+      "requirementId": "HF01-VIEWER",
+      "area": "e2e",
+      "title": "6 HF01 checks in this group",
+      "method": "Playwright e2e on the production build (Chromium)",
+      "expected": "every check passes with real runtime, storage and locks",
+      "actual": "6/6 PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/hf01-results.json",
+      "date": "2026-12-10",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "cd7f941"
+    },
+    {
+      "id": "HF01-RESPONSIVE",
+      "requirementId": "HF01-RESPONSIVE",
+      "area": "e2e",
+      "title": "4 HF01 checks in this group",
+      "method": "Playwright e2e on the production build (Chromium)",
+      "expected": "every check passes with real runtime, storage and locks",
+      "actual": "4/4 PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/hf01-results.json",
+      "date": "2026-12-10",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "cd7f941"
+    },
+    {
+      "id": "HF01-LOCK",
+      "requirementId": "HF01-LOCK",
+      "area": "e2e",
+      "title": "14 HF01 checks in this group",
+      "method": "Playwright e2e on the production build (Chromium)",
+      "expected": "every check passes with real runtime, storage and locks",
+      "actual": "14/14 PASS",
+      "status": "PASS",
+      "evidence": "docs/qa/hf01-results.json",
+      "date": "2026-12-10",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "cd7f941"
+    },
+    {
+      "id": "HF01-TURNSCOPE",
+      "requirementId": "HF01-RUNTIME",
+      "area": "unit",
+      "title": "Turn-scoped duplicate tool guard",
+      "method": "vitest integration through AgentRuntime",
+      "expected": "past turns never block the current turn; the third identical call inside one turn is still refused; approval resume keeps the turn",
+      "actual": "4/4 turn-scope checks pass",
+      "status": "PASS",
+      "evidence": "docs/qa/hf01-results.json",
+      "date": "2026-12-10",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "cd7f941"
     },
     {
       "id": "A11Y-01",
@@ -501,7 +571,7 @@
       "evidence": "docs/qa/a11y-application.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "SEC-UI-01",
@@ -515,7 +585,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "SEC-UI-02",
@@ -529,7 +599,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "SEC-UI-03",
@@ -543,7 +613,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "REL-UI-01",
@@ -557,7 +627,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "REL-UI-02",
@@ -571,7 +641,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     },
     {
       "id": "PWA-01",
@@ -585,7 +655,7 @@
       "evidence": "docs/qa/playwright-results.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "7336348"
+      "commit": "cd7f941"
     }
   ],
   "scenarios": [
@@ -1256,7 +1326,7 @@
   "mock": {
     "scorecard": {
       "real": {
-        "unit": 101,
+        "unit": 105,
         "integrationE2E": "S01–S19 Chromium E2E PASS",
         "realLlm": "3/3 live tool tasks PASS",
         "provider": "OpenAI-compatible endpoint required"

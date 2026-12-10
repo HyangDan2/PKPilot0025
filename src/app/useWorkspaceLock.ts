@@ -1,45 +1,136 @@
-import { useEffect, useState } from 'react';
-
-export type LockState = 'held' | 'other' | 'unsupported';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 /**
- * One writer per workspace. Web Locks is available in current Chromium,
- * Firefox and Safari; where it is missing the app stays usable but reports
- * that cross-tab protection is unavailable rather than pretending to hold a
- * lock.
+ * Workspace lock lifecycle (WO-BNA-HF01 · FIX-07).
+ *
+ * One writer per workspace, enforced with the Web Locks API. The previous
+ * implementation asked for the lock with `ifAvailable: true` exactly once and
+ * mapped "no lock" to a permanent read-only state: a single failed attempt
+ * (a second tab, or the same tab re-acquiring before its own release landed)
+ * locked the tab out until a reload. It also assumed `held` before the lock
+ * was actually acquired, so a write could slip through the window.
+ *
+ * This hook models the whole lifecycle instead:
+ *
+ *   ACQUIRING ─▶ HELD ─▶ (workspace/mode change) ─▶ RELEASED ─▶ ACQUIRING…
+ *       │           │
+ *       │           └─▶ (runtime still running) ─▶ keep HELD, release after it stops
+ *       └─▶ CONTENDED ─▶ (holder releases) ─▶ REACQUIRING ─▶ HELD
+ *   UNSUPPORTED (no Web Locks) · ERROR (request rejected)
+ *
+ * A contended tab keeps its request queued, so ownership transfers to it as
+ * soon as the other tab releases — no reload, no polling, no theft.
  */
-export function useWorkspaceLock(workspaceId: string | undefined): LockState {
-  const [state, setState] = useState<LockState>('held');
+export type LockState = 'acquiring' | 'held' | 'contended' | 'reacquiring' | 'unsupported' | 'released' | 'error';
+
+export type LockEvent = { at: number; state: LockState; note?: string };
+
+export type WorkspaceLock = {
+  state: LockState;
+  /** Writes are allowed only while this tab owns the workspace (or the browser has no Web Locks). */
+  canWrite: boolean;
+  /** True when cross-tab protection is unavailable — writes are allowed but unprotected. */
+  unprotected: boolean;
+  lockName?: string;
+  events: LockEvent[];
+  retry: () => void;
+};
+
+const CONTENTION_GRACE_MS = 120;
+
+export function useWorkspaceLock(
+  workspaceId: string | undefined,
+  options: { beforeRelease?: () => Promise<void> } = {},
+): WorkspaceLock {
+  const [state, setState] = useState<LockState>('acquiring');
+  const [events, setEvents] = useState<LockEvent[]>([]);
+  const [nonce, setNonce] = useState(0);
+  const generationRef = useRef(0);
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
+
+  const note = useCallback((next: LockState, detail?: string) => {
+    setState(next);
+    setEvents((current) => [...current.slice(-11), { at: Date.now(), state: next, ...(detail ? { note: detail } : {}) }]);
+  }, []);
 
   useEffect(() => {
-    if (!workspaceId) return;
+    const generation = generationRef.current + 1;
+    generationRef.current = generation;
+    const fresh = () => generationRef.current === generation;
+
+    if (!workspaceId) {
+      note('released');
+      return () => undefined;
+    }
     const locks = (navigator as Navigator & { locks?: LockManager }).locks;
     if (!locks?.request) {
-      setState('unsupported');
-      return;
+      note('unsupported', 'navigator.locks is not available');
+      return () => undefined;
     }
+    const name = `runa-workspace-${workspaceId}`;
+    const controller = new AbortController();
     let release: (() => void) | null = null;
-    let disposed = false;
     const hold = new Promise<void>((resolve) => {
       release = resolve;
     });
+    let graceTimer: ReturnType<typeof setTimeout> | null = null;
+    let acquired = false;
+
+    note('acquiring', name);
+    graceTimer = setTimeout(() => {
+      if (!fresh() || acquired) return;
+      note('contended', 'another tab holds the workspace; waiting for it to release');
+    }, CONTENTION_GRACE_MS);
+
     locks
-      .request(`runa-workspace-${workspaceId}`, { mode: 'exclusive', ifAvailable: true }, async (lock) => {
-        if (!lock) {
-          if (!disposed) setState('other');
-          return;
-        }
-        if (!disposed) setState('held');
+      .request(name, { mode: 'exclusive', signal: controller.signal }, async () => {
+        if (!fresh()) return;
+        acquired = true;
+        if (graceTimer) clearTimeout(graceTimer);
+        note('held', name);
         await hold;
       })
-      .catch(() => {
-        if (!disposed) setState('unsupported');
+      .catch((error: unknown) => {
+        if (!fresh()) return;
+        if ((error as { name?: string })?.name === 'AbortError') return;
+        note('error', (error as Error)?.message ?? 'lock request failed');
       });
-    return () => {
-      disposed = true;
-      release?.();
-    };
-  }, [workspaceId]);
 
-  return state;
+    return () => {
+      if (graceTimer) clearTimeout(graceTimer);
+      // Stop accepting callbacks from this generation before releasing, so a
+      // late holder callback cannot flip the next workspace's state.
+      generationRef.current += 1;
+      const finish = () => {
+        controller.abort();
+        release?.();
+      };
+      const barrier = optionsRef.current.beforeRelease;
+      if (barrier) {
+        // Runtime teardown first, lock release second: another tab must not be
+        // able to write into this workspace while our run is still unwinding.
+        void Promise.resolve()
+          .then(() => barrier())
+          .catch(() => undefined)
+          .finally(finish);
+      } else {
+        finish();
+      }
+    };
+  }, [workspaceId, nonce, note]);
+
+  const retry = useCallback(() => setNonce((value) => value + 1), []);
+
+  return useMemo(
+    () => ({
+      state,
+      canWrite: state === 'held' || state === 'unsupported',
+      unprotected: state === 'unsupported',
+      lockName: workspaceId ? `runa-workspace-${workspaceId}` : undefined,
+      events,
+      retry,
+    }),
+    [state, events, retry, workspaceId],
+  );
 }

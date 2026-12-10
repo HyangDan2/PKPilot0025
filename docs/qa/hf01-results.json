@@ -1,0 +1,604 @@
+{
+  "workOrder": "WO-BNA-HF01",
+  "addendum": "FIX-07 — Workspace Lock Lifecycle & Read-Only Recovery",
+  "product": "Rúna (PKPilot0025)",
+  "generatedAt": "2026-12-10T11:31:54.471Z",
+  "commit": "cd7f941",
+  "environment": {
+    "browser": "Chromium (headless shell 1254)",
+    "build": "vite build · production bundle",
+    "server": "scripts/serve.mjs · http://127.0.0.1:4173/PKPilot0025/",
+    "node": "v22.20.0"
+  },
+  "totals": {
+    "total": 33,
+    "pass": 33,
+    "fail": 0,
+    "notRun": 0
+  },
+  "checks": [
+    {
+      "id": "HF01-T01",
+      "title": "HF01-T01 · boot: lock held, runtime ready, no read-only flash, composer enabled",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 2116,
+      "file": "hf01-runtime.spec.ts"
+    },
+    {
+      "id": "HF01-T02",
+      "title": "HF01-T02 · M01→M04 complete in one session with real tool results and checkpoints",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 9122,
+      "file": "hf01-runtime.spec.ts"
+    },
+    {
+      "id": "HF01-T03",
+      "title": "HF01-T03 · the same scenario re-runs in later turns (run-scoped loop guard)",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 4882,
+      "file": "hf01-runtime.spec.ts"
+    },
+    {
+      "id": "HF01-T04",
+      "title": "HF01-T04 · a new session starts clean and runs the same scenario again",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 3831,
+      "file": "hf01-runtime.spec.ts"
+    },
+    {
+      "id": "HF01-T05",
+      "title": "HF01-T05 · 30 consecutive runs in one session never reject a tool call",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 50261,
+      "file": "hf01-runtime.spec.ts"
+    },
+    {
+      "id": "HF01-T06",
+      "title": "HF01-T06 · a double send starts exactly one run",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1772,
+      "file": "hf01-runtime.spec.ts"
+    },
+    {
+      "id": "HF01-T07",
+      "title": "HF01-T07 · Stop cancels the run and the next send works",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 3306,
+      "file": "hf01-runtime.spec.ts"
+    },
+    {
+      "id": "HF01-T08",
+      "title": "HF01-T08 · mode switch during a run cancels first and leaves no mock runtime behind",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1084,
+      "file": "hf01-runtime.spec.ts"
+    },
+    {
+      "id": "HF01-T09",
+      "title": "HF01-T09 · a corrupt checkpoint fails closed (no send until recovery)",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 3689,
+      "file": "hf01-runtime.spec.ts"
+    },
+    {
+      "id": "HF01-T10",
+      "title": "HF01-T10 · CSV opens as a table and the chat tab keeps history and draft",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 926,
+      "file": "hf01-viewer.spec.ts"
+    },
+    {
+      "id": "HF01-T11",
+      "title": "HF01-T11 · JSON is formatted and Markdown is rendered",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 652,
+      "file": "hf01-viewer.spec.ts"
+    },
+    {
+      "id": "HF01-T12",
+      "title": "HF01-T12 · a tool-generated chart (SVG + JSON) opens from the workspace",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 3593,
+      "file": "hf01-viewer.spec.ts"
+    },
+    {
+      "id": "HF01-T13",
+      "title": "HF01-T13 · images, empty files and unsupported binary files degrade clearly",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 828,
+      "file": "hf01-viewer.spec.ts"
+    },
+    {
+      "id": "HF01-T14",
+      "title": "HF01-T14 · a malicious SVG is sanitized before display (no script execution)",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 672,
+      "file": "hf01-viewer.spec.ts"
+    },
+    {
+      "id": "HF01-T15",
+      "title": "HF01-T15 · a PDF opens in the browser preview with a download fallback",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 573,
+      "file": "hf01-viewer.spec.ts"
+    },
+    {
+      "id": "HF01-T16",
+      "title": "HF01-T16 · container width matrix: no overlap, clipping or horizontal scroll",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1682,
+      "file": "hf01-responsive.spec.ts"
+    },
+    {
+      "id": "HF01-T17",
+      "title": "HF01-T17 · the overflow menu stays operable and keyboard reachable below 480px",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1114,
+      "file": "hf01-responsive.spec.ts"
+    },
+    {
+      "id": "HF01-T18",
+      "title": "HF01-T18 · sidebar resize and collapse drive the bar, every locale and theme",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 3922,
+      "file": "hf01-responsive.spec.ts"
+    },
+    {
+      "id": "HF01-T19",
+      "title": "HF01-T19 · zoom 125% and 150% stay overlap-free",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 567,
+      "file": "hf01-responsive.spec.ts"
+    },
+    {
+      "id": "LOCK-01",
+      "title": "LOCK-01 · a single tab acquires the lock before it writes (no stuck read-only, no early write)",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1817,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-02",
+      "title": "LOCK-02 · a second tab is read-only, says why, and offers a retry",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1433,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-03",
+      "title": "LOCK-03 · the read-only tab can still read: history, file preview, download, inspector, trace",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 24390,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-04",
+      "title": "LOCK-04 · closing the owner tab hands the lock over automatically (no reload)",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1046,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-05",
+      "title": "LOCK-05 · the owner keeps the lock for the whole run; the second tab stays contended",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 2035,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-06",
+      "title": "LOCK-06 · a blocked write never reaches IndexedDB",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1706,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-07",
+      "title": "LOCK-07 · switching workspace/mode drops the pending request and releases the old lock",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1050,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-08",
+      "title": "LOCK-08 · a stale callback cannot flip the state after the workspace changed",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 2143,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-09",
+      "title": "LOCK-09 · a session switch keeps ownership; a delete keeps the lock",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1016,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-10",
+      "title": "LOCK-10 · the lock status detail shows the real lock name and transition history",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 940,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-11",
+      "title": "LOCK-11 · closing an owner mid-run still hands over the lock",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1110,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-12",
+      "title": "LOCK-12 · three tabs: exactly one owner, two queue, and ownership passes in order",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 1236,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-13",
+      "title": "LOCK-13 · an unsupported browser is told it is unprotected (and is not silently read-only)",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 499,
+      "file": "hf01-lock.spec.ts"
+    },
+    {
+      "id": "LOCK-14",
+      "title": "LOCK-14 · the lock is released on workspace delete and re-acquired for the replacement",
+      "status": "PASS",
+      "project": "chromium",
+      "durationMs": 20552,
+      "file": "hf01-lock.spec.ts"
+    }
+  ],
+  "unit": {
+    "total": 105,
+    "pass": 105,
+    "fail": 0,
+    "turnScope": [
+      {
+        "id": "UNIT",
+        "title": "HF01 · turn-scoped duplicate tool guard (runtime) runs the same tool call in five consecutive turns of one session",
+        "status": "PASS"
+      },
+      {
+        "id": "UNIT",
+        "title": "HF01 · turn-scoped duplicate tool guard (runtime) still refuses the third identical call inside one turn",
+        "status": "PASS"
+      },
+      {
+        "id": "UNIT",
+        "title": "HF01 · turn-scoped duplicate tool guard (runtime) counts a call repeated after a new turn from zero again",
+        "status": "PASS"
+      },
+      {
+        "id": "UNIT",
+        "title": "HF01 · turn-scoped duplicate tool guard (runtime) keeps the turn identity across an approval resume and opens a new turn afterwards",
+        "status": "PASS"
+      }
+    ]
+  },
+  "reproduction": {
+    "before": {
+      "capturedAt": "2026-12-10T09:49:16.714Z",
+      "steps": [
+        {
+          "step": "boot",
+          "runtimeStatus": null,
+          "turnId": null,
+          "toolErrors": 0,
+          "checkpointId": null,
+          "readonly": false,
+          "lockState": null
+        },
+        {
+          "step": "M01",
+          "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages2Graph iteration1Runtime statuscompletedCheckpoint ID1f1f47f0-9d8e-67b0-8003-aa20f1ecaf36Available tools11Available toolscalculatorreaddatet",
+          "turnId": null,
+          "toolErrors": 0,
+          "checkpointId": "1f1f47f0-9d8e-67b0-8003-aa20f1ecaf36",
+          "readonly": false,
+          "lockState": null
+        },
+        {
+          "step": "M02",
+          "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages6Graph iteration2Runtime statuscompletedCheckpoint ID1f1f47f0-b06b-6950-8009-1a44529b5e9dAvailable tools11Available toolscalculatorreaddatet",
+          "turnId": null,
+          "toolErrors": 0,
+          "checkpointId": "1f1f47f0-b06b-6950-8009-1a44529b5e9d",
+          "readonly": false,
+          "lockState": null
+        },
+        {
+          "step": "M03",
+          "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages14Graph iteration4Runtime statuscompletedCheckpoint ID1f1f47f0-ce34-6180-8013-b3aa997a14c7Available tools11Available toolscalculatorreaddate",
+          "turnId": null,
+          "toolErrors": 0,
+          "checkpointId": "1f1f47f0-ce34-6180-8013-b3aa997a14c7",
+          "readonly": false,
+          "lockState": null
+        },
+        {
+          "step": "M04",
+          "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages22Graph iteration4Runtime statuscompletedCheckpoint ID1f1f47f0-ec40-6f71-801d-530343cbf8a3Available tools11Available toolscalculatorreaddate",
+          "turnId": null,
+          "toolErrors": 0,
+          "checkpointId": "1f1f47f0-ec40-6f71-801d-530343cbf8a3",
+          "readonly": false,
+          "lockState": null
+        },
+        {
+          "step": "M02-rerun-2",
+          "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages26Graph iteration2Runtime statuscompletedCheckpoint ID1f1f47f1-06f7-6580-8023-a1640d40cb88Available tools11Available toolscalculatorreaddate",
+          "turnId": null,
+          "toolErrors": 0,
+          "checkpointId": "1f1f47f1-06f7-6580-8023-a1640d40cb88",
+          "readonly": false,
+          "lockState": null
+        },
+        {
+          "step": "M02-rerun-3",
+          "runtimeStatus": "SessionSummarise the difference between a LangGraph…Messages30Graph iteration2Runtime statuscompletedCheckpoint ID1f1f47f1-1d10-6150-8029-3623d26ceb9aAvailable tools11Available toolscalculatorreaddate",
+          "turnId": null,
+          "toolErrors": 0,
+          "checkpointId": "1f1f47f1-1d10-6150-8029-3623d26ceb9a",
+          "readonly": false,
+          "lockState": null
+        },
+        {
+          "step": "new-session",
+          "runtimeStatus": "SessionNew sessionMessages0Graph iteration0Runtime statusidleCheckpoint ID—Available tools11Available toolscalculatorreaddatetimereadtext_processreadjson_processreadcsv_analyzereadworkspace_list_files",
+          "turnId": null,
+          "toolErrors": 0,
+          "checkpointId": null,
+          "readonly": false,
+          "lockState": null
+        },
+        {
+          "step": "M02-new-session",
+          "runtimeStatus": "SessionCalculate (1280 1.15) + sqrt(144) exactly, t…Messages4Graph iteration2Runtime statuscompletedCheckpoint ID1f1f47f2-55be-6780-8005-eda358349c35Available tools11Available toolscalculatorreaddatet",
+          "turnId": null,
+          "toolErrors": 0,
+          "checkpointId": "1f1f47f2-55be-6780-8005-eda358349c35",
+          "readonly": false,
+          "lockState": null
+        }
+      ],
+      "toolTraceRows": 0,
+      "consoleErrors": [],
+      "fileClick": {
+        "hasViewer": false,
+        "centerText": " MOCKScenarioM09 · External HTTP is blockedM07 · Multi-step workspace chainM04 · Chart from CSV dataM03 · CSV analysisM05 · JSON processingM06 · Document summary to fileM08 · Approval gate (overwrite)M10 · Checkpoint and resumeM12 · Iteration limitM11 · Cancel",
+        "chatVisible": true
+      }
+    },
+    "after": {
+      "capturedAt": "2026-12-10T10:58:31.906Z",
+      "steps": [
+        {
+          "step": "boot",
+          "runtimeStatus": "idle",
+          "turnId": 0,
+          "toolErrors": 0,
+          "checkpointId": null,
+          "readonly": false,
+          "lockState": "held"
+        },
+        {
+          "step": "M01",
+          "runtimeStatus": "completed",
+          "turnId": 1,
+          "toolErrors": 0,
+          "checkpointId": "1f1f488b-6b85-67a0-8003-ac45b80a8b93",
+          "readonly": false,
+          "lockState": "held"
+        },
+        {
+          "step": "M02",
+          "runtimeStatus": "completed",
+          "turnId": 2,
+          "toolErrors": 0,
+          "checkpointId": "1f1f488b-81aa-66c0-8009-1a4e8ac0adaa",
+          "readonly": false,
+          "lockState": "held"
+        },
+        {
+          "step": "M03",
+          "runtimeStatus": "completed",
+          "turnId": 3,
+          "toolErrors": 0,
+          "checkpointId": "1f1f488b-a5a8-64a0-8013-a9f9ab84d5a0",
+          "readonly": false,
+          "lockState": "held"
+        },
+        {
+          "step": "M04",
+          "runtimeStatus": "completed",
+          "turnId": 4,
+          "toolErrors": 0,
+          "checkpointId": "1f1f488b-c6df-6b50-801d-1d9a38ac2401",
+          "readonly": false,
+          "lockState": "held"
+        },
+        {
+          "step": "M02-rerun-2",
+          "runtimeStatus": "completed",
+          "turnId": 5,
+          "toolErrors": 0,
+          "checkpointId": "1f1f488b-e429-6440-8023-e7cffefcd218",
+          "readonly": false,
+          "lockState": "held"
+        },
+        {
+          "step": "M02-rerun-3",
+          "runtimeStatus": "completed",
+          "turnId": 6,
+          "toolErrors": 0,
+          "checkpointId": "1f1f488b-fb7c-6f20-8029-812491e09f8c",
+          "readonly": false,
+          "lockState": "held"
+        },
+        {
+          "step": "new-session",
+          "runtimeStatus": "idle",
+          "turnId": 0,
+          "toolErrors": 0,
+          "checkpointId": null,
+          "readonly": false,
+          "lockState": "held"
+        },
+        {
+          "step": "M02-new-session",
+          "runtimeStatus": "completed",
+          "turnId": 1,
+          "toolErrors": 0,
+          "checkpointId": "1f1f488d-3738-6950-8005-3373f58b12ce",
+          "readonly": false,
+          "lockState": "held"
+        }
+      ],
+      "toolTraceRows": 30,
+      "consoleErrors": [],
+      "fileClick": {
+        "hasViewer": true,
+        "centerText": " Chat sales-demo.csvsales-demo.csvdata/sales-demo.csv Copy text DownloadPath: data/sales-demo.csvSize: 442 BType: text/csvModified: 19:58:32Read-only viewermonthunitsunit_pricerevenuecost2026-0112024000288000017280002026-029824000235200014112002026-03143240003",
+        "chatVisible": true
+      }
+    },
+    "responsiveAfter": [
+      {
+        "requested": 280,
+        "chatWidth": 892,
+        "barHeight": 44,
+        "overlaps": 0,
+        "clipped": 0,
+        "horizontalScroll": 0
+      },
+      {
+        "requested": 320,
+        "chatWidth": 280,
+        "barHeight": 44,
+        "overlaps": 0,
+        "clipped": 0,
+        "horizontalScroll": 0
+      },
+      {
+        "requested": 400,
+        "chatWidth": 360,
+        "barHeight": 44,
+        "overlaps": 0,
+        "clipped": 0,
+        "horizontalScroll": 0
+      },
+      {
+        "requested": 480,
+        "chatWidth": 480,
+        "barHeight": 44,
+        "overlaps": 0,
+        "clipped": 0,
+        "horizontalScroll": 0
+      },
+      {
+        "requested": 600,
+        "chatWidth": 600,
+        "barHeight": 44,
+        "overlaps": 0,
+        "clipped": 0,
+        "horizontalScroll": 0
+      },
+      {
+        "requested": 720,
+        "chatWidth": 752,
+        "barHeight": 44,
+        "overlaps": 0,
+        "clipped": 0,
+        "horizontalScroll": 0
+      },
+      {
+        "requested": 960,
+        "chatWidth": 948,
+        "barHeight": 44,
+        "overlaps": 0,
+        "clipped": 0,
+        "horizontalScroll": 0
+      }
+    ],
+    "lockAfter": {
+      "single": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": []
+      },
+      "secondTab": {
+        "supported": true,
+        "held": [
+          "runa-workspace-demo_workspace"
+        ],
+        "pending": [
+          "runa-workspace-demo_workspace"
+        ]
+      },
+      "afterOwnerClosed": {
+        "lockState": "held",
+        "readonlyBadge": false,
+        "composerDisabled": false
+      }
+    }
+  },
+  "knownBlockers": [
+    {
+      "id": "QA-04-FIREFOX",
+      "status": "BLOCKED",
+      "reason": "Firefox cannot be launched in this QA container (missing system libraries); unchanged by this work order."
+    },
+    {
+      "id": "QA-04-WEBKIT",
+      "status": "BLOCKED",
+      "reason": "WebKit cannot be launched in this QA container; unchanged by this work order."
+    },
+    {
+      "id": "QA-07",
+      "status": "NOT RE-RUN",
+      "reason": "Real-LLM evidence (docs/qa/real-llm.json) predates this work order and was not re-executed here: no provider credentials are available to this run. It is neither upgraded nor downgraded by HF01, and Mock Mode is never substituted for it."
+    }
+  ],
+  "evidence": {
+    "screenshots": "docs/screenshots/hf01/ (14 capture set + width matrix)",
+    "downloads": "/workspace/downloads/pkpilot0025-hf01/",
+    "beforeRepro": "docs/qa/hf01-before.json",
+    "afterRepro": "docs/qa/hf01-after.json"
+  }
+}

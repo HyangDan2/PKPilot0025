@@ -12,6 +12,8 @@ export type ToolTraceEntry = {
   name: string;
   title: string;
   args: unknown;
+  /** Conversation turn this call belongs to. The loop guard is scoped to it. */
+  turnId?: number;
   ok: boolean;
   durationMs: number;
   resultPreview: string;
@@ -35,6 +37,7 @@ export type PendingApprovalState = {
 export type AgentStatus =
   | 'idle'
   | 'running'
+  | 'cancelling'
   | 'awaiting_approval'
   | 'completed'
   | 'cancelled'
@@ -46,6 +49,20 @@ export const AgentState = Annotation.Root({
   messages: Annotation<BaseMessage[]>({
     reducer: messagesStateReducer,
     default: () => [],
+  }),
+  /**
+   * Monotonic turn counter. A turn starts with each user message (and each
+   * regenerate); an approval resume keeps the turn that raised it. Tool-call
+   * loop protection and per-run statistics are scoped to this value, so past
+   * turns in the same session can never block a new one.
+   */
+  turnId: Annotation<number>({
+    reducer: (_left: number, right: number) => right,
+    default: () => 0,
+  }),
+  turnStartedAt: Annotation<number>({
+    reducer: (_left: number, right: number) => right,
+    default: () => 0,
   }),
   iterations: Annotation<number>({
     reducer: (_left: number, right: number) => right,

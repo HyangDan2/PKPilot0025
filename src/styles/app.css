@@ -274,6 +274,22 @@ body {
   min-height: 0;
   display: flex;
   flex-direction: column;
+  /* Container queries: the mock control bar and the chat chrome respond to
+     this column's width (sidebar resize included), not to the viewport. */
+  container-type: inline-size;
+  container-name: chat;
+}
+
+.chat-slot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.chat-slot.is-hidden {
+  display: none;
 }
 
 /* Sidebar ---------------------------------------------------------------- */
@@ -2885,11 +2901,13 @@ body.modal-open {
   flex: none;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: 8px var(--space-4);
+  gap: var(--space-2);
+  padding: 6px var(--space-3);
   border-bottom: 1px solid var(--line);
   background: var(--panel-soft);
-  flex-wrap: wrap;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 
 .mock-bar-main {
@@ -2897,32 +2915,50 @@ body.modal-open {
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
-  flex: 1;
+  flex: 1 1 0%;
+  overflow: hidden;
 }
 
 .mock-badge {
   flex: none;
+  white-space: nowrap;
 }
 
 .mock-select {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   position: relative;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
 }
 
 .mock-select select {
   appearance: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 260px;
   height: 28px;
-  padding: 0 24px 0 10px;
+  padding: 0 28px 0 10px;
   border-radius: var(--radius-2);
   border: 1px solid var(--line-strong);
   background: var(--panel);
   color: var(--ink);
   font-size: var(--text-sm);
   font-weight: 600;
-  max-width: 260px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* The chevron never sits on top of the label: it is painted over the select's
+   own padding, and clicks go to the select. */
+.mock-select > svg {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+  color: var(--muted);
 }
 
 .mock-summary {
@@ -2932,6 +2968,7 @@ body.modal-open {
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
+  flex: 1 1 0%;
 }
 
 .mock-bar-actions {
@@ -2939,6 +2976,87 @@ body.modal-open {
   align-items: center;
   gap: 4px;
   flex: none;
+}
+
+.mock-overflow {
+  position: relative;
+  display: none;
+}
+
+.mock-overflow-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 4px;
+  border-radius: var(--radius-2);
+  border: 1px solid var(--line-strong);
+  background: var(--panel-raised);
+  box-shadow: var(--shadow-2);
+}
+
+.mock-overflow-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.mock-overflow-menu button:hover:not(:disabled),
+.mock-overflow-menu button:focus-visible {
+  background: var(--accent-soft);
+}
+
+/* The control bar follows the chat column, not the viewport: dragging the
+   sidebar resizes it immediately. */
+@container chat (max-width: 719px) {
+  .mock-summary {
+    display: none;
+  }
+  .mock-action-secondary .mock-action-label {
+    display: none;
+  }
+  .mock-bar-actions .btn {
+    padding-inline: 7px;
+  }
+}
+
+@container chat (max-width: 479px) {
+  .mock-badge-text {
+    display: none;
+  }
+  .mock-badge {
+    padding-inline: 6px;
+  }
+  .mock-select {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+  .mock-select select {
+    max-width: none;
+  }
+  .mock-action-primary .mock-action-label {
+    display: none;
+  }
+  .mock-action-primary {
+    padding-inline: 7px;
+  }
+  .mock-action-secondary {
+    display: none;
+  }
+  .mock-overflow {
+    display: inline-flex;
+  }
 }
 
 .metric-value.is-mock {
@@ -2959,29 +3077,346 @@ body.modal-open {
   color: var(--ink);
 }
 
-@media (max-width: 900px) {
-  .mock-bar {
-    padding: 8px var(--space-3);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
-  .mock-bar-main {
-    width: 100%;
-  }
-  .mock-select {
-    flex: 1;
-    min-width: 0;
-  }
-  .mock-select select {
-    width: 100%;
-    max-width: none;
-  }
-  .mock-summary {
-    display: none;
-  }
-  .mock-bar-actions {
-    width: 100%;
-    flex-wrap: wrap;
-  }
+
+
+/* Main tabs: Chat ↔ File viewer (FIX-03) -------------------------------- */
+.main-tabs {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 4px var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-soft);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.main-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.main-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 260px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius-2) var(--radius-2) 0 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.main-tab.is-active {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.main-tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-1);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.main-tab-close:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* File viewer (FIX-03) -------------------------------------------------- */
+.file-viewer {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.file-viewer-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.fv-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.fv-name {
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.fv-path {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.fv-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  flex-wrap: wrap;
+}
+
+.file-viewer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 6px var(--space-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-2xs);
+  min-width: 0;
+}
+
+.file-viewer-meta code {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.file-viewer-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.file-viewer-pre {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-2);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.file-viewer-markdown {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.file-viewer-table-wrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2);
+}
+
+.file-viewer-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--text-xs);
+}
+
+.file-viewer-table th,
+.file-viewer-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.file-viewer-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-soft);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.file-viewer-table tbody tr:hover {
+  background: var(--panel-soft);
+}
+
+.file-viewer-note,
+.file-viewer-empty {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  margin: 0;
+}
+
+.file-viewer-image {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.file-viewer-image img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: var(--radius-2);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.file-viewer-pdf {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 60vh;
+}
+
+.file-viewer-pdf iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 60vh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2);
+  background: var(--panel);
+}
+
+.file-viewer-binary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-6);
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-2);
+}
+
+/* Lock banner and composer notice (FIX-07) ------------------------------ */
+.banner-lock {
+  align-items: flex-start;
+}
+
+.banner-lock-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.banner-lock-body p {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.banner-info {
+  background: var(--info-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.lock-detail {
+  margin-top: 4px;
+  font-size: var(--text-2xs);
+  color: var(--muted);
+}
+
+.lock-detail summary {
+  cursor: pointer;
+  color: var(--accent-text);
+}
+
+.lock-detail .kv {
+  margin: 4px 0 0;
+}
+
+.lock-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lock-events li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.lock-events code {
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+.lock-chip-ok { color: var(--ok); }
+.lock-chip-warn { color: var(--warn, var(--muted)); }
+
+.composer-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: var(--text-2xs);
+  color: var(--muted);
+}
+
+.composer-notice.is-error {
+  color: var(--danger);
+}
+
+/* Sidebar file name as a button ---------------------------------------- */
+.file-open {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-open:hover,
+.file-open:focus-visible {
+  color: var(--accent-text);
+  text-decoration: underline;
 }

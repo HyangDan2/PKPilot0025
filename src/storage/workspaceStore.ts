@@ -1,6 +1,7 @@
 import { unzipSync, zipSync, strFromU8, strToU8 } from 'fflate';
 import { AgentError } from '../agent/errors';
 import { normalizePath } from '../tools/types';
+import { assertWritable, isWriteAllowed } from './writePolicy';
 import {
   STORES,
   idbDelete,
@@ -88,6 +89,7 @@ export async function getWorkspace(id: string): Promise<Workspace | undefined> {
 }
 
 export async function createWorkspace(name: string, options: { id?: string } = {}): Promise<Workspace> {
+  assertWritable('workspace.create');
   const trimmed = name.trim() || 'Untitled workspace';
   const now = Date.now();
   const workspace: Workspace = {
@@ -101,12 +103,14 @@ export async function createWorkspace(name: string, options: { id?: string } = {
 }
 
 export async function renameWorkspace(id: string, name: string): Promise<void> {
+  assertWritable('workspace.rename');
   const workspace = await getWorkspace(id);
   if (!workspace) throw new AgentError('generic', 'Workspace not found');
   await idbPut(STORES.workspaces, { ...workspace, name: name.trim().slice(0, 80) || workspace.name, updatedAt: Date.now() });
 }
 
 export async function touchWorkspace(id: string): Promise<void> {
+  if (!isWriteAllowed()) return;
   const workspace = await getWorkspace(id);
   if (workspace) await idbPut(STORES.workspaces, { ...workspace, updatedAt: Date.now() });
 }
@@ -172,6 +176,7 @@ export async function writeFile(
   content: string | ArrayBuffer | Blob,
   options: { mime?: string; overwrite?: boolean; kind?: 'file' | 'folder' } = {},
 ): Promise<{ path: string; size: number; created: boolean }> {
+  assertWritable('file.write');
   const clean = normalizePath(path);
   const existing = await getFile(workspaceId, clean);
   if (existing && !options.overwrite) {
@@ -230,12 +235,14 @@ export async function writeFile(
 }
 
 export async function createFolder(workspaceId: string, path: string): Promise<void> {
+  assertWritable('folder.create');
   const clean = normalizePath(path);
   if (await fileExists(workspaceId, clean)) throw new AgentError('generic', 'A file or folder already exists at that path');
   await writeFile(workspaceId, clean, '', { kind: 'folder', mime: 'inode/directory' });
 }
 
 export async function deletePath(workspaceId: string, path: string): Promise<number> {
+  assertWritable('path.delete');
   const clean = normalizePath(path);
   const files = await allFiles(workspaceId);
   const targets = files.filter((file) => file.path === clean || file.path.startsWith(`${clean}/`));
@@ -247,6 +254,7 @@ export async function deletePath(workspaceId: string, path: string): Promise<num
 }
 
 export async function renamePath(workspaceId: string, from: string, to: string): Promise<void> {
+  assertWritable('path.rename');
   const source = normalizePath(from);
   const target = normalizePath(to);
   if (await fileExists(workspaceId, target)) throw new AgentError('generic', `Target already exists: ${target}`);
@@ -294,6 +302,7 @@ export async function searchFiles(
 }
 
 export async function deleteWorkspace(workspaceId: string): Promise<void> {
+  assertWritable('workspace.delete');
   const sessions = await idbGetAllByIndex<SessionRecord>(STORES.sessions, 'by_workspace', workspaceId);
   for (const session of sessions) {
     await idbDelete(STORES.sessions, session.id);
@@ -325,6 +334,7 @@ export async function createSession(
   title = 'New session',
   options: { id?: string; threadId?: string } = {},
 ): Promise<SessionRecord> {
+  assertWritable('session.create');
   const now = Date.now();
   const session: SessionRecord = {
     id: options.id ?? newId('s'),
@@ -341,6 +351,7 @@ export async function createSession(
 }
 
 export async function updateSession(id: string, patch: Partial<SessionRecord>): Promise<SessionRecord> {
+  assertWritable('session.update');
   const session = await getSession(id);
   if (!session) throw new AgentError('generic', 'Session not found');
   const next: SessionRecord = { ...session, ...patch, updatedAt: Date.now() };
@@ -349,6 +360,7 @@ export async function updateSession(id: string, patch: Partial<SessionRecord>): 
 }
 
 export async function deleteSession(id: string): Promise<void> {
+  assertWritable('session.delete');
   const session = await getSession(id);
   if (!session) return;
   await idbDelete(STORES.sessions, id);
@@ -387,6 +399,7 @@ export async function exportWorkspaceZip(workspaceId: string): Promise<Workspace
 }
 
 export async function importWorkspaceZip(data: Uint8Array): Promise<{ workspace: Workspace; fileCount: number }> {
+  assertWritable('workspace.import');
   let entries: Record<string, Uint8Array>;
   try {
     entries = unzipSync(data);
@@ -477,6 +490,7 @@ export async function exportAllData(): Promise<Uint8Array> {
 }
 
 export async function importAllData(data: Uint8Array): Promise<{ workspaces: number; sessions: number }> {
+  assertWritable('data.import');
   let entries: Record<string, Uint8Array>;
   try {
     entries = unzipSync(data);
@@ -521,6 +535,7 @@ export async function importAllData(data: Uint8Array): Promise<{ workspaces: num
 }
 
 export async function clearAllData(): Promise<void> {
+  assertWritable('data.clear');
   await withStore(STORES.files, 'readwrite', (store) => store.clear());
   await withStore(STORES.sessions, 'readwrite', (store) => store.clear());
   await withStore(STORES.checkpoints, 'readwrite', (store) => store.clear());

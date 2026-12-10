@@ -97,6 +97,1196 @@
   },
   "suites": [
     {
+      "title": "hf01-lock.spec.ts",
+      "file": "hf01-lock.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HF01 · Workspace lock lifecycle",
+          "file": "hf01-lock.spec.ts",
+          "line": 54,
+          "column": 6,
+          "specs": [
+            {
+              "title": "LOCK-01 · a single tab acquires the lock before it writes (no stuck read-only, no early write)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1817,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:22:57.574Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-82e060fac3b74c6ec0bd",
+              "file": "hf01-lock.spec.ts",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "LOCK-02 · a second tab is read-only, says why, and offers a retry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1433,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:22:59.882Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-2c97f2ce66e666174753",
+              "file": "hf01-lock.spec.ts",
+              "line": 79,
+              "column": 3
+            },
+            {
+              "title": "LOCK-03 · the read-only tab can still read: history, file preview, download, inspector, trace",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 24390,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:01.325Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-76ad1db9fc53d66d1d14",
+              "file": "hf01-lock.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "LOCK-04 · closing the owner tab hands the lock over automatically (no reload)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1046,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:25.730Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-9632ed2746ebac9d43c9",
+              "file": "hf01-lock.spec.ts",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "LOCK-05 · the owner keeps the lock for the whole run; the second tab stays contended",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2035,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:26.786Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-544dbf3db8fbf15a07d5",
+              "file": "hf01-lock.spec.ts",
+              "line": 147,
+              "column": 3
+            },
+            {
+              "title": "LOCK-06 · a blocked write never reaches IndexedDB",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1706,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:28.835Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-2533d0b2bbee60d2c830",
+              "file": "hf01-lock.spec.ts",
+              "line": 164,
+              "column": 3
+            },
+            {
+              "title": "LOCK-07 · switching workspace/mode drops the pending request and releases the old lock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1050,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:30.550Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-b8bb5dd9c72e699cf94a",
+              "file": "hf01-lock.spec.ts",
+              "line": 181,
+              "column": 3
+            },
+            {
+              "title": "LOCK-08 · a stale callback cannot flip the state after the workspace changed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2143,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:31.608Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-bb19002c8b0b26e81368",
+              "file": "hf01-lock.spec.ts",
+              "line": 200,
+              "column": 3
+            },
+            {
+              "title": "LOCK-09 · a session switch keeps ownership; a delete keeps the lock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1016,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:33.760Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-559ef6e338726b64522c",
+              "file": "hf01-lock.spec.ts",
+              "line": 216,
+              "column": 3
+            },
+            {
+              "title": "LOCK-10 · the lock status detail shows the real lock name and transition history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 940,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:34.789Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-a49804da8aa3b8e8084c",
+              "file": "hf01-lock.spec.ts",
+              "line": 227,
+              "column": 3
+            },
+            {
+              "title": "LOCK-11 · closing an owner mid-run still hands over the lock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1110,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:35.738Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-847c0fdd6b99cc3fafdb",
+              "file": "hf01-lock.spec.ts",
+              "line": 240,
+              "column": 3
+            },
+            {
+              "title": "LOCK-12 · three tabs: exactly one owner, two queue, and ownership passes in order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1236,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:36.856Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-7a9e5fc89455d26d9b1e",
+              "file": "hf01-lock.spec.ts",
+              "line": 254,
+              "column": 3
+            },
+            {
+              "title": "LOCK-13 · an unsupported browser is told it is unprotected (and is not silently read-only)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 499,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:38.104Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-285aed3107fde97c0761",
+              "file": "hf01-lock.spec.ts",
+              "line": 279,
+              "column": 3
+            },
+            {
+              "title": "LOCK-14 · the lock is released on workspace delete and re-acquired for the replacement",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20552,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:38.612Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2a30d1c8bfbd9ec2e30a-ba65e7bb77f7291e253b",
+              "file": "hf01-lock.spec.ts",
+              "line": 290,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hf01-responsive.spec.ts",
+      "file": "hf01-responsive.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HF01 · Responsive control bar",
+          "file": "hf01-responsive.spec.ts",
+          "line": 125,
+          "column": 6,
+          "specs": [
+            {
+              "title": "HF01-T16 · container width matrix: no overlap, clipping or horizontal scroll",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1682,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:23:59.205Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7396ffd363b00abb7ab-72f5b5699afcf6928982",
+              "file": "hf01-responsive.spec.ts",
+              "line": 126,
+              "column": 3
+            },
+            {
+              "title": "HF01-T17 · the overflow menu stays operable and keyboard reachable below 480px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1114,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:24:00.895Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7396ffd363b00abb7ab-683c6fa449b3ae893c1a",
+              "file": "hf01-responsive.spec.ts",
+              "line": 148,
+              "column": 3
+            },
+            {
+              "title": "HF01-T18 · sidebar resize and collapse drive the bar, every locale and theme",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3922,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:24:02.018Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7396ffd363b00abb7ab-6b886c5a64252268e734",
+              "file": "hf01-responsive.spec.ts",
+              "line": 169,
+              "column": 3
+            },
+            {
+              "title": "HF01-T19 · zoom 125% and 150% stay overlap-free",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 567,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:24:05.955Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7396ffd363b00abb7ab-e439a41264423f2d6ba4",
+              "file": "hf01-responsive.spec.ts",
+              "line": 226,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hf01-runtime.spec.ts",
+      "file": "hf01-runtime.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HF01 · Runtime lifecycle",
+          "file": "hf01-runtime.spec.ts",
+          "line": 89,
+          "column": 6,
+          "specs": [
+            {
+              "title": "HF01-T01 · boot: lock held, runtime ready, no read-only flash, composer enabled",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2116,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:24:06.548Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f03f1be9ebfe833ea2-5d3d5d4472b373273a92",
+              "file": "hf01-runtime.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "HF01-T02 · M01→M04 complete in one session with real tool results and checkpoints",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9122,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:24:08.672Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f03f1be9ebfe833ea2-64163eaa480721a2c115",
+              "file": "hf01-runtime.spec.ts",
+              "line": 106,
+              "column": 3
+            },
+            {
+              "title": "HF01-T03 · the same scenario re-runs in later turns (run-scoped loop guard)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4882,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:24:17.804Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f03f1be9ebfe833ea2-9b4fc60f0ba4eec08328",
+              "file": "hf01-runtime.spec.ts",
+              "line": 125,
+              "column": 3
+            },
+            {
+              "title": "HF01-T04 · a new session starts clean and runs the same scenario again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3831,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:24:22.694Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f03f1be9ebfe833ea2-d717a37a1e554771ed8b",
+              "file": "hf01-runtime.spec.ts",
+              "line": 140,
+              "column": 3
+            },
+            {
+              "title": "HF01-T05 · 30 consecutive runs in one session never reject a tool call",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 420000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 50261,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:24:26.539Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f03f1be9ebfe833ea2-2fdcaa6378f2293d5ae0",
+              "file": "hf01-runtime.spec.ts",
+              "line": 152,
+              "column": 3
+            },
+            {
+              "title": "HF01-T06 · a double send starts exactly one run",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1772,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:16.810Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f03f1be9ebfe833ea2-e61d936265e4e306c2e6",
+              "file": "hf01-runtime.spec.ts",
+              "line": 172,
+              "column": 3
+            },
+            {
+              "title": "HF01-T07 · Stop cancels the run and the next send works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3306,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:18.595Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f03f1be9ebfe833ea2-64f8fe7c28b615bbfba7",
+              "file": "hf01-runtime.spec.ts",
+              "line": 191,
+              "column": 3
+            },
+            {
+              "title": "HF01-T08 · mode switch during a run cancels first and leaves no mock runtime behind",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1084,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:21.910Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f03f1be9ebfe833ea2-7547b587b5b858072cfc",
+              "file": "hf01-runtime.spec.ts",
+              "line": 204,
+              "column": 3
+            },
+            {
+              "title": "HF01-T09 · a corrupt checkpoint fails closed (no send until recovery)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3689,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:23.002Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64f03f1be9ebfe833ea2-3c97adb4287235dc9968",
+              "file": "hf01-runtime.spec.ts",
+              "line": 219,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hf01-viewer.spec.ts",
+      "file": "hf01-viewer.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HF01 · Workspace file viewer",
+          "file": "hf01-viewer.spec.ts",
+          "line": 44,
+          "column": 6,
+          "specs": [
+            {
+              "title": "HF01-T10 · CSV opens as a table and the chat tab keeps history and draft",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 926,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:26.723Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "39cbaa94edf48dfab7f5-db5078ea76522e7c8cf4",
+              "file": "hf01-viewer.spec.ts",
+              "line": 45,
+              "column": 3
+            },
+            {
+              "title": "HF01-T11 · JSON is formatted and Markdown is rendered",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 652,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:27.657Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "39cbaa94edf48dfab7f5-1820703043d7f033c10e",
+              "file": "hf01-viewer.spec.ts",
+              "line": 69,
+              "column": 3
+            },
+            {
+              "title": "HF01-T12 · a tool-generated chart (SVG + JSON) opens from the workspace",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3593,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:28.317Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "39cbaa94edf48dfab7f5-d9688d3202815c931583",
+              "file": "hf01-viewer.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "HF01-T13 · images, empty files and unsupported binary files degrade clearly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 828,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:31.921Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "39cbaa94edf48dfab7f5-90fe7141a1f5bb485a00",
+              "file": "hf01-viewer.spec.ts",
+              "line": 98,
+              "column": 3
+            },
+            {
+              "title": "HF01-T14 · a malicious SVG is sanitized before display (no script execution)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 672,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:32.760Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "39cbaa94edf48dfab7f5-88a2fc7545cf9c7357d0",
+              "file": "hf01-viewer.spec.ts",
+              "line": 121,
+              "column": 3
+            },
+            {
+              "title": "HF01-T15 · a PDF opens in the browser preview with a download fallback",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 573,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:25:33.441Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "39cbaa94edf48dfab7f5-bf7c854f7a16c4632f17",
+              "file": "hf01-viewer.spec.ts",
+              "line": 147,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "agent.spec.ts",
       "file": "agent.spec.ts",
       "column": 0,
@@ -125,12 +1315,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1595,
+                      "duration": 1564,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:01.292Z",
+                      "startTime": "2026-12-10T11:29:29.955Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -159,12 +1349,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1180,
+                      "duration": 1134,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:03.356Z",
+                      "startTime": "2026-12-10T11:29:31.890Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -193,12 +1383,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1195,
+                      "duration": 1278,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:04.545Z",
+                      "startTime": "2026-12-10T11:29:33.033Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -227,12 +1417,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1344,
+                      "duration": 1164,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:05.749Z",
+                      "startTime": "2026-12-10T11:29:34.322Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -261,12 +1451,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1819,
+                      "duration": 1790,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:07.102Z",
+                      "startTime": "2026-12-10T11:29:35.495Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -295,12 +1485,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1552,
+                      "duration": 1621,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:08.934Z",
+                      "startTime": "2026-12-10T11:29:37.294Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -329,12 +1519,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1497,
+                      "duration": 1413,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:10.498Z",
+                      "startTime": "2026-12-10T11:29:38.924Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -363,12 +1553,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1445,
+                      "duration": 1488,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:12.004Z",
+                      "startTime": "2026-12-10T11:29:40.345Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -397,12 +1587,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 11302,
+                      "duration": 11437,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:13.457Z",
+                      "startTime": "2026-12-10T11:29:41.844Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -431,12 +1621,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 939,
+                      "duration": 2000,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:24.768Z",
+                      "startTime": "2026-12-10T11:29:53.293Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -465,12 +1655,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 967,
+                      "duration": 890,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:25.716Z",
+                      "startTime": "2026-12-10T11:29:55.304Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -499,12 +1689,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1112,
+                      "duration": 1102,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:26.691Z",
+                      "startTime": "2026-12-10T11:29:56.204Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -533,12 +1723,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1617,
+                      "duration": 1604,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:27.811Z",
+                      "startTime": "2026-12-10T11:29:57.317Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -567,12 +1757,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1148,
+                      "duration": 1427,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:29.437Z",
+                      "startTime": "2026-12-10T11:29:58.929Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -601,12 +1791,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1076,
+                      "duration": 1105,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:30.592Z",
+                      "startTime": "2026-12-10T11:30:00.365Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -635,12 +1825,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1993,
+                      "duration": 5511,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:31.676Z",
+                      "startTime": "2026-12-10T11:30:01.478Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -669,12 +1859,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1362,
+                      "duration": 3171,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:33.677Z",
+                      "startTime": "2026-12-10T11:30:06.996Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -703,12 +1893,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 897,
+                      "duration": 1076,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:35.047Z",
+                      "startTime": "2026-12-10T11:30:10.176Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -719,6 +1909,567 @@
               "id": "00574607846d83245288-778ecd21abebae2c3054",
               "file": "agent.spec.ts",
               "line": 192,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "mock-mode.spec.ts",
+      "file": "mock-mode.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Mock Mode — no API key, real runtime",
+          "file": "mock-mode.spec.ts",
+          "line": 57,
+          "column": 6,
+          "specs": [
+            {
+              "title": "boots from ?mode=mock with the banner, demo workspace and simulated model",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 539,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:11.285Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-5a55a935c11480cd3ffc",
+              "file": "mock-mode.spec.ts",
+              "line": 58,
+              "column": 3
+            },
+            {
+              "title": "M01 · basic conversation, zero tool calls, simulated tokens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1058,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:11.834Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-75c800ae1630a206260b",
+              "file": "mock-mode.spec.ts",
+              "line": 75,
+              "column": 3
+            },
+            {
+              "title": "M02 · calculator runs for real and the answer quotes it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1598,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:12.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-92f09e58a202ba732e85",
+              "file": "mock-mode.spec.ts",
+              "line": 86,
+              "column": 3
+            },
+            {
+              "title": "M03 · CSV analysis executes csv_analyze on the demo file",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2609,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:14.510Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-7c4af11f21d479797e26",
+              "file": "mock-mode.spec.ts",
+              "line": 97,
+              "column": 3
+            },
+            {
+              "title": "M04 · chart artifact is rendered and saved in the workspace",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3478,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:17.130Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-0f346e917e593a07dcdd",
+              "file": "mock-mode.spec.ts",
+              "line": 108,
+              "column": 3
+            },
+            {
+              "title": "M05 · JSON processing reads the config file",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2531,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:20.618Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-941fea10236a3724c4fc",
+              "file": "mock-mode.spec.ts",
+              "line": 116,
+              "column": 3
+            },
+            {
+              "title": "M06 · document summary is written to the workspace",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3502,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:23.160Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-2f45fa67d7a3c0c2b066",
+              "file": "mock-mode.spec.ts",
+              "line": 124,
+              "column": 3
+            },
+            {
+              "title": "M07 · read → write → search chain runs three real tools",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3891,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:26.673Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-c686b44a90bf0436566d",
+              "file": "mock-mode.spec.ts",
+              "line": 131,
+              "column": 3
+            },
+            {
+              "title": "M08 · approval gate pauses, then the approved overwrite runs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4347,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:30.577Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-c0089bef3af24421f579",
+              "file": "mock-mode.spec.ts",
+              "line": 143,
+              "column": 3
+            },
+            {
+              "title": "M09 · external HTTP is blocked with no network request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1533,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:34.933Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-85023d7f8169d847acf2",
+              "file": "mock-mode.spec.ts",
+              "line": 157,
+              "column": 3
+            },
+            {
+              "title": "M10 · checkpoints are written to IndexedDB",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5634,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:36.477Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-89ba63e2add461de4a47",
+              "file": "mock-mode.spec.ts",
+              "line": 170,
+              "column": 3
+            },
+            {
+              "title": "M12 · iteration limit stops the run and reports it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1512,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:42.119Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-98cf6fb3cfcba86fd65b",
+              "file": "mock-mode.spec.ts",
+              "line": 179,
+              "column": 3
+            },
+            {
+              "title": "M11 · Stop cancels the run",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1702,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:43.639Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-630c09450612c725860b",
+              "file": "mock-mode.spec.ts",
+              "line": 186,
+              "column": 3
+            },
+            {
+              "title": "mode switch during a run asks first and cancels on confirm",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1218,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:45.350Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-8cb42c2be3ec630e5749",
+              "file": "mock-mode.spec.ts",
+              "line": 197,
+              "column": 3
+            },
+            {
+              "title": "reset demo workspace re-seeds it without touching data outside the demo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3743,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:46.579Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-fa18d5d72eefca39e83f",
+              "file": "mock-mode.spec.ts",
+              "line": 213,
+              "column": 3
+            },
+            {
+              "title": "landing page demo CTA routes to /app/?mode=mock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 728,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:30:50.332Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "302b2fbbef65cb9fbfd3-53a1a63a19a7f8cbb90c",
+              "file": "mock-mode.spec.ts",
+              "line": 224,
               "column": 3
             }
           ]
@@ -754,12 +2505,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 947,
+                      "duration": 966,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:35.984Z",
+                      "startTime": "2026-12-10T11:30:51.092Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -788,12 +2539,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1046,
+                      "duration": 1074,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:36.940Z",
+                      "startTime": "2026-12-10T11:30:52.066Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -822,12 +2573,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 831,
+                      "duration": 968,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:37.993Z",
+                      "startTime": "2026-12-10T11:30:53.152Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -856,12 +2607,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 857,
+                      "duration": 902,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:38.836Z",
+                      "startTime": "2026-12-10T11:30:54.129Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -890,12 +2641,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 925,
+                      "duration": 1037,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:39.700Z",
+                      "startTime": "2026-12-10T11:30:55.042Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -924,12 +2675,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 792,
+                      "duration": 821,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:40.633Z",
+                      "startTime": "2026-12-10T11:30:56.089Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -966,12 +2717,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 938,
+                      "duration": 1120,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:41.433Z",
+                      "startTime": "2026-12-10T11:30:56.917Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1000,12 +2751,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1185,
+                      "duration": 1175,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:42.380Z",
+                      "startTime": "2026-12-10T11:30:58.047Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1034,12 +2785,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 792,
+                      "duration": 749,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:43.574Z",
+                      "startTime": "2026-12-10T11:30:59.230Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1076,12 +2827,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 644,
+                      "duration": 675,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:44.379Z",
+                      "startTime": "2026-12-10T11:30:59.990Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1118,12 +2869,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1553,
+                      "duration": 1431,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:45.032Z",
+                      "startTime": "2026-12-10T11:31:00.673Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1152,12 +2903,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1846,
+                      "duration": 1973,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:46.594Z",
+                      "startTime": "2026-12-10T11:31:02.113Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1218,7 +2969,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:48.475Z",
+                      "startTime": "2026-12-10T11:31:04.117Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1279,7 +3030,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:48.475Z",
+                      "startTime": "2026-12-10T11:31:04.117Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1325,12 +3076,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4574,
+                      "duration": 4740,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:48.488Z",
+                      "startTime": "2026-12-10T11:31:04.128Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1359,12 +3110,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3860,
+                      "duration": 4053,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:53.073Z",
+                      "startTime": "2026-12-10T11:31:08.877Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1393,12 +3144,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3673,
+                      "duration": 3690,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:14:56.941Z",
+                      "startTime": "2026-12-10T11:31:12.938Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1427,12 +3178,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3511,
+                      "duration": 3542,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:15:00.746Z",
+                      "startTime": "2026-12-10T11:31:16.638Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1461,12 +3212,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3261,
+                      "duration": 3220,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:15:04.267Z",
+                      "startTime": "2026-12-10T11:31:20.188Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1495,12 +3246,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3129,
+                      "duration": 3080,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:15:07.537Z",
+                      "startTime": "2026-12-10T11:31:23.416Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1529,12 +3280,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1130,
+                      "duration": 1144,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T18:15:10.676Z",
+                      "startTime": "2026-12-10T11:31:26.510Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1554,9 +3305,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-09T18:13:58.581Z",
-    "duration": 89328.717,
-    "expected": 37,
+    "startTime": "2026-12-10T11:22:55.013Z",
+    "duration": 324834.01,
+    "expected": 86,
     "skipped": 2,
     "unexpected": 0,
     "flaky": 0

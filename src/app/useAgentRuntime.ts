@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AgentRuntime, type GraphStructure, type RuntimeSnapshot } from '../runtime/controller';
 import { IndexedDbCheckpointSaver } from '../storage/checkpointSaver';
 import { openAIToolSchemas } from '../tools';
@@ -10,6 +10,19 @@ import type { SessionRecord, Workspace } from '../storage/workspaceStore';
 import type { Locale } from '../i18n';
 import { translate } from '../i18n';
 import type { ExecutionMode } from '../agent/executionMode';
+
+/**
+ * Explicit readiness contract.
+ *
+ * `initializing` — the graph and its checkpoint are being built; the UI must
+ *   not accept a send yet (a run started before the restore finishes would be
+ *   silently dropped).
+ * `ready` — the runtime holds an authoritative state snapshot.
+ * `failed` — the restore failed (corrupt checkpoint, storage blocked). A send
+ *   is refused (fail closed) until the user retries or starts a new session;
+ *   `ready` is never reported in this state.
+ */
+export type RuntimeLifecycle = 'initializing' | 'ready' | 'failed';
 
 function emptySnapshot(mode: ExecutionMode): RuntimeSnapshot {
   return {
@@ -28,6 +41,8 @@ function emptySnapshot(mode: ExecutionMode): RuntimeSnapshot {
     iterations: 0,
     toolTrace: [],
     running: false,
+    turnId: 0,
+    pendingNodes: [],
   };
 }
 
@@ -42,34 +57,45 @@ export function useAgentRuntime(args: {
   runtime: AgentRuntime | null;
   snapshot: RuntimeSnapshot;
   graph: GraphStructure | null;
+  /** Convenience alias of `lifecycle === 'ready'`. */
   ready: boolean;
+  lifecycle: RuntimeLifecycle;
   loadError: { kind: AgentErrorKind; message: string } | null;
+  /** Rebuild the runtime against the same session (manual recovery). */
+  retry: () => void;
 } {
   const { workspace, session, settings, locale, fileCount } = args;
   const mode: ExecutionMode = settings.mode;
   const [snapshot, setSnapshot] = useState<RuntimeSnapshot>(() => emptySnapshot(mode));
   const [graph, setGraph] = useState<GraphStructure | null>(null);
-  const [ready, setReady] = useState(false);
+  const [lifecycle, setLifecycle] = useState<RuntimeLifecycle>('initializing');
   const [loadError, setLoadError] = useState<{ kind: AgentErrorKind; message: string } | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
   const runtimeRef = useRef<AgentRuntime | null>(null);
   const fileCountRef = useRef(fileCount);
   fileCountRef.current = fileCount;
 
   const provider = settings.providers.find((item) => item.id === settings.activeProviderId) ?? settings.providers[0];
   const runtimeKey = JSON.stringify(settings.runtime);
+  const retry = useCallback(() => setRetryNonce((value) => value + 1), []);
 
   useEffect(() => {
     if (!workspace || !session) {
       runtimeRef.current?.dispose();
       runtimeRef.current = null;
       setSnapshot(emptySnapshot(mode));
-      setReady(false);
+      setLifecycle('initializing');
+      setLoadError(null);
       return;
     }
+    // Generation token: a callback that arrives after this effect was cleaned
+    // up (workspace/session/mode change) must never touch the live UI state.
     let cancelled = false;
     let runtime: AgentRuntime | null = null;
+    setLifecycle('initializing');
+    setLoadError(null);
     const saver = new IndexedDbCheckpointSaver((event) => {
-      runtime?.onCheckpointEvent(event);
+      if (!cancelled) runtime?.onCheckpointEvent(event);
     });
     // The provider adapter is the only mode-dependent object. In Mock Mode the
     // factory is not given the provider profile at all, so no credential can
@@ -80,8 +106,12 @@ export function useAgentRuntime(args: {
             mode: 'mock',
             mock: {
               locale,
-              onSimulatedDelay: (durationMs) => runtime?.noteSimulatedDelay(durationMs),
-              onResolution: (info) => runtime?.setMockResolution(info),
+              onSimulatedDelay: (durationMs) => {
+                if (!cancelled) runtime?.noteSimulatedDelay(durationMs);
+              },
+              onResolution: (info) => {
+                if (!cancelled) runtime?.setMockResolution(info);
+              },
             },
           }
         : {
@@ -130,27 +160,29 @@ export function useAgentRuntime(args: {
       },
     });
     runtimeRef.current = runtime;
-    setReady(false);
-    setLoadError(null);
     void (async () => {
       try {
         await runtime!.loadState();
+        if (cancelled) return;
         const structure = await runtime!.getGraphStructure();
-        if (!cancelled) {
-          setSnapshot(runtime!.getSnapshot());
-          setGraph(structure);
-          setReady(true);
-          const restoredError = runtime!.getSnapshot().error;
-          if (restoredError?.kind === 'checkpoint_corrupt') setLoadError(restoredError);
+        if (cancelled) return;
+        const restored = runtime!.getSnapshot();
+        setSnapshot(restored);
+        setGraph(structure);
+        if (restored.error?.kind === 'checkpoint_corrupt') {
+          // Fail closed: a corrupt checkpoint is not a ready runtime.
+          setLoadError(restored.error);
+          setLifecycle('failed');
+          return;
         }
+        setLifecycle('ready');
       } catch (error) {
         const failure = toAgentError(error);
+        if (cancelled) return;
         runtime!.markFailed(failure.kind, failure.message);
-        if (!cancelled) {
-          setSnapshot(runtime!.getSnapshot());
-          setLoadError({ kind: failure.kind, message: failure.message });
-          setReady(true);
-        }
+        setSnapshot(runtime!.getSnapshot());
+        setLoadError({ kind: failure.kind, message: failure.message });
+        setLifecycle('failed');
       }
     })();
     return () => {
@@ -162,7 +194,15 @@ export function useAgentRuntime(args: {
     };
     // A run is never restarted by these dependencies mid-flight: the UI blocks
     // mode switches during a run and the settings dialog is modal.
-  }, [workspace?.id, session?.id, session?.threadId, provider?.id, provider?.baseUrl, provider?.modelId, runtimeKey, locale, mode]);
+  }, [workspace?.id, session?.id, session?.threadId, provider?.id, provider?.baseUrl, provider?.modelId, runtimeKey, locale, mode, retryNonce]);
 
-  return { runtime: runtimeRef.current, snapshot, graph, ready, loadError };
+  return {
+    runtime: runtimeRef.current,
+    snapshot,
+    graph,
+    ready: lifecycle === 'ready',
+    lifecycle,
+    loadError,
+    retry,
+  };
 }

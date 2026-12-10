@@ -112,27 +112,51 @@ export function isDemoSession(session: SessionRecord | undefined | null): boolea
  * so demo files, sessions and checkpoints can never collide with the user's
  * real workspace, and Reset only ever deletes prefixed records.
  */
-export async function ensureDemoWorkspace(options: { freshSession?: boolean } = {}): Promise<{ workspace: Workspace; session: SessionRecord }> {
+export async function ensureDemoWorkspace(options: { freshSession?: boolean; seed?: boolean } = {}): Promise<{ workspace: Workspace; session: SessionRecord }> {
+  const seed = options.seed ?? true;
   let workspace = await getWorkspace(DEMO_WORKSPACE_ID);
   if (!workspace) {
-    workspace = await createWorkspace(DEMO_WORKSPACE_NAME, { id: DEMO_WORKSPACE_ID });
+    if (seed) {
+      workspace = await createWorkspace(DEMO_WORKSPACE_NAME, { id: DEMO_WORKSPACE_ID });
+    } else {
+      // A read-only tab never writes: it shows the demo workspace the owner
+      // tab has already seeded (or an empty shell if that tab has not yet).
+      const now = Date.now();
+      workspace = { id: DEMO_WORKSPACE_ID, name: DEMO_WORKSPACE_NAME, createdAt: now, updatedAt: now };
+    }
   }
-  for (const file of DEMO_FILES) {
-    try {
-      await writeFile(workspace.id, file.path, file.content, { mime: file.mime, overwrite: false });
-    } catch (error) {
-      // Existing seed files are left untouched; ensureDemoWorkspace is idempotent.
-      if (!/already exists/i.test((error as Error).message)) throw error;
+  if (seed) {
+    for (const file of DEMO_FILES) {
+      try {
+        await writeFile(workspace.id, file.path, file.content, { mime: file.mime, overwrite: false });
+      } catch (error) {
+        // Existing seed files are left untouched; ensureDemoWorkspace is idempotent.
+        if (!/already exists/i.test((error as Error).message)) throw error;
+      }
     }
   }
   let session = await getSession(DEMO_SESSION_ID);
   if (options.freshSession || !session || session.workspaceId !== workspace.id) {
-    if (session) await deleteSession(session.id);
-    const stamp = Date.now().toString(36);
-    session = await createSession(workspace.id, 'Mock Mode demo', {
-      id: options.freshSession ? `${DEMO_ID_PREFIX}session_${stamp}` : DEMO_SESSION_ID,
-      threadId: options.freshSession ? `${DEMO_THREAD_PREFIX}main_${stamp}` : DEMO_THREAD_ID,
-    });
+    if (session && seed) await deleteSession(session.id);
+    if (seed) {
+      const stamp = Date.now().toString(36);
+      session = await createSession(workspace.id, 'Mock Mode demo', {
+        id: options.freshSession ? `${DEMO_ID_PREFIX}session_${stamp}` : DEMO_SESSION_ID,
+        threadId: options.freshSession ? `${DEMO_THREAD_PREFIX}main_${stamp}` : DEMO_THREAD_ID,
+      });
+    } else {
+      const now = Date.now();
+      session = {
+        id: DEMO_SESSION_ID,
+        workspaceId: workspace.id,
+        title: 'Mock Mode demo',
+        createdAt: now,
+        updatedAt: now,
+        threadId: DEMO_THREAD_ID,
+        status: 'idle',
+        messageCount: 0,
+      };
+    }
   }
   return { workspace, session };
 }

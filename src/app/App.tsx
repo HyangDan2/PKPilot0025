@@ -16,10 +16,13 @@ import { Icon } from '../ui/Icons';
 import { Modal } from '../ui/Modal';
 import { MockBanner, MockBar } from './MockPanel';
 import { MOCK_SCENARIOS, scenarioPrompt, type MockScenario } from '../agent/mockScenarios';
-import { ensureDemoWorkspace, exportDemoWorkspace, isDemoWorkspace, resetDemoWorkspace } from './demoWorkspace';
+import { DEMO_WORKSPACE_ID, ensureDemoWorkspace, exportDemoWorkspace, isDemoWorkspace, resetDemoWorkspace } from './demoWorkspace';
 import { modeFromSearch, DEMO_ID_PREFIX, DEMO_THREAD_PREFIX, type ExecutionMode } from '../agent/executionMode';
 import { useAgentRuntime } from './useAgentRuntime';
 import { useWorkspaceLock } from './useWorkspaceLock';
+import { LockNotice } from './LockNotice';
+import { FileViewer, type ViewerTarget } from './FileViewer';
+import { isWriteAllowed, setWriteAllowed } from '../storage/writePolicy';
 import {
   applyTheme,
   getProviderKey,
@@ -153,6 +156,8 @@ function Shell({
   const [inspectorWidth, setInspectorWidth] = useState(settings.ui.inspectorWidth);
   const [unreadApproval, setUnreadApproval] = useState(false);
   const [mockScenarioId, setMockScenarioId] = useState<string>('M01');
+  const [fileTab, setFileTab] = useState<ViewerTarget | null>(null);
+  const [showChat, setShowChat] = useState(true);
   const [pendingMode, setPendingMode] = useState<ExecutionMode | null>(null);
   const bootRef = useRef<string>('');
   const runtimeRef = useRef<AgentRuntime | null>(null);
@@ -160,15 +165,33 @@ function Shell({
 
   const workspace = workspaces.find((item) => item.id === workspaceId);
   const session = sessions.find((item) => item.id === sessionId);
-  const lock = useWorkspaceLock(workspaceId);
-  const readOnly = lock === 'other';
+  /**
+   * The lock is requested for the workspace this tab is about to open, before
+   * the workspace record exists in React state: the boot step itself writes
+   * (seeding the demo workspace), so it waits for the lock to resolve.
+   */
+  const lockTargetId = workspaceId ?? (mode === 'mock' ? DEMO_WORKSPACE_ID : settings.activeWorkspaceId);
+  const lock = useWorkspaceLock(lockTargetId, {
+    beforeRelease: async () => {
+      const active = runtimeRef.current;
+      if (!active) return;
+      for (let attempt = 0; attempt < 80 && active.getSnapshot().running; attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+    },
+  });
+  const readOnly = !lock.canWrite;
+  /** UI lock message shown while another tab owns the workspace (not during the first acquisition). */
+  const lockBlocked = lock.state === 'contended' || lock.state === 'error' || lock.state === 'released';
+  const previousLockState = useRef(lock.state);
+  const sendingRef = useRef(false);
 
   const pushToast = useCallback((kind: Toast['kind'], message: string) => {
     setToasts((current) => [...current.slice(-3), { id: uid('toast'), kind, message }]);
   }, []);
 
   const fileCount = useMemo(() => files.filter((file) => file.kind === 'file').length, [files]);
-  const { runtime, snapshot, graph, loadError } = useAgentRuntime({
+  const { runtime, snapshot, graph, loadError, lifecycle, retry: retryRuntime } = useAgentRuntime({
     workspace,
     session,
     settings,
@@ -177,6 +200,10 @@ function Shell({
     fileCount,
   });
   if (runtimeRef.current !== runtime) runtimeRef.current = runtime;
+  const activeReadyRef = useRef(lifecycle === 'ready');
+  activeReadyRef.current = lifecycle === 'ready';
+  const lockStateRef = useRef(lock.state);
+  lockStateRef.current = lock.state;
 
   const refreshFiles = useCallback(async () => {
     if (!workspaceId) return;
@@ -200,15 +227,35 @@ function Shell({
     }
   }, [workspaceId]);
 
+  // The storage gate follows the lock: the UI and IndexedDB agree on who may
+  // write. Contended/error/acquiring keep it closed; an unsupported browser
+  // allows writes and says so in the banner.
+  useEffect(() => {
+    setWriteAllowed(lock.canWrite, t('lock.contendedBody'));
+  }, [lock.canWrite, t]);
+
+  // Contended → held is the automatic recovery path: say so, without a reload.
+  useEffect(() => {
+    const previous = previousLockState.current;
+    previousLockState.current = lock.state;
+    if ((previous === 'contended' || previous === 'error') && lock.state === 'held') {
+      pushToast('success', t('lock.recovered'));
+    }
+  }, [lock.state, pushToast, t]);
+
   // Boot: workspaces → sessions → files. Re-runs when the execution mode
-  // changes, because Real and Mock use disjoint workspace/session sets.
+  // changes, because Real and Mock use disjoint workspace/session sets. It
+  // waits for the first lock attempt so the seeding writes happen only while
+  // this tab owns the workspace.
   useEffect(() => {
     if (bootRef.current === mode) return;
+    if (lock.state === 'acquiring') return;
     bootRef.current = mode;
+    const maySeed = lock.canWrite;
     void (async () => {
       try {
         if (mode === 'mock') {
-          const demo = await ensureDemoWorkspace();
+          const demo = await ensureDemoWorkspace({ seed: maySeed });
           setWorkspaces([demo.workspace]);
           setWorkspaceId(demo.workspace.id);
           setSessions([demo.session]);
@@ -218,8 +265,15 @@ function Shell({
         }
         let list = (await listWorkspaces()).filter((item) => !isDemoWorkspace(item));
         if (list.length === 0) {
-          const created = await createWorkspace('My workspace');
-          list = [created];
+          if (maySeed) {
+            const created = await createWorkspace('My workspace');
+            list = [created];
+          } else {
+            // Read-only tab with nothing to show yet: do not write, just wait
+            // for the owner tab to finish its own bootstrap.
+            const now = Date.now();
+            list = [{ id: 'readonly-placeholder', name: 'My workspace', createdAt: now, updatedAt: now }];
+          }
         }
         setWorkspaces(list);
         const preferred = list.find((item) => item.id === settings.activeWorkspaceId) ?? list[0];
@@ -229,30 +283,52 @@ function Shell({
         setStorageError((error as Error).message);
       }
     })();
-  }, [mode, settings.activeWorkspaceId, updateSettings]);
+  }, [mode, settings.activeWorkspaceId, updateSettings, lock.state, lock.canWrite]);
 
+  const creatingSessionRef = useRef(false);
   useEffect(() => {
     if (!workspaceId) return;
+    // Wait for the lock outcome: while the lock is still being requested we do
+    // not know yet whether this tab may create anything.
+    if (lock.state === 'acquiring') return;
+    let cancelled = false;
     void (async () => {
       const list = await refreshSessions();
+      if (cancelled) return;
       const preferred = list.find((item) => item.id === settings.activeSessionId) ?? list[0];
       if (preferred) {
         setSessionId(preferred.id);
-      } else {
+      } else if (!lock.canWrite) {
+        // Read-only tab with no session to show: browse in a synthetic one and
+        // never persist that id.
+        const now = Date.now();
+        setSessions([{ id: 'readonly-session', workspaceId, title: t('sidebar.newSession'), createdAt: now, updatedAt: now, threadId: `readonly-${workspaceId}`, status: 'idle', messageCount: 0 }]);
+        setSessionId('readonly-session');
+      } else if (!creatingSessionRef.current) {
+        // One creation per workspace, even if this effect re-runs while the
+        // first create is still in flight (it otherwise forks the session).
+        creatingSessionRef.current = true;
         try {
           const created = await createSession(workspaceId, t('sidebar.newSession'));
+          if (cancelled) return;
           setSessions([created]);
           setSessionId(created.id);
         } catch (error) {
           setStorageError((error as Error).message);
+        } finally {
+          creatingSessionRef.current = false;
         }
       }
       await refreshFiles();
     })();
-    }, [workspaceId]);
+    return () => {
+      cancelled = true;
+    };
+    }, [workspaceId, lock.state, lock.canWrite, t]);
 
   useEffect(() => {
-    if (sessionId) updateSettings({ activeSessionId: sessionId });
+    // A synthetic read-only session is a view, not a record: never persist it.
+    if (sessionId && sessionId !== 'readonly-session') updateSettings({ activeSessionId: sessionId });
     setMobilePanel(null);
   }, [sessionId, updateSettings]);
 
@@ -279,9 +355,12 @@ function Shell({
     if (snapshot.pendingApproval?.length) setUnreadApproval(true);
   }, [snapshot.pendingApproval]);
 
-  // Persist session status + title while runs progress.
+  // Persist session status + title while runs progress. A read-only tab (or a
+  // session record that just disappeared) must not raise: this is a background
+  // bookkeeping write, never a user action.
   useEffect(() => {
-    if (!session) return;
+    if (!session || session.id === 'readonly-session') return;
+    if (!isWriteAllowed()) return;
     const messageCount = snapshot.messages.length;
     if (messageCount === 0 && snapshot.status === 'idle') return;
     void updateSession(session.id, {
@@ -289,8 +368,10 @@ function Shell({
       messageCount,
       ...(snapshot.checkpoint.checkpointId ? { checkpointId: snapshot.checkpoint.checkpointId } : {}),
       ...(snapshot.error ? { lastError: snapshot.error.kind } : { lastError: undefined }),
-    }).then(() => refreshSessions());
-    }, [snapshot.status, snapshot.messages.length, session?.id]);
+    })
+      .then(() => refreshSessions())
+      .catch(() => undefined);
+    }, [snapshot.status, snapshot.messages.length, session?.id, lock.canWrite]);
 
   const readiness = readinessOf(settings);
   const provider = readiness.provider;
@@ -300,7 +381,11 @@ function Shell({
   };
 
   const handleSend = async (text: string) => {
-    if (readOnly) return;
+    if (!lock.canWrite) {
+      pushToast('warning', t('lock.blockedWrite', { action: t('chat.send') }));
+      return;
+    }
+    if (sendingRef.current) return;
     if (mode !== 'mock') {
       if (!provider || !getProviderKey(provider.id)) {
         pushToast('warning', t('chat.noProvider'));
@@ -313,32 +398,39 @@ function Shell({
         return;
       }
     }
-    // The runtime is rebuilt when the workspace or session changes; wait for
-    // it instead of dropping the send on the floor.
-    let active = runtimeRef.current;
-    for (let attempt = 0; attempt < 60 && !active; attempt += 1) {
-      await new Promise((resolve) => setTimeout(resolve, 50));
-      active = runtimeRef.current;
-    }
-    if (!active) {
-      pushToast('warning', t('chat.thinking'));
-      return;
-    }
-    const notes = attachments.map((file) => `${file.path} (${formatBytes(file.size)})`);
-    const firstTurn = !snapshot.messages.some((message) => isHumanMessage(message));
-    setDraft('');
-    setAttachments([]);
-    if (firstTurn && session) {
-      await updateSession(session.id, { title: messageTitle(text) });
-      await refreshSessions();
-    }
+    sendingRef.current = true;
     try {
-      await active.send(text, notes);
-    } catch (error) {
-      pushToast('error', (error as Error).message);
+      // The runtime is rebuilt when the workspace or session changes. Wait for
+      // it to be *ready* (checkpoint restored) instead of dropping the send on
+      // the floor — a send into a failed restore is refused, not queued.
+      let active = runtimeRef.current;
+      for (let attempt = 0; attempt < 80 && (!active || !activeReadyRef.current); attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 25));
+        active = runtimeRef.current;
+      }
+      if (!active || !activeReadyRef.current) {
+        pushToast('warning', loadError ? t('restore.blocked') : t('chat.thinking'));
+        return;
+      }
+      if (active.getSnapshot().running) return;
+      const notes = attachments.map((file) => `${file.path} (${formatBytes(file.size)})`);
+      const firstTurn = !snapshot.messages.some((message) => isHumanMessage(message));
+      setDraft('');
+      setAttachments([]);
+      if (firstTurn && session && session.id !== 'readonly-session') {
+        await updateSession(session.id, { title: messageTitle(text) }).catch(() => undefined);
+        await refreshSessions();
+      }
+      try {
+        await active.send(text, notes);
+      } catch (error) {
+        pushToast('error', (error as Error).message);
+      }
+      await refreshFiles();
+      await refreshSessions();
+    } finally {
+      sendingRef.current = false;
     }
-    await refreshFiles();
-    await refreshSessions();
   };
 
   const handleStop = () => {
@@ -362,8 +454,15 @@ function Shell({
     if (!next) return;
     const active = runtimeRef.current;
     active?.cancel();
-    for (let attempt = 0; attempt < 60 && active?.getSnapshot().running; attempt += 1) {
-      await new Promise((resolve) => setTimeout(resolve, 50));
+    // The switch must not leave a cancelled-but-unwound run behind: wait until
+    // the runtime reports that it is no longer running, and refuse the switch
+    // if it will not stop (no silent cross-mode contamination).
+    for (let attempt = 0; attempt < 120 && active?.getSnapshot().running; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    if (active?.getSnapshot().running) {
+      pushToast('error', t('mode.cancelFailed'));
+      return;
     }
     updateSettings({ mode: next });
   };
@@ -379,6 +478,10 @@ function Shell({
   };
 
   const handleResetDemo = async () => {
+    if (!lock.canWrite) {
+      pushToast('warning', t('lock.blockedWrite', { action: t('mode.reset') }));
+      return;
+    }
     if (!window.confirm(t('mode.resetConfirm'))) return;
     try {
       const demo = await resetDemoWorkspace();
@@ -406,8 +509,19 @@ function Shell({
     }
   };
 
+  const handleResumeRun = () => {
+    if (!lock.canWrite) {
+      pushToast('warning', t('lock.blockedWrite', { action: t('restore.resume') }));
+      return;
+    }
+    void runtime?.resumeInterrupted();
+  };
+
   const handleRegenerate = async () => {
-    if (!runtime || readOnly) return;
+    if (!runtime || !lock.canWrite) {
+      if (!lock.canWrite) pushToast('warning', t('lock.blockedWrite', { action: t('chat.regenerate') }));
+      return;
+    }
     try {
       await runtime.regenerate();
     } catch (error) {
@@ -418,6 +532,10 @@ function Shell({
 
   const handleDecide = async (decisions: ApprovalDecision[]) => {
     if (!runtime) return;
+    if (!lock.canWrite) {
+      pushToast('warning', t('lock.blockedWrite', { action: t('approval.approve') }));
+      return;
+    }
     setUnreadApproval(false);
     try {
       await runtime.resume(decisions);
@@ -429,7 +547,7 @@ function Shell({
   };
 
   const handleUpload = async (list: File[]) => {
-    if (!workspaceId || readOnly) return;
+    if (!workspaceId || !lock.canWrite) return;
     for (const file of list) {
       if (file.size > MAX_UPLOAD_BYTES) {
         pushToast('error', `${file.name}: ${t('files.tooLarge')}`);
@@ -457,7 +575,7 @@ function Shell({
   };
 
   const handleDeleteFile = async (path: string) => {
-    if (!workspaceId || readOnly) return;
+    if (!workspaceId || !lock.canWrite) return;
     if (!window.confirm(`${t('files.deleteConfirm')}\n${path}`)) return;
     try {
       await deletePath(workspaceId, path);
@@ -468,6 +586,10 @@ function Shell({
   };
 
   const handleNewWorkspace = async () => {
+    if (!lock.canWrite) {
+      pushToast('warning', t('lock.blockedWrite', { action: t('sidebar.newWorkspace') }));
+      return;
+    }
     if (mode === 'mock') {
       pushToast('warning', t('mode.demoOnly'));
       return;
@@ -534,6 +656,10 @@ function Shell({
 
   const handleNewSession = async () => {
     if (!workspaceId) return;
+    if (!lock.canWrite) {
+      pushToast('warning', t('lock.blockedWrite', { action: t('sidebar.newSession') }));
+      return;
+    }
     const created =
       mode === 'mock'
         ? await createSession(workspaceId, t('sidebar.newSession'), {
@@ -549,6 +675,10 @@ function Shell({
 
   const handleDeleteSession = async (id: string) => {
     if (!workspaceId) return;
+    if (!lock.canWrite) {
+      pushToast('warning', t('lock.blockedWrite', { action: t('common.delete') }));
+      return;
+    }
     await deleteSession(id);
     const list = await refreshSessions();
     if (id === sessionId) {
@@ -562,11 +692,20 @@ function Shell({
   };
 
   const handleClearData = async () => {
+    if (!lock.canWrite) {
+      pushToast('warning', t('lock.blockedWrite', { action: t('settings.clearData') }));
+      return;
+    }
     if (mode === 'mock') {
       await handleResetDemo();
       return;
     }
-    await clearAllData();
+    try {
+      await clearAllData();
+    } catch (error) {
+      pushToast('error', (error as Error).message);
+      return;
+    }
     const created = await createWorkspace('My workspace');
     const list = [created];
     setWorkspaces(list);
@@ -589,6 +728,10 @@ function Shell({
   };
 
   const handleImportAll = async (file: File) => {
+    if (!lock.canWrite) {
+      pushToast('warning', t('lock.blockedWrite', { action: t('settings.importAll') }));
+      return;
+    }
     try {
       const result = await importAllData(new Uint8Array(await file.arrayBuffer()));
       setWorkspaces(await listWorkspaces());
@@ -644,20 +787,24 @@ function Shell({
     event.preventDefault();
     const startX = event.clientX;
     const startWidth = side === 'left' ? sidebarWidth : inspectorWidth;
+    // The persisted width must be the width the drag actually ended on, not the
+    // value captured when the handler was created — otherwise the panel snaps
+    // back after every resize.
+    let latest = startWidth;
     const onMove = (move: PointerEvent) => {
       const delta = side === 'left' ? move.clientX - startX : startX - move.clientX;
       const next = Math.min(side === 'left' ? 420 : 520, Math.max(200, startWidth + delta));
+      latest = next;
       if (side === 'left') setSidebarWidth(next);
       else setInspectorWidth(next);
     };
     const onUp = () => {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
-      const width = side === 'left' ? sidebarWidth : inspectorWidth;
       updateSettings({
         ui: {
           ...settings.ui,
-          ...(side === 'left' ? { sidebarWidth: width } : { inspectorWidth: width }),
+          ...(side === 'left' ? { sidebarWidth: latest } : { inspectorWidth: latest }),
         },
       });
     };
@@ -682,6 +829,8 @@ function Shell({
     <div
       className={`app ${settings.ui.sidebarCollapsed ? 'sidebar-collapsed' : ''} ${settings.ui.inspectorCollapsed ? 'inspector-collapsed' : ''} ${mobilePanel ? `mobile-${mobilePanel}` : ''}`}
       style={style}
+      data-lock-state={lock.state}
+      data-runtime-lifecycle={lifecycle}
     >
       <Header
         workspaces={workspaces}
@@ -706,6 +855,7 @@ function Shell({
       />
 
       {mode === 'mock' ? <MockBanner running={snapshot.running} /> : null}
+      <LockNotice lock={lock} onRetry={lock.retry} />
 
       {offline ? (
         <div className="banner banner-offline" role="alert">
@@ -756,6 +906,10 @@ function Shell({
             onUploadFiles={(list) => void handleUpload(list)}
             onDownloadFile={(path) => void handleDownloadFile(path)}
             onDeleteFile={(path) => void handleDeleteFile(path)}
+            onOpenFile={(path) => {
+              setFileTab({ path, name: path.split('/').pop() ?? path });
+              setShowChat(false);
+            }}
             onOpenSamples={() => setSamplesOpen(true)}
             readOnly={readOnly}
           />
@@ -764,7 +918,65 @@ function Shell({
 
         <main className="main-area" data-tour="chat">
           <div className="main-column">
-            {mode === 'mock' ? (
+            {fileTab ? (
+              <div className="main-tabs" role="tablist" aria-label={t('viewer.title')} data-testid="main-tabs">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={showChat}
+                  data-testid="tab-chat"
+                  className={`main-tab ${showChat ? 'is-active' : ''}`}
+                  onClick={() => setShowChat(true)}
+                >
+                  <Icon name="chat" size={13} /> {t('viewer.chat')}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={!showChat}
+                  data-testid="tab-file"
+                  className={`main-tab ${!showChat ? 'is-active' : ''}`}
+                  onClick={() => setShowChat(false)}
+                  title={fileTab.path}
+                >
+                  <Icon name="file" size={13} /> {fileTab.name}
+                  <span
+                    className="main-tab-close"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={t('viewer.close')}
+                    data-testid="tab-file-close"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setFileTab(null);
+                      setShowChat(true);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.stopPropagation();
+                        setFileTab(null);
+                        setShowChat(true);
+                      }
+                    }}
+                  >
+                    <Icon name="close" size={11} />
+                  </span>
+                </button>
+              </div>
+            ) : null}
+            {fileTab && !showChat ? (
+              <FileViewer
+                workspaceId={workspaceId}
+                target={fileTab}
+                onClose={() => {
+                  setFileTab(null);
+                  setShowChat(true);
+                }}
+                onDownload={(path) => void handleDownloadFile(path)}
+                onCopyError={(message) => pushToast('error', message)}
+              />
+            ) : null}
+            {mode === 'mock' && showChat ? (
               <MockBar
                 scenarioId={mockScenarioId}
                 onSelectScenario={handleSelectScenario}
@@ -774,6 +986,7 @@ function Shell({
                 busy={snapshot.running}
               />
             ) : null}
+            <div className={`chat-slot ${showChat ? 'is-active' : 'is-hidden'}`}>
             <Chat
             messages={snapshot.messages}
             toolTrace={snapshot.toolTrace}
@@ -793,14 +1006,18 @@ function Shell({
             onOpenSettings={openSettingsForProvider}
             onOpenSamples={() => setSamplesOpen(true)}
             onOpenApproval={() => setUnreadApproval(true)}
-            onResume={() => void runtime?.resumeInterrupted()}
+            onResume={handleResumeRun}
             restoreError={loadError !== null}
             onNewSession={() => void handleNewSession()}
             readOnly={readOnly}
             hasProvider={mode === 'mock' ? true : Boolean(provider && getProviderKey(provider.id))}
             mode={mode}
             pendingApprovalCount={snapshot.pendingApproval?.length ?? 0}
+            lifecycle={lifecycle}
+            lockBlocked={lockBlocked}
+            onRetryRestore={retryRuntime}
             />
+            </div>
           </div>
         </main>
 

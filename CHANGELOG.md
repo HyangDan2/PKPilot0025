@@ -2,6 +2,64 @@
 
 All notable changes to Rúna (PKPilot0025).
 
+## [0.3.0] — 2026-12-10
+
+Work order **WO-BNA-HF01 — Stabilisation & UX** (+ ADDENDUM **FIX-07 — Workspace
+Lock Lifecycle & Read-Only Recovery**). Baseline: `beta` fast-forwarded to `main`
+(`cd7f941`).
+
+### Fixed
+
+- **Run-scoped duplicate tool guard (UAT-02).** The loop guard counted the whole
+  session's tool trace, so the third execution of the same scenario in one session
+  was refused as “identical tool call repeated” while the run still reported
+  `completed`. `AgentState` now carries a `turnId` (opened by `send()`, kept across
+  an approval resume, derived from the conversation when the graph is driven
+  directly) and the guard counts only the current turn, plus a tool-call-id check.
+- **Readiness contract.** `useAgentRuntime` reports `initializing → ready / failed`;
+  a failed checkpoint restore never reports ready, blocks sends, and recovers only
+  through an explicit retry or a new session (fail-closed).
+- **Lifecycle edges.** `cancelling` state; a fast double-click on Send can no longer
+  land on Stop and cancel the run; a mode switch waits for the run to stop and
+  refuses the switch instead of switching anyway; completion is reported only after
+  the final checkpoint is durable; background session writes cannot raise in a
+  read-only tab; one session is created per workspace on boot.
+- **Control bar layout (UAT-01).** CSS container queries on the chat column
+  (≥720 / 480–719 / <480), icon-only actions, an accessible overflow menu
+  (Escape/ArrowDown, `role="menu"`), tooltips, `min-width: 0` tracks, chevron over
+  reserved padding, and no two-row growth. Sidebar resize now persists the width the
+  drag ended on.
+- **Workspace lock (FIX-07).** The `ifAvailable` single attempt is replaced by a real
+  lifecycle (`ACQUIRING → HELD → CONTENDED → REACQUIRING → …`, plus `UNSUPPORTED`,
+  `RELEASED`, `ERROR`) with one queued Web Lock request, automatic hand-over without
+  a reload, a manual retry, lock status detail, stale-callback defence and release
+  after the runtime stops. Writes are refused until the tab owns the workspace, and
+  the gate is enforced in `workspaceStore` itself (`src/storage/writePolicy.ts`), not
+  only in the UI.
+
+### Added
+
+- **Workspace file viewer (UAT-03)** — Chat ↔ File tabs; read-only renderers for
+  text/log, Markdown (highlighted), JSON (formatted), CSV/TSV (table), PNG/JPG/WEBP
+  (image), SVG (sanitized, scripts and external references stripped), PDF (browser
+  preview + download) and everything else (metadata + download); copy, download,
+  size/path/modified metadata, preview limit, empty/missing/error states, object-URL
+  cleanup and a fresh IndexedDB read on every open.
+- **Lock UI** — banner naming the cause for a contended/unprotected workspace, retry,
+  a status detail panel (lock name, owner, recent transitions) and a toast when the
+  workspace is handed back automatically.
+- **QA** — `tests/e2e/hf01-runtime.spec.ts` (HF01-T01…T09),
+  `hf01-viewer.spec.ts` (T10…T15), `hf01-responsive.spec.ts` (T16…T19),
+  `hf01-lock.spec.ts` (LOCK-01…LOCK-14), `tests/integration/hf01-turns.test.ts`,
+  `scripts/hf01-repro.mjs`, `scripts/hf01-evidence.mjs`, `scripts/hf01-results.mjs`;
+  `docs/qa/hf01-results.json`, `UAT_REPRODUCTION_REPORT.md`, `ROOT_CAUSE_REPORT.md`,
+  `HF01_QA_REPORT.md`, 14 screenshots in `docs/screenshots/hf01/`.
+
+### Unchanged blockers
+
+- Firefox / WebKit end-to-end runs remain **BLOCKED** in this QA environment.
+- Real-LLM verification remains **BLOCKED** (no provider credentials).
+
 ## [0.2.0] — 2026-12-10
 
 Work order **WO-BNA-02 — Source Code Audit & Mock Mode**.

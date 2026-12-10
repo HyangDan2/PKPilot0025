@@ -97,6 +97,10 @@ export type RuntimeSnapshot = {
   iterations: number;
   toolTrace: ToolTraceEntry[];
   running: boolean;
+  /** Turn the runtime is executing now. Past turns never block the current one. */
+  turnId: number;
+  /** Graph nodes the stored checkpoint would resume at (empty when the turn is finished). */
+  pendingNodes: string[];
   lastRunId?: string;
 };
 
@@ -129,6 +133,8 @@ function emptySnapshot(mode: ExecutionMode = DEFAULT_EXECUTION_MODE): RuntimeSna
     iterations: 0,
     toolTrace: [],
     running: false,
+    turnId: 0,
+    pendingNodes: [],
   };
 }
 
@@ -295,12 +301,14 @@ export class AgentRuntime {
       this.snapshot.messages = (values.messages as BaseMessage[] | undefined) ?? [];
       this.snapshot.iterations = (values.iterations as number | undefined) ?? 0;
       this.snapshot.toolTrace = (values.toolTrace as ToolTraceEntry[] | undefined) ?? [];
+      this.snapshot.turnId = (values.turnId as number | undefined) ?? this.snapshot.turnId;
       this.snapshot.checkpoint = {
         ...this.snapshot.checkpoint,
         checkpointId: state?.config?.configurable?.checkpoint_id as string | undefined,
       };
       const pending = (values.pendingApprovals as PendingApproval[] | undefined) ?? [];
       const next = (state?.next ?? []) as string[];
+      this.snapshot.pendingNodes = next;
       if (pending.length) {
         this.snapshot.pendingApproval = pending;
         this.snapshot.status = 'awaiting_approval';
@@ -346,6 +354,12 @@ export class AgentRuntime {
 
   cancel(): void {
     this.cancelled = true;
+    if (this.snapshot.running && this.snapshot.status !== 'cancelling') {
+      // CANCELLING is a real state: the run is not over until the graph stream
+      // has unwound and the workspace lock has been released.
+      this.snapshot.status = 'cancelling';
+      this.emit();
+    }
     this.controller?.abort();
   }
 
@@ -354,10 +368,33 @@ export class AgentRuntime {
       ? `${text}\n\n[Attached files]\n${attachmentNotes.map((note) => `- ${note}`).join('\n')}`
       : text;
     this.pushEvent({ at: Date.now(), type: 'user_input', title: text.slice(0, 160) });
-    // The iteration counter is per turn, not cumulative for the session: a run
-    // that once reached the limit must not block tools on every later message.
-    await this.graph.updateState(this.config(), { iterations: 0 } as never);
+    // A user message opens a new turn. Everything per-turn (iteration budget,
+    // tool-call loop protection) starts from zero here, while the session
+    // history in `messages` and the inspector's `toolTrace` stays intact.
+    await this.beginTurn();
     await this.run({ messages: [new HumanMessage(content)] });
+  }
+
+  /**
+   * Close the previous turn and open a new one. Approval resumes never call
+   * this: a decision belongs to the turn that raised the breakpoint.
+   */
+  private async beginTurn(): Promise<void> {
+    let current = 0;
+    try {
+      const state = await this.graph.getState(this.config());
+      current = Number((state?.values as { turnId?: number } | undefined)?.turnId ?? 0);
+    } catch {
+      current = 0;
+    }
+    this.snapshot.turnId = current + 1;
+    await this.graph.updateState(this.config(), {
+      iterations: 0,
+      turnId: current + 1,
+      turnStartedAt: Date.now(),
+      approvals: [],
+      pendingApprovals: [],
+    } as never);
   }
 
   async resume(decisions: ApprovalDecision[]): Promise<void> {
@@ -396,6 +433,9 @@ export class AgentRuntime {
     if (lastHuman === -1) return;
     const removals = messages.slice(lastHuman + 1).map((message) => new RemoveMessage({ id: message.id as string }));
     if (!removals.length) return;
+    // Regenerating re-executes the turn, so it gets a fresh turn identity and
+    // the previous attempt's tool calls cannot trip the loop guard.
+    await this.beginTurn();
     await this.graph.updateState(this.config(), { messages: removals, iterations: 0 });
     await this.run(null);
   }
@@ -550,6 +590,14 @@ export class AgentRuntime {
         }
       }
 
+      // Completion must be durable. The stream can end a tick before the final
+      // checkpoint is written; reporting `completed` then would let a reload
+      // restore a mid-run snapshot ("interrupted") for a finished turn.
+      for (let attempt = 0; attempt < 40; attempt += 1) {
+        const snapshot = await this.graph.getState(this.config());
+        if (!((snapshot?.next ?? []) as string[]).length) break;
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
       await this.loadState();
       const state = await this.graph.getState(this.config());
       const values = (state?.values ?? {}) as Record<string, unknown>;
