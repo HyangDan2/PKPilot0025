@@ -468,6 +468,10 @@ function Shell({
   };
 
   const handleNewWorkspace = async () => {
+    if (mode === 'mock') {
+      pushToast('warning', t('mode.demoOnly'));
+      return;
+    }
     const created = await createWorkspace(`${t('sidebar.newWorkspace')} ${workspaces.length + 1}`);
     setWorkspaces(await listWorkspaces());
     setWorkspaceId(created.id);
@@ -475,7 +479,7 @@ function Shell({
   };
 
   const handleRenameWorkspace = async () => {
-    if (!workspace) return;
+    if (!workspace || mode === 'mock') return;
     const name = window.prompt(t('sidebar.renameWorkspace'), workspace.name);
     if (!name) return;
     await renameWorkspace(workspace.id, name);
@@ -484,6 +488,10 @@ function Shell({
 
   const handleDeleteWorkspace = async () => {
     if (!workspace) return;
+    if (mode === 'mock') {
+      await handleResetDemo();
+      return;
+    }
     if (!window.confirm(`${t('settings.clearConfirmTitle')}\n${workspace.name}`)) return;
     await deleteWorkspace(workspace.id);
     let list = await listWorkspaces();
@@ -508,6 +516,10 @@ function Shell({
   };
 
   const handleImportWorkspace = async (file: File) => {
+    if (mode === 'mock') {
+      pushToast('warning', t('mode.demoOnly'));
+      return;
+    }
     try {
       const result = await importWorkspaceZip(new Uint8Array(await file.arrayBuffer()));
       const list = await listWorkspaces();
@@ -550,6 +562,10 @@ function Shell({
   };
 
   const handleClearData = async () => {
+    if (mode === 'mock') {
+      await handleResetDemo();
+      return;
+    }
     await clearAllData();
     const created = await createWorkspace('My workspace');
     const list = [created];

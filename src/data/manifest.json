@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T01:18:08.788Z",
+  "generatedAt": "2026-12-10T01:23:08.958Z",
   "commit": "working-tree",
   "modules": [
     {
@@ -64,7 +64,7 @@
     },
     {
       "path": "src/app/App.tsx",
-      "lines": 891,
+      "lines": 907,
       "purpose": "Application shell, settings, onboarding, sessions, file actions"
     },
     {

@@ -502,6 +502,7 @@
     "activeScenario": "Active scenario",
     "none": "none",
     "demoWelcomeTitle": "Try the demo",
-    "demoWelcomeBody": "Pick a scenario above, press its sample prompt, and watch the real graph, tools, workspace and checkpoints run. No API key is needed, and nothing leaves this browser."
+    "demoWelcomeBody": "Pick a scenario above, press its sample prompt, and watch the real graph, tools, workspace and checkpoints run. No API key is needed, and nothing leaves this browser.",
+    "demoOnly": "The demo workspace is managed by Rúna. Reset it instead of creating, renaming, deleting or importing workspaces."
   }
 }

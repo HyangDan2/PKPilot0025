@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T01:18:08.295Z",
+  "generatedAt": "2026-12-10T01:23:08.484Z",
   "environment": {
     "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
     "viewport": "1440x900",
@@ -20,9 +20,9 @@
       "kind": "js"
     },
     {
-      "file": "assets/app-BiHcepMV.js",
-      "rawBytes": 297344,
-      "gzipBytes": 94748,
+      "file": "assets/app-B8AaLNVy.js",
+      "rawBytes": 298023,
+      "gzipBytes": 94957,
       "kind": "js"
     },
     {
@@ -44,15 +44,15 @@
       "kind": "css"
     },
     {
-      "file": "assets/benchmark-BNNW3nQu.js",
+      "file": "assets/benchmark-CNZ5xpsx.js",
       "rawBytes": 56632,
-      "gzipBytes": 11864,
+      "gzipBytes": 11870,
       "kind": "js"
     },
     {
-      "file": "assets/charts-Dh_R8TgL.js",
+      "file": "assets/charts-DDyP7T_7.js",
       "rawBytes": 4859,
-      "gzipBytes": 2196,
+      "gzipBytes": 2195,
       "kind": "js"
     },
     {
@@ -92,9 +92,9 @@
       "kind": "css"
     },
     {
-      "file": "assets/main-dashboard-CqD5XjsJ.js",
+      "file": "assets/main-dashboard-Dfntyi64.js",
       "rawBytes": 64145,
-      "gzipBytes": 18229,
+      "gzipBytes": 18227,
       "kind": "js"
     },
     {
@@ -117,11 +117,11 @@
     }
   ],
   "bundleTotals": {
-    "raw": 1960725,
-    "gzip": 569135
+    "raw": 1961404,
+    "gzip": 569347
   },
   "initial": {
-    "appGzipBytes": 450377,
+    "appGzipBytes": 450586,
     "landingGzipBytes": 69445
   },
   "load": {
@@ -169,13 +169,13 @@
     {
       "item": "Initial app JS (gzip)",
       "target": "≤ 1.0 MB",
-      "actual": "439.8 KB",
+      "actual": "440.0 KB",
       "status": "PASS"
     },
     {
       "item": "All JS + CSS (gzip)",
       "target": "≤ 1.2 MB",
-      "actual": "555.8 KB",
+      "actual": "556.0 KB",
       "status": "PASS"
     },
     {
