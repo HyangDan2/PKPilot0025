@@ -81,6 +81,19 @@ Every finding below was first reproduced (see `UAT_REPRODUCTION_REPORT.md`), the
 3. Read-only was a UI-only flag: `workspaceStore` had no idea, so any code path that reached it (boot seeding, background session update, an upload) still wrote into a workspace owned by another tab.
 4. Nothing distinguished “another tab owns it” from “a restore failed” or “this browser has no Web Locks”, and there was no way to see or retry the lock.
 
+**Before / after (the lock a tab could observe).**
+
+```
+BEFORE                                   AFTER
+                                        ACQUIRING ─▶ HELD ─▶ (change) ─▶ RELEASED
+held  ← assumed before the request              │          │
+  │                                             │          └─ runtime running? hold
+  └─ request(ifAvailable)                       └─▶ CONTENDED ─▶ (holder leaves)
+        ├─ lock  → held                              │            └─▶ REACQUIRING ─▶ HELD
+        └─ null  → other  (final: no retry,   UNSUPPORTED · ERROR · RELEASED
+                    no queue, reload only)
+```
+
 **Fix — lifecycle, not a flag.**
 
 ```
