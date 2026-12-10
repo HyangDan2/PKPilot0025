@@ -1,16 +1,21 @@
 /*
  * HD2Lab Design Tokens — Rúna (PKPilot0025)
- * Source of the colour system: HyangDan2/ApplicationHub, css/style.css
- * (commit e19d0a2a65605cb8b2f111a8816b65b68ec70044), which carries the
- * current HD2Lab light/dark palette. Typography and the HD2Lab mark follow
- * HyangDan2/HyangDan2.github.io (commit 9ae4fd942b54000d1a978d208b5abe973d32fbbe):
+ *
+ * Aligned with the shared HD2Lab v3 theme (Research Hub / Web-HQ):
+ *   · palette  — Soft Iris (light) / Navy & Lavender (dark)
+ *   · storage  — localStorage['hd2-theme'] = 'light' | 'dark' (default light)
+ *   · attribute — <html data-theme="light|dark">
+ * Typography and the HD2Lab mark follow HyangDan2.github.io:
  * Arial / Noto Sans KR for text, monospace for technical labels.
  *
  * Nothing in the application hard-codes a colour, spacing step or type size:
- * components consume these custom properties only.
+ * components consume these custom properties only. The v3 alias names
+ * (--surface, --border, --text, --background, --ok-text …) are declared next to
+ * the original Rúna names so the official shared components can be dropped in
+ * unchanged.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   --font-sans: Arial, 'Noto Sans KR', 'Malgun Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
@@ -50,6 +55,10 @@
   --radius-2: 5px;
   --radius-3: 8px;
   --radius-pill: 999px;
+  --radius-panel: 8px;
+  --radius-card: 8px;
+  --radius-control: 5px;
+  --radius-item: 5px;
 
   --header-h: 52px;
   --control-h: 32px;
@@ -64,60 +73,35 @@
   --dur-fast: 120ms;
   --dur-base: 180ms;
 
-  /* Dark palette (HD2Lab official) */
-  --bg: #0b1020;
-  --bg-deep: #080c18;
-  --panel: #12192e;
-  --panel-soft: #1a2340;
-  --panel-raised: #16203a;
-  --ink: #eef2ff;
-  --body: #c3cce4;
-  --muted: #94a3c4;
-  --dim: #8fa0c0;
-  --line: #253154;
-  --line-strong: #344472;
-  --accent: #a78bfa;
-  --accent-hover: #8b6ce8;
-  --accent-soft: rgba(167, 139, 250, 0.14);
-  --accent-text: #c4b5fd;
-  --on-accent: #0b1020;
-  --ok: #4ade80;
-  --ok-soft: rgba(74, 222, 128, 0.12);
-  --warn: #fbbf24;
-  --warn-soft: rgba(251, 191, 36, 0.12);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
-  --info: #67e8f9;
-  --info-soft: rgba(103, 232, 249, 0.12);
-  --focus: #c4b5fd;
-  --shadow-1: 0 1px 2px rgba(3, 6, 16, 0.5);
-  --shadow-2: 0 12px 32px rgba(3, 6, 16, 0.55);
-  --grid-line: rgba(167, 139, 250, 0.08);
-  --selection: rgba(167, 139, 250, 0.28);
-  --scroll-thumb: #2c3a60;
-  --scroll-thumb-hover: #3c4e7c;
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
+  /* Soft Iris — light palette (HD2Lab v3) */
   --bg: #fafafd;
+  --background: #fafafd;
   --bg-deep: #f1eefb;
   --panel: #ffffff;
+  --surface: #ffffff;
   --panel-soft: #f4f1fc;
   --panel-raised: #f7f5fd;
   --ink: #1d192b;
+  --text: #1d192b;
   --body: #3f3a52;
+  --text-body: #544e68;
   --muted: #68627a;
+  --text-secondary: #7c7690;
   --dim: #6f6880;
   --line: #e8e4f2;
+  --border: #e8e4f2;
+  --line-soft: #efebf7;
   --line-strong: #d4cce8;
   --accent: #8b6ce8;
+  --accent-strong: #6b4cd6;
   --accent-hover: #7655d9;
   --accent-soft: #f1ecfe;
   --accent-text: #6b4cd6;
   --on-accent: #ffffff;
   --ok: #15803d;
   --ok-soft: #e8f7ee;
+  --ok-text: #15803d;
+  --ok-dot: #16a34a;
   --warn: #a16207;
   --warn-soft: #fdf5e0;
   --danger: #b91c1c;
@@ -127,46 +111,140 @@
   --focus: #6b4cd6;
   --shadow-1: 0 1px 2px rgba(29, 25, 43, 0.06);
   --shadow-2: 0 16px 40px rgba(29, 25, 43, 0.12);
+  --shadow-card: 0 1px 2px rgb(29 25 43 / 4%);
+  --shadow-pop: 0 20px 46px rgb(29 25 43 / 16%);
   --grid-line: rgba(139, 108, 232, 0.08);
   --selection: #e3dbfd;
   --scroll-thumb: #d4cce8;
   --scroll-thumb-hover: #b9aee0;
+
+  /* Code highlighting (light) */
+  --syntax-keyword: #6b4cd6;
+  --syntax-string: #15803d;
+  --syntax-number: #a16207;
+  --syntax-function: #0e7490;
 }
 
-/* System mode resolves to the OS preference before first paint. */
-@media (prefers-color-scheme: light) {
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Navy & Lavender — dark palette (HD2Lab v3) */
+  --bg: #0b1020;
+  --background: #0b1020;
+  --bg-deep: #080c18;
+  --panel: #12192e;
+  --surface: #12192e;
+  --panel-soft: #1a2340;
+  --panel-raised: #16203a;
+  --ink: #eef2ff;
+  --text: #eef2ff;
+  --body: #c3cce4;
+  --text-body: #c6d0e9;
+  --muted: #94a3c4;
+  --text-secondary: #8494b6;
+  --dim: #8fa0c0;
+  --line: #253154;
+  --border: #253154;
+  --line-soft: #1e2947;
+  --line-strong: #344472;
+  --accent: #a78bfa;
+  --accent-strong: #a78bfa;
+  --accent-hover: #8b6ce8;
+  --accent-soft: rgba(167, 139, 250, 0.14);
+  --accent-text: #c4b5fd;
+  --on-accent: #0b1020;
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.12);
+  --ok-text: #6ee7a8;
+  --ok-dot: #34d399;
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --info: #67e8f9;
+  --info-soft: rgba(103, 232, 249, 0.12);
+  --focus: #c4b5fd;
+  --shadow-1: 0 1px 2px rgba(3, 6, 16, 0.5);
+  --shadow-2: 0 12px 32px rgba(3, 6, 16, 0.55);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 34%);
+  --shadow-pop: 0 22px 50px rgb(0 0 0 / 54%);
+  --grid-line: rgba(167, 139, 250, 0.08);
+  --selection: rgba(167, 139, 250, 0.28);
+  --scroll-thumb: #2c3a60;
+  --scroll-thumb-hover: #3c4e7c;
+
+  /* Code highlighting (dark) */
+  --syntax-keyword: #c4b5fd;
+  --syntax-string: #86efac;
+  --syntax-number: #fcd34d;
+  --syntax-function: #67e8f9;
+}
+
+/* "System" resolves to the OS preference. The inline head script already
+   resolves it before first paint; this block keeps a live OS change working. */
+:root[data-theme='system'] {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
   :root[data-theme='system'] {
+    color-scheme: dark;
+
+    --bg: #0b1020;
+    --background: #0b1020;
+    --bg-deep: #080c18;
+    --panel: #12192e;
+    --surface: #12192e;
+    --panel-soft: #1a2340;
+    --panel-raised: #16203a;
+    --ink: #eef2ff;
+    --text: #eef2ff;
+    --body: #c3cce4;
+    --text-body: #c6d0e9;
+    --muted: #94a3c4;
+    --text-secondary: #8494b6;
+    --dim: #8fa0c0;
+    --line: #253154;
+    --border: #253154;
+    --line-soft: #1e2947;
+    --line-strong: #344472;
+    --accent: #a78bfa;
+    --accent-strong: #a78bfa;
+    --accent-hover: #8b6ce8;
+    --accent-soft: rgba(167, 139, 250, 0.14);
+    --accent-text: #c4b5fd;
+    --on-accent: #0b1020;
+    --ok: #4ade80;
+    --ok-soft: rgba(74, 222, 128, 0.12);
+    --ok-text: #6ee7a8;
+    --ok-dot: #34d399;
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.12);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.12);
+    --info: #67e8f9;
+    --info-soft: rgba(103, 232, 249, 0.12);
+    --focus: #c4b5fd;
+    --shadow-1: 0 1px 2px rgba(3, 6, 16, 0.5);
+    --shadow-2: 0 12px 32px rgba(3, 6, 16, 0.55);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 34%);
+    --shadow-pop: 0 22px 50px rgb(0 0 0 / 54%);
+    --grid-line: rgba(167, 139, 250, 0.08);
+    --selection: rgba(167, 139, 250, 0.28);
+    --scroll-thumb: #2c3a60;
+    --scroll-thumb-hover: #3c4e7c;
+
+    /* Code highlighting (dark) */
+    --syntax-keyword: #c4b5fd;
+    --syntax-string: #86efac;
+    --syntax-number: #fcd34d;
+    --syntax-function: #67e8f9;
+  }
+}
+
+/* Print / PDF output is always light. */
+@media print {
+  :root {
     color-scheme: light;
-    --bg: #fafafd;
-    --bg-deep: #f1eefb;
-    --panel: #ffffff;
-    --panel-soft: #f4f1fc;
-    --panel-raised: #f7f5fd;
-    --ink: #1d192b;
-    --body: #3f3a52;
-    --muted: #68627a;
-    --dim: #6f6880;
-    --line: #e8e4f2;
-    --line-strong: #d4cce8;
-    --accent: #8b6ce8;
-    --accent-hover: #7655d9;
-    --accent-soft: #f1ecfe;
-    --accent-text: #6b4cd6;
-    --on-accent: #ffffff;
-    --ok: #15803d;
-    --ok-soft: #e8f7ee;
-    --warn: #a16207;
-    --warn-soft: #fdf5e0;
-    --danger: #b91c1c;
-    --danger-soft: #fdecec;
-    --info: #0e7490;
-    --info-soft: #e6f6fa;
-    --focus: #6b4cd6;
-    --shadow-1: 0 1px 2px rgba(29, 25, 43, 0.06);
-    --shadow-2: 0 16px 40px rgba(29, 25, 43, 0.12);
-    --grid-line: rgba(139, 108, 232, 0.08);
-    --selection: #e3dbfd;
-    --scroll-thumb: #d4cce8;
-    --scroll-thumb-hover: #b9aee0;
   }
 }

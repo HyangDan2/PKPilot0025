@@ -2,6 +2,44 @@
 
 All notable changes to Rúna (PKPilot0025).
 
+## [Unreleased] — HD2Lab v3 theme unification & Korean build
+
+### Added
+
+- **Shared HD2Lab v3 theme on every route.** `public/assets/hd2lab/hd2-theme.css`
+  (official sun/moon slide switch) plus the shared contract
+  `localStorage['hd2-theme'] = 'light' | 'dark'`, `<html data-theme>` and a
+  `hd2-theme-change` event. The landing, app, docs, engineering, QA and benchmark
+  routes resolve the stored theme in an inline head script before the first paint,
+  so a dark-mode user never sees a light flash. `src/theme/theme.ts` implements the
+  same surface as `hd2-theme.js` (`window.HD2Theme`) for the React roots.
+- **One language switch on every route.** `KO / EN / JA` control in the landing,
+  app, docs and dashboard headers. The choice is stored in `localStorage['hd2-locale']`
+  and mirrored into `?lang=`, so it survives reloads and can be linked directly.
+- **Korean build of the public pages.** Landing, docs chrome, engineering / QA /
+  benchmark dashboards, mock scenario summaries, the unsupported-prompt notice and
+  page titles are localized (Korean: 해요체/합쇼체, no translationese). Technical
+  evidence values and document bodies stay verbatim.
+
+### Changed
+
+- `src/styles/tokens.css` now declares the v3 palettes light-first (`:root` = Soft
+  Iris, `[data-theme='dark']` = Navy & Lavender) and exposes the v3 alias tokens
+  (`--surface`, `--border`, `--text`, `--ok-text`, …). `--accent-strong` keeps
+  primary buttons at WCAG AA contrast in the light palette.
+- The app header theme button is the official slide switch; the language picker is
+  the shared segmented control. Both collapse gracefully on mobile.
+- Brand spelling is `HD2` / `HD2Lab` everywhere (no superscript square), on the
+  landing page, headers, footers, docs, dashboards and the 404 page.
+
+### Tests
+
+- New `tests/e2e/theme-i18n.spec.ts`: KO/EN × light/dark × 1440/390 across all five
+  routes (no horizontal overflow, no console errors, `lang`/`data-theme` correct),
+  theme persistence across routes, language persistence across reload and
+  `?lang=ja`, and a brand-spelling check.
+- Visual baselines regenerated for the new default and the shared chrome.
+
 ## [0.3.0] — 2026-12-10
 
 Work order **WO-BNA-HF01 — Stabilisation & UX** (+ ADDENDUM **FIX-07 — Workspace

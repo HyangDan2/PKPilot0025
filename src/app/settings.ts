@@ -2,6 +2,7 @@ import type { CapabilityResult } from '../agent/provider';
 import { registerSecret, forgetSecret } from '../agent/redact';
 import { DEFAULT_EXECUTION_MODE, isExecutionMode, type ExecutionMode } from '../agent/executionMode';
 import type { Locale } from '../i18n';
+import { applyTheme as sharedApplyTheme, readStoredTheme } from '../theme/theme';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
 
@@ -61,7 +62,7 @@ export const DEFAULT_RUNTIME: RuntimeSettings = {
 
 export const DEFAULT_SETTINGS: AppSettings = {
   version: 1,
-  theme: 'dark',
+  theme: 'light',
   locale: 'en',
   onboardingDone: false,
   tutorialDone: false,
@@ -101,9 +102,15 @@ export function hasProviderKey(providerId: string | undefined): boolean {
 export function loadSettings(): AppSettings {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_SETTINGS);
+    const shared = readStoredTheme();
+    if (!raw) {
+      const defaults = structuredClone(DEFAULT_SETTINGS);
+      // A theme chosen on another HD2Lab route seeds a fresh app install.
+      if (shared) defaults.theme = shared;
+      return defaults;
+    }
     const parsed = JSON.parse(raw) as Partial<AppSettings>;
-    return {
+    const merged = {
       ...structuredClone(DEFAULT_SETTINGS),
       ...parsed,
       mode: isExecutionMode(parsed.mode) ? parsed.mode : DEFAULT_EXECUTION_MODE,
@@ -111,6 +118,11 @@ export function loadSettings(): AppSettings {
       ui: { ...DEFAULT_SETTINGS.ui, ...(parsed.ui ?? {}) },
       providers: parsed.providers ?? [],
     };
+    // The shared HD2Lab key is authoritative, so a theme chosen on the landing
+    // page, the docs or another tab carries into the app. An explicit "system"
+    // choice stays "system" and keeps following the OS.
+    if (shared && parsed.theme !== 'system') merged.theme = shared;
+    return merged;
   } catch {
     return structuredClone(DEFAULT_SETTINGS);
   }
@@ -127,10 +139,15 @@ export function saveSettings(settings: AppSettings): void {
 }
 
 export function applyTheme(theme: ThemeMode): void {
-  document.documentElement.dataset.theme = theme;
-  const isLight = theme === 'light' || (theme === 'system' && window.matchMedia?.('(prefers-color-scheme: light)').matches);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isLight ? '#FAFAFD' : '#0B1020');
+  // One source of truth for every route: resolve the app's preference to
+  // light/dark and write the shared HD2Lab key + attribute.
+  const resolved =
+    theme === 'system'
+      ? window.matchMedia?.('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+      : theme;
+  sharedApplyTheme(resolved, { persist: true });
 }
 
 export function newProviderId(): string {

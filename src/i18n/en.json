@@ -67,7 +67,8 @@
     "qa": "QA",
     "benchmark": "Benchmark",
     "github": "GitHub",
-    "home": "Home"
+    "home": "Home",
+    "contact": "Contact"
   },
   "header": {
     "workspace": "Workspace",
@@ -556,5 +557,202 @@
     "error": "The file could not be read",
     "readOnly": "Read-only viewer",
     "truncatedNotice": "Truncated preview"
+  },
+  "theme": {
+    "darkMode": "Dark mode",
+    "switchToDark": "Switch to dark mode (Navy & Lavender)",
+    "switchToLight": "Switch to light mode"
+  },
+  "locale": {
+    "switch": "Language"
+  },
+  "landing": {
+    "home": "Rúna home",
+    "nav": {
+      "label": "Primary",
+      "features": "Features",
+      "architecture": "Architecture"
+    },
+    "cta": {
+      "demo": "Try demo",
+      "launch": "Launch application",
+      "demoLong": "Try Demo — No API Key Required"
+    },
+    "hero": {
+      "eyebrow": "Hello, World! · Beyond Dimensions!",
+      "title1": "Browser-Native",
+      "title2": "AI Agent",
+      "lede": "Rúna is a real LangGraph.js agent that runs entirely in your browser tab. It chooses its own tools, executes them, keeps a checkpoint of every step and shows you the execution as it happens. No agent server. No account. Your key, your endpoint, your browser.",
+      "meta": {
+        "runtime": "Runtime",
+        "release": "Release",
+        "license": "License"
+      },
+      "imageAlt": "Rúna desktop interface: workspace explorer, conversation and runtime inspector.",
+      "figcaption": "Desktop workspace: file explorer, conversation, and the live LangGraph inspector."
+    },
+    "features": {
+      "eyebrow": "What it does",
+      "title": "An agent you can inspect",
+      "lede": "The product is the runtime, not a mock-up. Every claim below is exercised by the QA suite linked at the bottom of this page.",
+      "serverless": {
+        "title": "Serverless agent runtime",
+        "body": "No agent server is installed or operated. The graph runs in this tab and calls only the LLM API you configure."
+      },
+      "langgraph": {
+        "title": "Official LangGraph.js",
+        "body": "START → LLM → conditional edge → tool execution → LLM → END, compiled with @langchain/langgraph 1.7.7 and a real checkpointer."
+      },
+      "inspector": {
+        "title": "Real-time execution visualization",
+        "body": "The inspector draws the compiled graph and highlights nodes and edges from actual runtime events, with tool arguments, token usage and latency."
+      },
+      "workspace": {
+        "title": "Browser workspace",
+        "body": "Files, sessions and checkpoints live in IndexedDB. Upload, create, search, export and import a workspace as a ZIP."
+      },
+      "sessions": {
+        "title": "Persistent sessions",
+        "body": "A checkpoint is written after every step. Reload or close the tab, then resume without running completed tool calls twice."
+      },
+      "key": {
+        "title": "Bring your own key",
+        "body": "Any OpenAI-compatible endpoint. The API key stays in memory for this tab and never enters storage, logs, traces or screenshots."
+      }
+    },
+    "screens": {
+      "eyebrow": "Product screenshots",
+      "title": "The working application",
+      "lede": "Captured from the production build during QA. Each image is linked to its evidence file in the engineering dashboard.",
+      "s1": "Streaming response and live node state",
+      "s2": "Multi-tool execution",
+      "s3": "CSV analysis and chart artifact",
+      "s4": "Mobile, conversation-first"
+    },
+    "arch": {
+      "eyebrow": "Architecture",
+      "title": "Static files, one graph, no server",
+      "lede": "Vite + React + TypeScript on GitHub Pages. The graph, tools, workspace and checkpointer all run in the browser; only the provider API is remote.",
+      "imageAlt": "System architecture: browser application, LangGraph runtime, tools, IndexedDB and the external LLM provider.",
+      "app": {
+        "title": "Application layer",
+        "body": "React shell, chat, workspace explorer, runtime inspector, settings."
+      },
+      "runtime": {
+        "title": "Agent runtime",
+        "body": "StateGraph with a conditional edge, an approval breakpoint and a tool node; streaming and cancellation are real."
+      },
+      "tools": {
+        "title": "Tool registry",
+        "body": "Eleven built-in tools with input/output schemas. No eval, no Function; external HTTP and overwrites need approval."
+      },
+      "persistence": {
+        "title": "Persistence",
+        "body": "IndexedDB workspace plus an IndexedDB checkpointer implementing the official saver contract."
+      },
+      "provider": {
+        "title": "Provider",
+        "body": "OpenAI-compatible adapter: model listing, capability probe, eight typed error classes."
+      }
+    },
+    "quick": {
+      "eyebrow": "Quick start",
+      "title": "Three steps",
+      "step1": {
+        "title": "Open the application",
+        "body": "Launch Rúna. Everything is served as static files from GitHub Pages — there is no backend."
+      },
+      "step2": {
+        "title": "Connect your provider",
+        "body": "Enter a base URL, API key and model ID. Test the connection, then verify streaming and tool calling with a real request."
+      },
+      "step3": {
+        "title": "Ask the agent to work",
+        "body": "Create or open a sample workspace and send a request. Watch the graph, tools, tokens and checkpoint in the inspector."
+      },
+      "noteLead": "Rúna needs an OpenAI-compatible LLM endpoint for Real Mode. With no key, press",
+      "noteMid": ": a simulated model on the same real graph, tools, workspace and checkpointer, with no network calls. Real-provider verification status is published in the",
+      "noteTail": "— never assumed."
+    },
+    "evidence": {
+      "eyebrow": "Engineering evidence",
+      "title": "Inspect the work",
+      "report": {
+        "title": "Engineering dashboard",
+        "body": "Architecture, modules, runtime spec, design system, benchmark and the full evidence index."
+      },
+      "qa": {
+        "title": "QA dashboard",
+        "body": "Pass/fail/blocked scorecard, 20 agent scenarios, browser matrix, visual regression, security and accessibility."
+      },
+      "benchmark": {
+        "title": "Benchmark",
+        "body": "30+ task dataset, Pure LLM vs LangGraph agent comparison, environment and limitations."
+      },
+      "docs": {
+        "title": "Documentation",
+        "body": "Product overview, architecture, runtime and tool specs, user and developer manuals, security."
+      }
+    },
+    "footer": {
+      "note": "Hello, World! Beyond Dimensions! A browser-native agent built as a reference runtime for HD2Lab.",
+      "legal": "© 2026 HD2Lab · MIT License · hyperdimensionaldesignlab@gmail.com"
+    },
+    "meta": {
+      "title": "Rúna — Browser-Native AI Agent | HD2Lab"
+    }
+  },
+  "docs": {
+    "brand": "Rúna Docs",
+    "navLabel": "Documentation sections",
+    "nav": {
+      "product": "Product",
+      "app": "App"
+    },
+    "print": "Print / PDF",
+    "documents": "Documents",
+    "search": "Search documents",
+    "group": {
+      "product": "Product",
+      "engineering": "Engineering",
+      "manuals": "Manuals",
+      "evidence": "Evidence"
+    },
+    "notGenerated": "This document has not been generated yet.",
+    "document": "Document {id} · v{version}",
+    "source": "View source",
+    "notice": "The technical documents are provided in their English source. Navigation and titles follow the selected language.",
+    "foot": {
+      "engineering": "Engineering dashboard",
+      "qa": "QA dashboard"
+    },
+    "doc": {
+      "01": "Product Overview",
+      "02": "Architecture Specification",
+      "03": "Design System Specification",
+      "04": "Agent Runtime Specification",
+      "05": "Tool Development Guide",
+      "06": "Provider Integration Guide",
+      "07": "Workspace & Persistence Specification",
+      "08": "Security Specification",
+      "09": "User Manual",
+      "10": "Developer Manual",
+      "11": "Deployment Manual",
+      "12": "Performance Report",
+      "13": "Intelligence Benchmark Report",
+      "14": "QA Report",
+      "15": "Engineering Closure Report"
+    },
+    "meta": {
+      "title": "Rúna — Documentation | HD2Lab"
+    }
+  },
+  "dashboard": {
+    "sections": "Dashboard sections",
+    "meta": {
+      "engineering": "Rúna — Engineering | HD2Lab",
+      "qa": "Rúna — QA | HD2Lab",
+      "benchmark": "Rúna — Benchmark | HD2Lab"
+    }
   }
 }

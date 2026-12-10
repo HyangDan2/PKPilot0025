@@ -4,6 +4,7 @@ import { Icon } from '../ui/Icons';
 import {
   MOCK_SCENARIOS,
   scenarioPrompt,
+  scenarioSummary,
   scenarioTitle,
   type MockScenario,
 } from '../agent/mockScenarios';
@@ -148,8 +149,8 @@ export function MockBar({
           </select>
           <Icon name="chevronDown" size={12} />
         </label>
-        <span className="mock-summary" title={active.summary}>
-          {active.summary}
+        <span className="mock-summary" title={scenarioSummary(active, locale)}>
+          {scenarioSummary(active, locale)}
         </span>
       </div>
       <div className="mock-bar-actions">
@@ -174,7 +175,7 @@ export function MockBanner({ running }: { running: boolean }) {
     <div className="banner banner-mock" role="status" data-testid="mock-banner">
       <Icon name="sparkle" size={15} />
       <span>
-        <strong>{MOCK_LIBRARY.banner}</strong> {t('mode.bannerBody')}
+        <strong>{t('mode.bannerTitle')}</strong> {t('mode.bannerBody')}
       </span>
       {running ? <span className="mock-running">{t('chat.streaming')}</span> : null}
     </div>

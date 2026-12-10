@@ -1,40 +1,103 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Page not found — Rúna</title>
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#FAFAFD" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem('hd2-theme');
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        var lang = 'en';
+        try {
+          var q = new URLSearchParams(location.search).get('lang');
+          var stored = localStorage.getItem('hd2-locale');
+          var probe = (q || stored || navigator.language || 'en').toLowerCase();
+          lang = probe.indexOf('ko') === 0 ? 'ko' : probe.indexOf('ja') === 0 ? 'ja' : 'en';
+        } catch (e) {}
+        document.documentElement.lang = lang;
+      })();
+    </script>
     <link rel="icon" href="/PKPilot0025/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/PKPilot0025/assets/hd2lab/hd2-theme.css" />
     <style>
-      :root { color-scheme: dark; --bg:#0B1020; --panel:#12192E; --line:#253154; --ink:#EEF2FF; --muted:#94A3C4; --accent:#A78BFA; --mono: ui-monospace, Menlo, monospace; }
+      :root {
+        --bg: #fafafd; --panel: #ffffff; --line: #e8e4f2; --ink: #1d192b;
+        --muted: #68627a; --accent: #8b6ce8; --accent-text: #6b4cd6; --on-accent: #ffffff;
+        --mono: ui-monospace, Menlo, monospace;
+      }
+      :root[data-theme='dark'] {
+        --bg: #0b1020; --panel: #12192e; --line: #253154; --ink: #eef2ff;
+        --muted: #94a3c4; --accent: #a78bfa; --accent-text: #c4b5fd; --on-accent: #0b1020;
+      }
       * { box-sizing: border-box; }
-      body { margin:0; min-height:100vh; display:grid; place-items:center; background: var(--bg); color: var(--ink); font-family: Arial, 'Noto Sans KR', sans-serif; padding: 24px; }
-      main { max-width: 560px; width:100%; border:1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 32px; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center;
+        background: var(--bg); color: var(--ink);
+        font-family: Arial, 'Noto Sans KR', 'Hiragino Sans', sans-serif; padding: 24px;
+      }
+      main { max-width: 560px; width: 100%; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 32px; }
       .mark { width: 28px; height: 28px; color: var(--accent); }
-      .eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 20px 0 8px; }
-      h1 { font-size: 34px; letter-spacing: -.03em; margin: 0 0 12px; }
+      .eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-text); margin: 20px 0 8px; }
+      h1 { font-size: 32px; letter-spacing: -.03em; margin: 0 0 12px; }
       p { color: var(--muted); line-height: 1.7; font-size: 14px; margin: 0 0 16px; }
-      a { color: var(--accent); }
-      .btn { display:inline-block; text-decoration:none; background: var(--accent); color:#0B1020; font-weight:700; padding: 10px 14px; border-radius: 5px; font-size: 13px; margin-right: 8px; }
-      .links { display:flex; flex-wrap:wrap; gap: 14px; font-size: 12px; margin-top: 18px; }
+      a { color: var(--accent-text); }
+      .btn { display: inline-block; text-decoration: none; background: var(--accent); color: var(--on-accent); font-weight: 700; padding: 10px 14px; border-radius: 5px; font-size: 13px; margin-right: 8px; }
+      .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+      .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; margin-top: 18px; }
+      .tools { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
     </style>
   </head>
   <body>
     <main>
+      <div class="tools">
+        <button type="button" id="theme" class="btn ghost" style="font-size: 11px; padding: 6px 10px" aria-label="theme">◐</button>
+      </div>
       <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 4.5 54 17.25v29.5L32 59.5 10 46.75v-29.5Z" stroke="currentColor" stroke-opacity=".4" stroke-width="2.4"/><path d="M24.5 45.5V18.5h11.2l6.3 6.3v6.4l-6.3 6.3H24.5M36.4 37.5l7.6 8" stroke="currentColor" stroke-width="5" stroke-linecap="square"/></svg>
       <p class="eyebrow">404 · HD2Lab</p>
-      <h1>This path is not in the graph.</h1>
-      <p>The page you asked for does not exist. Rúna's product site, application, documentation and engineering dashboards are all served from this project site.</p>
-      <a class="btn" href="/PKPilot0025/">Product home</a>
-      <a class="btn" style="background:transparent;color:var(--ink);border:1px solid var(--line)" href="/PKPilot0025/app/">Open the application</a>
+      <h1 data-i18n="title">This path is not in the graph.</h1>
+      <p data-i18n="body">The page you asked for does not exist. Rúna's product site, application, documentation and engineering dashboards are all served from this project site.</p>
+      <a class="btn" data-i18n="home" href="/PKPilot0025/">Product home</a>
+      <a class="btn ghost" data-i18n="app" href="/PKPilot0025/app/">Open the application</a>
       <div class="links">
-        <a href="/PKPilot0025/docs/">Documentation</a>
-        <a href="/PKPilot0025/report/">Engineering</a>
+        <a data-i18n="docs" href="/PKPilot0025/docs/">Documentation</a>
+        <a data-i18n="report" href="/PKPilot0025/report/">Engineering</a>
         <a href="/PKPilot0025/qa/">QA</a>
-        <a href="/PKPilot0025/benchmark/">Benchmark</a>
+        <a data-i18n="bench" href="/PKPilot0025/benchmark/">Benchmark</a>
         <a href="https://github.com/HyangDan2/PKPilot0025">GitHub</a>
       </div>
     </main>
+    <script>
+      (function () {
+        var COPY = {
+          en: { title: 'This path is not in the graph.', body: "The page you asked for does not exist. Rúna's product site, application, documentation and engineering dashboards are all served from this project site.", home: 'Product home', app: 'Open the application', docs: 'Documentation', report: 'Engineering', bench: 'Benchmark' },
+          ko: { title: '이 경로는 그래프에 없습니다.', body: '요청하신 페이지가 없습니다. Rúna의 제품 사이트와 애플리케이션, 문서, 엔지니어링 대시보드는 모두 이 프로젝트 사이트에서 제공합니다.', home: '제품 홈', app: '애플리케이션 열기', docs: '문서', report: '엔지니어링', bench: '벤치마크' },
+          ja: { title: 'このパスはグラフにありません。', body: 'ご指定のページは存在しません。Rúna の製品サイト、アプリ、ドキュメント、エンジニアリングダッシュボードはすべてこのプロジェクトサイトで配信されています。', home: '製品ホーム', app: 'アプリを開く', docs: 'ドキュメント', report: 'エンジニアリング', bench: 'ベンチマーク' },
+        };
+        var lang = document.documentElement.lang;
+        var copy = COPY[lang] || COPY.en;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (copy[key]) el.textContent = copy[key];
+        });
+        document.title = (lang === 'ko' ? '페이지를 찾을 수 없음' : lang === 'ja' ? 'ページが見つかりません' : 'Page not found') + ' — Rúna';
+
+        var button = document.getElementById('theme');
+        button.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('hd2-theme', next); } catch (e) {}
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', next === 'dark' ? '#0B1020' : '#FAFAFD');
+        });
+      })();
+    </script>
   </body>
 </html>

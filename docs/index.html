@@ -1,11 +1,30 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Rúna — Documentation | HD2Lab</title>
     <meta name="description" content="Rúna (PKPilot0025) documentation: product, architecture, runtime, tools, provider, persistence, security, user and developer manuals." />
-    <meta name="theme-color" content="#0B1020" />
+    <meta name="theme-color" content="#FAFAFD" />
+    <!-- HD2Lab shared theme: resolve light/dark before the first paint (no flash) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('hd2-theme');
+          if (t !== 'light' && t !== 'dark') {
+            try {
+              var s = JSON.parse(localStorage.getItem('runa.settings.v1') || '{}');
+              if (s.theme === 'light' || s.theme === 'dark') t = s.theme;
+              else if (s.theme === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {}
+          }
+          document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="%BASE_URL%assets/hd2lab/hd2-theme.css" />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />

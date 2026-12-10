@@ -31,6 +31,7 @@ export type MockScenario = {
   minScore: number;
   titles: Record<Locale, string>;
   summary: string;
+  summaries?: Record<Locale, string>;
   tools: string[];
   keywords: string[];
   prompts: Record<Locale, string>;
@@ -92,12 +93,33 @@ export function scenarioListText(locale: Locale): string {
   return MOCK_SCENARIOS.map((scenario) => `- ${scenario.id} ${scenarioTitle(scenario, locale)} — “${scenarioPrompt(scenario, locale)}”`).join('\n');
 }
 
-export function unsupportedText(locale: Locale): string {
-  return MOCK_LIBRARY.unsupported.text.replace('{{scenarioList}}', scenarioListText(locale));
+const UNSUPPORTED: Record<Locale, { title: string; text: string }> = {
+  en: {
+    title: MOCK_LIBRARY.unsupported.title,
+    text: MOCK_LIBRARY.unsupported.text,
+  },
+  ko: {
+    title: '데모 시나리오 라이브러리에 없는 요청',
+    text:
+      '이 프롬프트는 지원하는 데모 시나리오 12종에 없어 Mock 모드에서 실행하지 않았습니다. Mock 모드는 지원하지 않는 프롬프트에 그럴듯한 답을 지어내지 않습니다.\n\n지원하는 시나리오:\n{{scenarioList}}\n\nMock 모드 패널에서 시나리오를 고르거나 샘플 프롬프트를 눌러 보세요. 임의의 프롬프트를 실제 모델로 실행하려면 Real 모드로 전환하고 OpenAI 호환 공급자를 연결하시면 됩니다.',
+  },
+  ja: {
+    title: 'デモシナリオライブラリにないリクエスト',
+    text:
+      'このプロンプトは対応するデモシナリオ12件に含まれないため、Mockモードでは実行しませんでした。Mockモードは対応していないプロンプトにそれらしい回答を作ることはありません。\n\n対応シナリオ:\n{{scenarioList}}\n\nMockモードパネルでシナリオを選ぶか、サンプルプロンプトを押してください。任意のプロンプトを実際のモデルで実行するには、Realモードに切り替えてOpenAI互換プロバイダーを接続します。',
+  },
+};
+
+export function scenarioSummary(scenario: MockScenario, locale: Locale): string {
+  return scenario.summaries?.[locale] ?? scenario.summary;
 }
 
-export function unsupportedTitle(): string {
-  return MOCK_LIBRARY.unsupported.title;
+export function unsupportedText(locale: Locale): string {
+  return UNSUPPORTED[locale].text.replace('{{scenarioList}}', scenarioListText(locale));
+}
+
+export function unsupportedTitle(locale: Locale = 'en'): string {
+  return UNSUPPORTED[locale].title;
 }
 
 const TOOL_TOKEN = /\{\{tool:(-?\d+)(?:\.([a-zA-Z0-9_.]+))?\}\}/g;

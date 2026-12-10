@@ -103,7 +103,7 @@ Regression: `tests/integration/graph.test.ts` — "hashes nested tool arguments 
 - **Mock chrome.** A status banner (`MOCK MODE — Simulated model, real runtime.`), a scenario bar (selector, sample prompt, export, reset) and a mode chip in the header.
 - **Inspector (AUD-004, P1).** Execution mode is the first metric; tokens read `SIMULATED`; the graph tab separates *Simulated delay* from *Real runtime time*; the state snapshot includes `mode`/`mock`.
 - **Layout defects fixed.** The mock bar was a row-flex sibling of the chat panel and its buttons could sit under the inspector (AUD-016, P2); on mobile the actions were clipped. The bar now lives in a column container and stacks below 900 px (evidence `bna02-11-mobile-mock.png`).
-- **Landing brand (AUD-017, P2).** The Rúna/HD²LAB lockup overlapped because its column layout was defined only in `app.css`, which the landing entry does not import. The rules moved to `base.css`.
+- **Landing brand (AUD-017, P2).** The Rúna/HD2Lab lockup overlapped because its column layout was defined only in `app.css`, which the landing entry does not import. The rules moved to `base.css`.
 - **Synthetic chart removed (AUD-018, P2).** The performance dashboard drew twelve latency points computed as `p50 × (0.8 + …)`. That is invented data and contradicted the project rule; the chart was removed and replaced with a statement that only P50/P95 are measured.
 
 ---

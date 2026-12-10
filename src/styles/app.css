@@ -1161,6 +1161,7 @@ body {
 
 .composer-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -1355,33 +1356,17 @@ body {
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-literal {
-  color: #c4b5fd;
-}
-
-:root[data-theme='light'] .hljs-keyword,
-:root[data-theme='light'] .hljs-selector-tag,
-:root[data-theme='light'] .hljs-literal {
-  color: #6b4cd6;
+  color: var(--syntax-keyword);
 }
 
 .hljs-string,
 .hljs-attr {
-  color: #86efac;
-}
-
-:root[data-theme='light'] .hljs-string,
-:root[data-theme='light'] .hljs-attr {
-  color: #15803d;
+  color: var(--syntax-string);
 }
 
 .hljs-number,
 .hljs-symbol {
-  color: #fcd34d;
-}
-
-:root[data-theme='light'] .hljs-number,
-:root[data-theme='light'] .hljs-symbol {
-  color: #a16207;
+  color: var(--syntax-number);
 }
 
 .hljs-comment {
@@ -1390,12 +1375,7 @@ body {
 
 .hljs-title,
 .hljs-function {
-  color: #67e8f9;
-}
-
-:root[data-theme='light'] .hljs-title,
-:root[data-theme='light'] .hljs-function {
-  color: #0e7490;
+  color: var(--syntax-function);
 }
 
 /* Chart ------------------------------------------------------------------ */
@@ -2645,8 +2625,23 @@ body.modal-open {
   .header-model,
   .readiness-badge,
   .header-session,
-  .header-divider {
+  .header-divider,
+  .header-locale {
     display: none;
+  }
+
+  .app-header .hd2-theme-toggle--slide {
+    width: 46px;
+    height: 26px;
+  }
+
+  .app-header .hd2-theme-toggle--slide .hd2-theme-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  .app-header .hd2-theme-toggle--slide[aria-checked='true'] .hd2-theme-thumb {
+    transform: translateX(22px);
   }
 
   .workspace-picker select {
@@ -2818,6 +2813,14 @@ body.modal-open {
   }
 }
 
+@media (max-width: 560px) {
+  .composer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
 @media (max-width: 420px) {
   .workspace-picker {
     display: none;
@@ -2863,6 +2866,8 @@ body.modal-open {
 .mode-toggle {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  white-space: nowrap;
   gap: 6px;
   height: 26px;
   padding: 0 10px;

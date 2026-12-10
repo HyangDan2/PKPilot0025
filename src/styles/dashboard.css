@@ -1120,6 +1120,11 @@ body,
     display: none;
   }
 
+  .dash-tools .locale-switch,
+  .dash-tools .btn {
+    display: none;
+  }
+
   .dash-tabs {
     padding: 0 12px;
   }

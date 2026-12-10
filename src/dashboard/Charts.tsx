@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useDashT } from '../i18n/dashboard';
 
 export type Datum = { label: string; value: number; color?: string; note?: string };
 
@@ -150,11 +151,12 @@ export function TimelineBars({ data, unit = 'ms' }: { data: Datum[]; unit?: stri
 }
 
 export function Stat({ label, value, hint, tone = '' }: { label: string; value: string | number; hint?: string; tone?: string }) {
+  const dt = useDashT();
   return (
     <div className={`stat-card ${tone}`}>
-      <span className="stat-label">{label}</span>
+      <span className="stat-label">{dt(label)}</span>
       <strong className="stat-value">{value}</strong>
-      {hint ? <span className="stat-hint">{hint}</span> : null}
+      {hint ? <span className="stat-hint">{dt(hint)}</span> : null}
     </div>
   );
 }

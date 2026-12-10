@@ -1,7 +1,9 @@
 import { useI18n } from '../i18n/I18nProvider';
+import { LocaleSwitch } from '../i18n/LocaleSwitch';
+import { ThemeSwitch } from '../theme/ThemeSwitch';
 import { RunaLogo } from '../brand/Logo';
 import { Icon } from '../ui/Icons';
-import type { AppSettings, ThemeMode } from './settings';
+import type { AppSettings } from './settings';
 import type { SessionRecord, Workspace } from '../storage/workspaceStore';
 import type { ExecutionMode } from '../agent/executionMode';
 
@@ -26,7 +28,6 @@ export function Header({
   onOpenHelp,
   onToggleSidebar,
   onToggleInspector,
-  onThemeChange,
   sidebarCollapsed,
   inspectorCollapsed,
   readOnly,
@@ -43,7 +44,6 @@ export function Header({
   onOpenHelp: () => void;
   onToggleSidebar: () => void;
   onToggleInspector: () => void;
-  onThemeChange: (theme: ThemeMode) => void;
   sidebarCollapsed: boolean;
   inspectorCollapsed: boolean;
   readOnly: boolean;
@@ -51,8 +51,6 @@ export function Header({
   onRequestMode: (mode: ExecutionMode) => void;
 }) {
   const { t } = useI18n();
-  const nextTheme: ThemeMode = settings.theme === 'dark' ? 'light' : settings.theme === 'light' ? 'system' : 'dark';
-  const themeIcon = settings.theme === 'dark' ? 'moon' : settings.theme === 'light' ? 'sun' : 'monitor';
   const provider = readiness.provider;
   const dotClass = readiness.state === 'ready' ? 'dot-ok' : readiness.state === 'failed' ? 'dot-danger' : readiness.state === 'needsKey' ? 'dot-warn' : '';
 
@@ -115,15 +113,8 @@ export function Header({
             {t(READINESS_KEY[readiness.state])}
           </span>
         )}
-        <button
-          type="button"
-          className="icon-btn"
-          onClick={() => onThemeChange(nextTheme)}
-          aria-label={`${t('header.theme')}: ${t(`common.${settings.theme === 'system' ? 'select' : settings.theme}`) ?? settings.theme}`}
-          title={`${t('header.theme')} · ${settings.theme}`}
-        >
-          <Icon name={themeIcon} />
-        </button>
+        <LocaleSwitch className="header-locale" />
+        <ThemeSwitch className="header-theme" />
         <button type="button" className="icon-btn" onClick={onOpenHelp} aria-label={t('tutorial.title')} title={t('tutorial.title')}>
           <Icon name="help" />
         </button>

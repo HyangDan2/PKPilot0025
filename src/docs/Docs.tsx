@@ -2,27 +2,33 @@ import { useMemo, useState } from 'react';
 import { HD2LabMark } from '../brand/Logo';
 import { Icon } from '../ui/Icons';
 import { renderMarkdown } from '../ui/Markdown';
+import { useI18n } from '../i18n/I18nProvider';
+import { LocaleSwitch } from '../i18n/LocaleSwitch';
+import { usePageTitle } from '../i18n/usePageTitle';
+import { ThemeSwitch } from '../theme/ThemeSwitch';
 import '../styles/docs.css';
 
 const BASE = import.meta.env.BASE_URL;
 
-const DOCS: Array<{ id: string; title: string; file: string; group: string }> = [
-  { id: '01', title: 'Product Overview', file: '01-product-overview.md', group: 'Product' },
-  { id: '02', title: 'Architecture Specification', file: '02-architecture.md', group: 'Product' },
-  { id: '03', title: 'Design System Specification', file: '03-design-system.md', group: 'Product' },
-  { id: '04', title: 'Agent Runtime Specification', file: '04-agent-runtime.md', group: 'Engineering' },
-  { id: '05', title: 'Tool Development Guide', file: '05-tool-guide.md', group: 'Engineering' },
-  { id: '06', title: 'Provider Integration Guide', file: '06-provider-integration.md', group: 'Engineering' },
-  { id: '07', title: 'Workspace & Persistence Specification', file: '07-workspace-persistence.md', group: 'Engineering' },
-  { id: '08', title: 'Security Specification', file: '08-security.md', group: 'Engineering' },
-  { id: '09', title: 'User Manual', file: '09-user-manual.md', group: 'Manuals' },
-  { id: '10', title: 'Developer Manual', file: '10-developer-manual.md', group: 'Manuals' },
-  { id: '11', title: 'Deployment Manual', file: '11-deployment.md', group: 'Manuals' },
-  { id: '12', title: 'Performance Report', file: '12-performance-report.md', group: 'Evidence' },
-  { id: '13', title: 'Intelligence Benchmark Report', file: '13-benchmark-report.md', group: 'Evidence' },
-  { id: '14', title: 'QA Report', file: '14-qa-report.md', group: 'Evidence' },
-  { id: '15', title: 'Engineering Closure Report', file: '15-closure-report.md', group: 'Evidence' },
+const DOCS: Array<{ id: string; file: string; group: 'product' | 'engineering' | 'manuals' | 'evidence' }> = [
+  { id: '01', file: '01-product-overview.md', group: 'product' },
+  { id: '02', file: '02-architecture.md', group: 'product' },
+  { id: '03', file: '03-design-system.md', group: 'product' },
+  { id: '04', file: '04-agent-runtime.md', group: 'engineering' },
+  { id: '05', file: '05-tool-guide.md', group: 'engineering' },
+  { id: '06', file: '06-provider-integration.md', group: 'engineering' },
+  { id: '07', file: '07-workspace-persistence.md', group: 'engineering' },
+  { id: '08', file: '08-security.md', group: 'engineering' },
+  { id: '09', file: '09-user-manual.md', group: 'manuals' },
+  { id: '10', file: '10-developer-manual.md', group: 'manuals' },
+  { id: '11', file: '11-deployment.md', group: 'manuals' },
+  { id: '12', file: '12-performance-report.md', group: 'evidence' },
+  { id: '13', file: '13-benchmark-report.md', group: 'evidence' },
+  { id: '14', file: '14-qa-report.md', group: 'evidence' },
+  { id: '15', file: '15-closure-report.md', group: 'evidence' },
 ];
+
+const GROUPS = ['product', 'engineering', 'manuals', 'evidence'] as const;
 
 const rawFiles = import.meta.glob('../../docs/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
@@ -32,13 +38,24 @@ function rawFor(file: string): string | undefined {
 }
 
 export function Docs() {
+  const { t } = useI18n();
+  usePageTitle(t('docs.meta.title'));
   const [active, setActive] = useState(DOCS[0].file);
   const [query, setQuery] = useState('');
   const doc = DOCS.find((item) => item.file === active) ?? DOCS[0];
   const raw = rawFor(doc.file);
-  const html = useMemo(() => (raw ? renderMarkdown(raw).html : '<p>This document has not been generated yet.</p>'), [raw]);
-  const groups = [...new Set(DOCS.map((item) => item.group))];
-  const visible = DOCS.filter((item) => item.title.toLowerCase().includes(query.toLowerCase()) || item.id.includes(query));
+  const html = useMemo(
+    () => (raw ? renderMarkdown(raw).html : `<p>${t('docs.notGenerated')}</p>`),
+    [raw, t],
+  );
+  const visible = DOCS.filter((item) => {
+    const title = t(`docs.doc.${item.id}`);
+    return (
+      title.toLowerCase().includes(query.toLowerCase()) ||
+      item.id.includes(query) ||
+      item.file.toLowerCase().includes(query.toLowerCase())
+    );
+  });
 
   return (
     <div className="docs">
@@ -46,37 +63,52 @@ export function Docs() {
         <div className="docs-shell docs-header-inner">
           <a className="docs-brand" href={`${BASE}`}>
             <HD2LabMark size={20} />
-            <span>HD<sup>2</sup>LAB</span>
-            <em>Rúna Docs</em>
+            <span>HD2Lab</span>
+            <em>{t('docs.brand')}</em>
           </a>
-          <nav className="docs-topnav">
-            <a href={`${BASE}`}>Product</a>
-            <a href={`${BASE}app/`}>App</a>
-            <a href={`${BASE}report/`}>Engineering</a>
-            <a href={`${BASE}qa/`}>QA</a>
-            <a href={`${BASE}benchmark/`}>Benchmark</a>
-            <a href="https://github.com/HyangDan2/PKPilot0025">GitHub ↗</a>
+          <nav className="docs-topnav" aria-label={t('docs.navLabel')}>
+            <a href={`${BASE}`}>{t('docs.nav.product')}</a>
+            <a href={`${BASE}app/`}>{t('docs.nav.app')}</a>
+            <a href={`${BASE}report/`}>{t('nav.report')}</a>
+            <a href={`${BASE}qa/`}>{t('nav.qa')}</a>
+            <a href={`${BASE}benchmark/`}>{t('nav.benchmark')}</a>
+            <a href="https://github.com/HyangDan2/PKPilot0025">{t('nav.github')} ↗</a>
           </nav>
-          <button type="button" className="btn btn-sm" onClick={() => window.print()}>Print / PDF</button>
+          <div className="docs-tools">
+            <LocaleSwitch />
+            <ThemeSwitch />
+            <button type="button" className="btn btn-sm" onClick={() => window.print()}>
+              {t('docs.print')}
+            </button>
+          </div>
         </div>
       </header>
       <div className="docs-body">
-        <aside className="docs-nav" aria-label="Documents">
+        <aside className="docs-nav" aria-label={t('docs.documents')}>
           <label className="docs-search">
             <Icon name="search" size={13} />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search documents" aria-label="Search documents" />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t('docs.search')}
+              aria-label={t('docs.search')}
+            />
           </label>
-          {groups.map((group) => (
+          {GROUPS.map((group) => (
             <div className="docs-group" key={group}>
-              <h2>{group}</h2>
+              <h2>{t(`docs.group.${group}`)}</h2>
               <ul>
                 {visible
                   .filter((item) => item.group === group)
                   .map((item) => (
                     <li key={item.file}>
-                      <button type="button" className={item.file === active ? 'is-active' : ''} onClick={() => setActive(item.file)}>
+                      <button
+                        type="button"
+                        className={item.file === active ? 'is-active' : ''}
+                        onClick={() => setActive(item.file)}
+                      >
                         <span>{item.id}</span>
-                        {item.title}
+                        {t(`docs.doc.${item.id}`)}
                       </button>
                     </li>
                   ))}
@@ -86,18 +118,26 @@ export function Docs() {
         </aside>
         <main className="docs-content" id="main">
           <div className="docs-content-head">
-            <p className="docs-eyebrow">Document {doc.id} · v0.1.0</p>
-            <h1>{doc.title}</h1>
+            <p className="docs-eyebrow">{t('docs.document', { id: doc.id, version: '0.3.0' })}</p>
+            <h1>{t(`docs.doc.${doc.id}`)}</h1>
             {raw ? (
-              <a className="docs-raw" href={`https://github.com/HyangDan2/PKPilot0025/blob/beta/docs/${doc.file}`} target="_blank" rel="noreferrer noopener">
-                View source <Icon name="external" size={12} />
+              <a
+                className="docs-raw"
+                href={`https://github.com/HyangDan2/PKPilot0025/blob/main/docs/${doc.file}`}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                {t('docs.source')} <Icon name="external" size={12} />
               </a>
             ) : null}
           </div>
+          <p className="docs-notice">
+            <Icon name="info" size={13} /> {t('docs.notice')}
+          </p>
           <article className="markdown docs-article" dangerouslySetInnerHTML={{ __html: html }} />
           <footer className="docs-foot">
-            <a href={`${BASE}report/`}>Engineering dashboard →</a>
-            <a href={`${BASE}qa/`}>QA dashboard →</a>
+            <a href={`${BASE}report/`}>{t('docs.foot.engineering')} →</a>
+            <a href={`${BASE}qa/`}>{t('docs.foot.qa')} →</a>
             <span>HD2Lab · hyperdimensionaldesignlab@gmail.com</span>
           </footer>
         </main>

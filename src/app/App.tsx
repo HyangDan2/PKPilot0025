@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isHumanMessage } from '@langchain/core/messages';
 import { I18nProvider } from '../i18n/I18nProvider';
+import { THEME_EVENT, wireThemeSync } from '../theme/theme';
 import { useI18n } from '../i18n/I18nProvider';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
@@ -102,6 +103,20 @@ export function App() {
   useEffect(() => {
     applyTheme(settings.theme);
   }, [settings.theme]);
+
+  // The HD2Lab theme key is shared with every other route: follow a change
+  // made on the landing page, the docs or another tab.
+  useEffect(() => {
+    wireThemeSync();
+    const onChange = (event: Event) => {
+      const next = (event as CustomEvent<{ theme?: ThemeMode }>).detail?.theme;
+      if (next === 'light' || next === 'dark') {
+        setSettings((current) => (current.theme === next ? current : { ...current, theme: next }));
+      }
+    };
+    window.addEventListener(THEME_EVENT, onChange);
+    return () => window.removeEventListener(THEME_EVENT, onChange);
+  }, []);
 
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
     setSettings((current) => ({
@@ -857,7 +872,6 @@ function Shell({
         onOpenHelp={() => setTutorialOpen(true)}
         onToggleSidebar={toggleSidebar}
         onToggleInspector={toggleInspector}
-        onThemeChange={themeChange}
         sidebarCollapsed={settings.ui.sidebarCollapsed}
         inspectorCollapsed={settings.ui.inspectorCollapsed}
         readOnly={readOnly}

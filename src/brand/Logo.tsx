@@ -4,7 +4,7 @@
  * HD2LabMark reproduces the official HD2Lab mark exactly as published in
  * HyangDan2/HyangDan2.github.io `assets/favicon.svg`
  * (commit 9ae4fd942b54000d1a978d208b5abe973d32fbbe): two offset, skewed
- * parallelograms. HD2LabWordmark renders the HD²LAB name with the site's
+ * parallelograms. HD2LabWordmark renders the HD2Lab name with the site's
  * typographic treatment (heavy weight, tight tracking, superscript 2).
  *
  * Rúna's own mark is new work allowed by WO-BNA-01-A §13. It keeps the
@@ -68,7 +68,7 @@ export function RunaMark({ size = 24, className, title }: MarkProps) {
 export function HD2LabWordmark({ className }: { className?: string }) {
   return (
     <span className={className} aria-label="HD2Lab">
-      HD<sup>2</sup>LAB
+      HD2Lab
     </span>
   );
 }
@@ -91,7 +91,7 @@ export function RunaLogo({
         <strong>{productName}</strong>
         {showBrand ? (
           <span className="runa-logo-brand">
-            HD<sup>2</sup>LAB
+            HD2Lab
           </span>
         ) : null}
       </span>

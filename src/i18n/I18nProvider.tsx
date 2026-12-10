@@ -1,5 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { detectLocale, formatNumber, formatTime, translate, type Locale } from './index';
+import {
+  formatDate,
+  formatNumber,
+  formatTime,
+  persistLocale,
+  resolveLocale,
+  translate,
+  type Locale,
+} from './index';
 
 type I18nValue = {
   locale: Locale;
@@ -7,6 +15,7 @@ type I18nValue = {
   t: (key: string, vars?: Record<string, string | number>) => string;
   n: (value: number, digits?: number) => string;
   time: (value: string | number | Date) => string;
+  date: (value: string | number | Date) => string;
 };
 
 const I18nContext = createContext<I18nValue | null>(null);
@@ -16,14 +25,16 @@ export function I18nProvider({
   onChange,
   children,
 }: {
+  /** Used when neither ?lang= nor the shared stored locale is present. */
   initialLocale?: Locale;
   onChange?: (locale: Locale) => void;
   children: ReactNode;
 }) {
-  const [locale, setLocaleState] = useState<Locale>(initialLocale ?? detectLocale());
+  const [locale, setLocaleState] = useState<Locale>(() => resolveLocale(initialLocale));
 
   const setLocale = useCallback(
     (next: Locale) => {
+      persistLocale(next);
       setLocaleState(next);
       onChange?.(next);
     },
@@ -41,6 +52,7 @@ export function I18nProvider({
       t: (key, vars) => translate(locale, key, vars),
       n: (amount, digits = 0) => formatNumber(locale, amount, digits),
       time: (input) => formatTime(locale, input),
+      date: (input) => formatDate(locale, input),
     }),
     [locale, setLocale],
   );
