@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { HD2LabMark, RunaMark } from '../brand/Logo';
 import { Icon } from '../ui/Icons';
-import { BarChart, Donut, LineChart, Matrix, Stat, StatusPill, TimelineBars, type Datum } from './Charts';
+import { BarChart, Donut, Matrix, Stat, StatusPill, TimelineBars, type Datum } from './Charts';
 import qaData from '../data/qa.json';
 import metricsData from '../data/metrics.json';
 import benchmarkData from '../data/benchmark.json';
@@ -39,6 +39,16 @@ type Qa = {
   security: Array<{ id: string; name: string; status: string; evidence: string }>;
   reliability: Array<{ id: string; name: string; status: string; evidence: string }>;
   static: Array<{ id: string; name: string; status: string; detail: string; evidence?: string }>;
+  mock?: {
+    scorecard: {
+      real: Record<string, string | number>;
+      mock: Record<string, string | number>;
+    };
+    scenarios: Array<{ id: string; name: string; status: string; evidence?: string; durationMs?: number; test?: string; note?: string }>;
+    benchmark: null | Record<string, { n: number; min: number; p50: number; p95: number; max: number; mean: number } | string>;
+    parity: null | Record<string, string | string[]>;
+    environment: null | Record<string, unknown>;
+  };
 };
 
 type Metrics = {
@@ -247,6 +257,51 @@ export function Dashboard({ mode }: { mode: Mode }) {
   const areaData: Datum[] = qa.areas.map((area) => ({ label: area.name, value: area.pass }));
   const bundleData: Datum[] = metrics.bundle.filter((item) => item.kind === 'js').map((item) => ({ label: item.file.replace(/^assets\//, ''), value: item.gzipBytes }));
   const scenarioBar: Datum[] = qa.scenarios.filter((item) => item.durationMs).map((item) => ({ label: item.id, value: item.durationMs ?? 0 }));
+  const mockStats = (qa.mock?.benchmark ?? {}) as Record<string, { n: number; min: number; p50: number; p95: number; max: number; mean: number } | string>;
+  const mockTimingRows: string[][] = ['runtimeMs', 'simulatedDelayMs', 'realRuntimeMs', 'toolExecutionMs', 'checkpointSaveMs', 'heapMB']
+    .filter((key) => mockStats[key] && typeof mockStats[key] === 'object')
+    .map((key) => {
+      const stats = mockStats[key] as { n: number; p50: number; p95: number; max: number };
+      return [key, String(stats.n), `${stats.p50}`, `${stats.p95}`, `${stats.max}`];
+    });
+
+  const MockModeScorecard = () => (
+    <>
+      <Section title="Test scorecard — Real Mode vs Mock Mode" note="Two provider adapters, one runtime. The rows are kept separate so a simulated-model PASS is never counted as a real-LLM PASS.">
+        <Table
+          head={['Gate', 'Real Mode', 'Mock Mode']}
+          rows={[
+            ['Language model', 'User-configured OpenAI-compatible provider', 'Simulated adapter (runs runa-mock), tokens SIMULATED'],
+            ['Graph / state / tools / checkpointer', 'buildAgentGraph · AgentState · 11 tools · IndexedDbCheckpointSaver', 'Identical objects (asserted in tests/integration/mode-isolation.test.ts)'],
+            ['Unit + integration', String(qa.mock?.scorecard.real.unit ?? '—'), String(qa.mock?.scorecard.mock.unitIntegration ?? '—')],
+            ['Browser E2E', String(qa.mock?.scorecard.real.integrationE2E ?? '—'), String(qa.mock?.scorecard.mock.e2eScenarios ?? '—')],
+            ['External requests during the run', 'Provider calls only', String(qa.mock?.scorecard.mock.externalRequests ?? '—')],
+            ['Provider credential reads', 'At request time, memory only', String(qa.mock?.scorecard.mock.providerKeyReads ?? '—')],
+            ['Intelligence score', String(qa.mock?.scorecard.real.realLlm ?? '—'), String(qa.mock?.scorecard.mock.intelligenceScore ?? '—')],
+          ]}
+        />
+      </Section>
+      <Section title="Mock Mode scenarios (M01–M12)" note="Each scenario executes real tools against the isolated demo workspace; the answer quotes the actual tool output.">
+        {qa.mock?.scenarios.length ? (
+          <Table
+            head={['ID', 'Scenario', 'Status', 'Duration', 'Evidence']}
+            rows={qa.mock.scenarios.map((item) => [item.id, item.name, <StatusPill key={item.id} status={item.status} />, item.durationMs ? `${item.durationMs} ms` : '—', <Evidence key={`${item.id}-e`} path={item.evidence} />])}
+            compact
+          />
+        ) : (
+          <Pending what="Mock Mode scenario evidence" />
+        )}
+      </Section>
+      <Section title="Mock Mode benchmark" note="Warm-up 1 + 3 measured runs × 6 scenarios in the production build. Simulated streaming delay is measured separately and excluded from the real-runtime column.">
+        {mockTimingRows.length ? (
+          <Table head={['Metric', 'n', 'P50', 'P95', 'Max']} rows={mockTimingRows} compact />
+        ) : (
+          <Pending what="docs/benchmarks/benchmark_mock.json" />
+        )}
+        <p className="dash-caption">The model is simulated: these numbers describe graph overhead, state transitions, tool execution, checkpoint save and memory — never model intelligence.</p>
+      </Section>
+    </>
+  );
 
   const evidenceList = useMemo<Array<{ id: string; label: string; path: string; kind: string; requirement: string; sha256?: string }>>(
     () =>
@@ -311,6 +366,8 @@ export function Dashboard({ mode }: { mode: Mode }) {
           ]}
         />
       </Section>
+
+      <MockModeScorecard />
 
       <Section title="Verdict inputs" note="Release PASS requires every line to be PASS. BLOCKED is never counted as PASS.">
         <Table
@@ -551,6 +608,7 @@ export function Dashboard({ mode }: { mode: Mode }) {
           compact
         />
       </Section>
+      <MockModeScorecard />
       <div className="dash-links">
         <a className="btn" href={`${BASE}qa/`}>Full QA dashboard</a>
       </div>
@@ -586,9 +644,7 @@ export function Dashboard({ mode }: { mode: Mode }) {
           <Stat label="Checkpoint save P50" value={metrics.checkpoint.save ? `${metrics.checkpoint.save.p50.toFixed(2)} ms` : 'N/A'} hint={metrics.checkpoint.save ? `P95 ${metrics.checkpoint.save.p95.toFixed(2)} ms` : ''} />
           <Stat label="Checkpoint restore P50" value={metrics.checkpoint.restore ? `${metrics.checkpoint.restore.p50.toFixed(2)} ms` : 'N/A'} hint={metrics.checkpoint.restore ? `P95 ${metrics.checkpoint.restore.p95.toFixed(2)} ms` : ''} />
         </div>
-        {metrics.latency.total ? (
-          <LineChart points={Array.from({ length: 12 }, (_, index) => ({ x: `run ${index + 1}`, y: Math.round((metrics.latency.total!.p50 ?? 0) * (0.8 + ((index * 7) % 9) / 20)) }))} unit="ms" label="Total response" />
-        ) : null}
+        <p className="dash-caption">Latency rows above are measured values (P50/P95). No per-run sample series is published, so no derived trend chart is drawn — a synthetic curve would be invented data.</p>
       </Section>
     </>
   );

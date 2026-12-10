@@ -3,6 +3,7 @@ import { RunaLogo } from '../brand/Logo';
 import { Icon } from '../ui/Icons';
 import type { AppSettings, ThemeMode } from './settings';
 import type { SessionRecord, Workspace } from '../storage/workspaceStore';
+import type { ExecutionMode } from '../agent/executionMode';
 
 type Readiness = { state: 'notConfigured' | 'needsKey' | 'unverified' | 'ready' | 'failed'; provider?: { name: string; modelId: string } };
 
@@ -29,6 +30,8 @@ export function Header({
   sidebarCollapsed,
   inspectorCollapsed,
   readOnly,
+  mode,
+  onRequestMode,
 }: {
   workspaces: Workspace[];
   workspace?: Workspace;
@@ -44,6 +47,8 @@ export function Header({
   sidebarCollapsed: boolean;
   inspectorCollapsed: boolean;
   readOnly: boolean;
+  mode: ExecutionMode;
+  onRequestMode: (mode: ExecutionMode) => void;
 }) {
   const { t } = useI18n();
   const nextTheme: ThemeMode = settings.theme === 'dark' ? 'light' : settings.theme === 'light' ? 'system' : 'dark';
@@ -90,12 +95,26 @@ export function Header({
       <div className="header-actions">
         <span className="header-model" title={provider ? `${provider.name} · ${provider.modelId}` : t('settings.noProviders')}>
           <Icon name="sparkle" size={14} />
-          <span className="header-model-text">{provider ? provider.modelId : t('readiness.notConfigured')}</span>
+          <span className="header-model-text">{mode === 'mock' ? 'runa-mock' : provider ? provider.modelId : t('readiness.notConfigured')}</span>
         </span>
-        <span data-testid="readiness" className={`badge readiness-badge readiness-${readiness.state}`} title={t('header.readiness')}>
-          <span className={`dot ${dotClass}`} />
-          {t(READINESS_KEY[readiness.state])}
-        </span>
+        <button
+          type="button"
+          className={`mode-toggle ${mode === 'mock' ? 'is-mock' : 'is-real'}`}
+          data-testid="mode-toggle"
+          data-mode={mode}
+          onClick={() => onRequestMode(mode === 'mock' ? 'real' : 'mock')}
+          aria-label={mode === 'mock' ? t('mode.switchToReal') : t('mode.switchToMock')}
+          title={mode === 'mock' ? t('mode.switchToReal') : t('mode.switchToMock')}
+        >
+          <span className="dot" />
+          {mode === 'mock' ? t('mode.mock') : t('mode.real')}
+        </button>
+        {mode === 'mock' ? null : (
+          <span data-testid="readiness" className={`badge readiness-badge readiness-${readiness.state}`} title={t('header.readiness')}>
+            <span className={`dot ${dotClass}`} />
+            {t(READINESS_KEY[readiness.state])}
+          </span>
+        )}
         <button
           type="button"
           className="icon-btn"

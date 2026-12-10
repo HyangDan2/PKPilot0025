@@ -259,4 +259,31 @@ describe('agent graph', () => {
     expect((state.values as { iterations: number }).iterations).toBe(2);
     expect(String((state.values as { messages: BaseMessage[] }).messages.at(-1)?.content)).toContain('tool result');
   });
+
+  it('answers every tool call it drops at the iteration limit (valid history for the next turn)', async () => {
+    const steps: Step[] = Array.from({ length: 10 }, (_, index) => ({
+      toolCalls: [{ name: 'calculator', args: { expression: `${index}+1` }, id: `lim${index}` }],
+    }));
+    const { graph } = setup(steps, { maxIterations: 2 });
+    const thread = 'g-limit-history';
+    await drain(await graph.streamEvents({ messages: [new HumanMessage('loop')] } as never, { version: 'v2', ...configFor(thread) } as never));
+    const state = await graph.getState(configFor(thread));
+    const messages = (state.values as { messages: BaseMessage[] }).messages;
+    const answered = new Set(
+      messages.filter((message) => message.type === 'tool').map((message) => (message as { tool_call_id?: string }).tool_call_id),
+    );
+    for (const message of messages) {
+      for (const call of (message as { tool_calls?: Array<{ id: string }> }).tool_calls ?? []) {
+        expect(answered.has(call.id)).toBe(true);
+      }
+    }
+    const skipped = messages.filter((message) => message.type === 'tool' && String(message.content).includes('iteration_limit'));
+    expect(skipped.length).toBeGreaterThan(0);
+  });
+
+  it('hashes nested tool arguments stably so the loop guard cannot be bypassed by key order', async () => {
+    const { argsHash } = await import('../../src/agent/graph');
+    expect(argsHash('t', { a: 1, b: { c: 2, d: 3 } })).toBe(argsHash('t', { b: { d: 3, c: 2 }, a: 1 }));
+    expect(argsHash('t', { a: 1 })).not.toBe(argsHash('t', { a: 2 }));
+  });
 });

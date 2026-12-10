@@ -14,6 +14,7 @@ export function Onboarding({
   onUpdate,
   onProviderKey,
   onUseSample,
+  onStartDemo,
   onFinish,
 }: {
   open: boolean;
@@ -22,6 +23,7 @@ export function Onboarding({
   onUpdate: (values: Partial<AppSettings>) => void;
   onProviderKey: (providerId: string, key: string) => void;
   onUseSample: () => void;
+  onStartDemo: () => void;
   onFinish: () => void;
 }) {
   const { t } = useI18n();
@@ -89,11 +91,25 @@ export function Onboarding({
         <p className="onboarding-body">{body}</p>
 
         {step === 1 ? (
-          <ul className="onboarding-facts">
-            <li><Icon name="zap" size={14} /> {t('app.tagline')} — LangGraph.js 1.7.7</li>
-            <li><Icon name="lock" size={14} /> {t('settings.keyMemoryOnly')}</li>
-            <li><Icon name="database" size={14} /> {t('sidebar.storageNotice')}</li>
-          </ul>
+          <>
+            <ul className="onboarding-facts">
+              <li><Icon name="zap" size={14} /> {t('app.tagline')} — LangGraph.js 1.7.7</li>
+              <li><Icon name="lock" size={14} /> {t('settings.keyMemoryOnly')}</li>
+              <li><Icon name="database" size={14} /> {t('sidebar.storageNotice')}</li>
+            </ul>
+            <div className="onboarding-choice">
+              <h4>{t('mode.firstRunTitle')}</h4>
+              <p className="field-hint">{t('mode.firstRunBody')}</p>
+              <div className="onboarding-actions">
+                <button type="button" className="btn btn-primary" data-testid="onboarding-start-demo" onClick={onStartDemo}>
+                  <Icon name="sparkle" size={14} /> {t('mode.startDemo')}
+                </button>
+                <button type="button" className="btn" onClick={() => setStep(2)}>
+                  <Icon name="key" size={14} /> {t('mode.startReal')}
+                </button>
+              </div>
+            </div>
+          </>
         ) : null}
 
         {step === 2 ? (

@@ -1,0 +1,291 @@
+{
+  "generatedAt": "2026-12-10T01:01:47.398Z",
+  "status": "PASS",
+  "workOrder": "WO-BNA-02",
+  "summary": {
+    "runs": 18,
+    "runtimeMs": {
+      "n": 18,
+      "min": 765,
+      "p50": 2000,
+      "p95": 2730,
+      "max": 2750,
+      "mean": 1654.9
+    },
+    "simulatedDelayMs": {
+      "n": 18,
+      "min": 723,
+      "p50": 1940,
+      "p95": 2650,
+      "max": 2670,
+      "mean": 1598.5
+    },
+    "realRuntimeMs": {
+      "n": 18,
+      "min": 22,
+      "p50": 60,
+      "p95": 80,
+      "max": 90,
+      "mean": 56.4
+    },
+    "toolExecutionMs": {
+      "n": 45,
+      "min": 0,
+      "p50": 0,
+      "p95": 6,
+      "max": 16,
+      "mean": 1.4
+    },
+    "checkpointSaveMs": {
+      "n": 18,
+      "min": 1,
+      "p50": 2,
+      "p95": 7,
+      "max": 9,
+      "mean": 2.8
+    },
+    "heapMB": {
+      "n": 18,
+      "min": 14,
+      "p50": 14,
+      "p95": 14,
+      "max": 14,
+      "mean": 14
+    },
+    "success": "18/18"
+  },
+  "parity": {
+    "graphNodes": [
+      "__start__",
+      "agent",
+      "approval",
+      "tools",
+      "limit",
+      "__end__"
+    ],
+    "graphIdentifier": "buildAgentGraph() (single module, both modes)",
+    "stateChannels": [
+      "messages",
+      "iterations",
+      "toolTrace",
+      "approvals",
+      "pendingApprovals",
+      "status"
+    ],
+    "toolRegistry": [
+      "calculator",
+      "datetime",
+      "text_process",
+      "json_process",
+      "csv_analyze",
+      "workspace_list_files",
+      "workspace_read_file",
+      "workspace_write_file",
+      "workspace_search",
+      "http_request",
+      "create_chart"
+    ],
+    "checkpointer": "IndexedDbCheckpointSaver (BaseCheckpointSaver)",
+    "runtimeInspector": "AgentRuntime.streamEvents (same event stream)",
+    "providerSwap": "src/agent/modelFactory.ts — OpenAICompatibleChatModel | MockLLMAdapter",
+    "test": "tests/integration/mode-isolation.test.ts"
+  },
+  "rows": [
+    {
+      "scenario": "M01",
+      "wallMs": 1875,
+      "runtimeMs": 1480,
+      "simulatedDelayMs": 1440,
+      "realRuntimeMs": 40,
+      "toolMs": 0,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M01",
+      "wallMs": 1871,
+      "runtimeMs": 1470,
+      "simulatedDelayMs": 1430,
+      "realRuntimeMs": 40,
+      "toolMs": 0,
+      "checkpointSaveMs": 1,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M01",
+      "wallMs": 1922,
+      "runtimeMs": 1490,
+      "simulatedDelayMs": 1450,
+      "realRuntimeMs": 40,
+      "toolMs": 0,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M02",
+      "wallMs": 1363,
+      "runtimeMs": 809,
+      "simulatedDelayMs": 787,
+      "realRuntimeMs": 22,
+      "toolMs": 0,
+      "checkpointSaveMs": 1,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M02",
+      "wallMs": 1374,
+      "runtimeMs": 819,
+      "simulatedDelayMs": 780,
+      "realRuntimeMs": 39,
+      "toolMs": 0,
+      "checkpointSaveMs": 4,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M02",
+      "wallMs": 1363,
+      "runtimeMs": 806,
+      "simulatedDelayMs": 781,
+      "realRuntimeMs": 25,
+      "toolMs": 0,
+      "checkpointSaveMs": 1,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M03",
+      "wallMs": 2373,
+      "runtimeMs": 2110,
+      "simulatedDelayMs": 2040,
+      "realRuntimeMs": 70,
+      "toolMs": 1,
+      "checkpointSaveMs": 7,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M03",
+      "wallMs": 2430,
+      "runtimeMs": 2140,
+      "simulatedDelayMs": 2060,
+      "realRuntimeMs": 80,
+      "toolMs": 4,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M03",
+      "wallMs": 2370,
+      "runtimeMs": 2120,
+      "simulatedDelayMs": 2060,
+      "realRuntimeMs": 60,
+      "toolMs": 0,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M04",
+      "wallMs": 2392,
+      "runtimeMs": 2000,
+      "simulatedDelayMs": 1940,
+      "realRuntimeMs": 60,
+      "toolMs": 6,
+      "checkpointSaveMs": 7,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M04",
+      "wallMs": 2379,
+      "runtimeMs": 2020,
+      "simulatedDelayMs": 1940,
+      "realRuntimeMs": 80,
+      "toolMs": 17,
+      "checkpointSaveMs": 9,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M04",
+      "wallMs": 2430,
+      "runtimeMs": 2000,
+      "simulatedDelayMs": 1940,
+      "realRuntimeMs": 60,
+      "toolMs": 9,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M07",
+      "wallMs": 2883,
+      "runtimeMs": 2720,
+      "simulatedDelayMs": 2630,
+      "realRuntimeMs": 90,
+      "toolMs": 7,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M07",
+      "wallMs": 2939,
+      "runtimeMs": 2750,
+      "simulatedDelayMs": 2670,
+      "realRuntimeMs": 80,
+      "toolMs": 9,
+      "checkpointSaveMs": 1,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M07",
+      "wallMs": 2888,
+      "runtimeMs": 2730,
+      "simulatedDelayMs": 2650,
+      "realRuntimeMs": 80,
+      "toolMs": 10,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M12",
+      "wallMs": 879,
+      "runtimeMs": 765,
+      "simulatedDelayMs": 723,
+      "realRuntimeMs": 42,
+      "toolMs": 0,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M12",
+      "wallMs": 874,
+      "runtimeMs": 773,
+      "simulatedDelayMs": 726,
+      "realRuntimeMs": 47,
+      "toolMs": 0,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    },
+    {
+      "scenario": "M12",
+      "wallMs": 888,
+      "runtimeMs": 786,
+      "simulatedDelayMs": 726,
+      "realRuntimeMs": 60,
+      "toolMs": 0,
+      "checkpointSaveMs": 2,
+      "heapMB": 14
+    }
+  ],
+  "environment": {
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+    "build": "production (vite build) served as static files",
+    "viewport": "1440×900",
+    "scenarios": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M07",
+      "M12"
+    ],
+    "warmupRuns": 1,
+    "measuredRunsPerScenario": 3,
+    "streamingDelay": "simulated (excluded from realRuntimeMs)"
+  }
+}

@@ -598,3 +598,17 @@ body {
     padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom));
   }
 }
+
+/* Demo CTA -------------------------------------------------------------- */
+.btn-demo {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.btn-demo:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent);
+  color: var(--on-accent);
+}

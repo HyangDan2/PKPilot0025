@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-09T18:22:06.193Z",
-  "commit": "6583767",
+  "generatedAt": "2026-12-10T01:13:28.626Z",
+  "commit": "working-tree",
   "totals": {
-    "pass": 26,
+    "pass": 29,
     "fail": 0,
     "blocked": 3,
     "notRun": 0,
-    "total": 29
+    "total": 32
   },
   "areas": [
     {
@@ -82,6 +82,14 @@
       "notRun": 0
     },
     {
+      "id": "mock",
+      "name": "Mock",
+      "pass": 3,
+      "fail": 0,
+      "blocked": 0,
+      "notRun": 0
+    },
+    {
       "id": "browser",
       "name": "Browser",
       "pass": 1,
@@ -141,9 +149,9 @@
       "actual": "0 errors",
       "status": "PASS",
       "evidence": "docs/qa/static-analysis.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "STATIC-02",
@@ -155,9 +163,9 @@
       "actual": "0 errors, 0 warnings across 94 files",
       "status": "PASS",
       "evidence": "docs/qa/static-analysis.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "STATIC-03",
@@ -169,9 +177,9 @@
       "actual": "{\"info\":0,\"low\":0,\"moderate\":0,\"high\":0,\"critical\":0,\"total\":0}",
       "status": "PASS",
       "evidence": "docs/qa/static-analysis.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "STATIC-04",
@@ -183,9 +191,9 @@
       "actual": "built in 12302 ms",
       "status": "PASS",
       "evidence": "docs/qa/static-analysis.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "STATIC-05",
@@ -197,9 +205,9 @@
       "actual": "0 findings in dist, docs, public, src",
       "status": "PASS",
       "evidence": "docs/qa/static-analysis.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "STATIC-06",
@@ -211,9 +219,9 @@
       "actual": "no node: specifiers or async_hooks in 14 bundles (informational: [{\"file\":\"dist/assets/benchmark-Cd5okY8M.js\",\"signal\":\"process.env\",\"count\":6},{\"file\":\"dist/assets/benchmark-Cd5okY8M.js\",\"signal\":\"Buffer.from\",\"count\":6},{\"file\":\"dist/assets/langgraph-B4kP_NWS.js\",\"signal\":\"process.env\",\"count\":1},{\"file\":\"dist/assets/langgraph-B4kP_NWS.js\",\"signal\":\"Buffer.from\",\"count\":3}])",
       "status": "PASS",
       "evidence": "docs/qa/static-analysis.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "UNIT",
@@ -222,12 +230,12 @@
       "title": "Unit and integration tests",
       "method": "vitest run",
       "expected": "all pass",
-      "actual": "76/76 passed",
+      "actual": "101/101 passed",
       "status": "PASS",
       "evidence": "docs/qa/vitest-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "E2E",
@@ -239,9 +247,9 @@
       "actual": "37 expected, 0 unexpected, 2 skipped",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "BNA-01",
@@ -253,9 +261,9 @@
       "actual": "15/15 checks passed in chromium, firefox, webkit",
       "status": "PASS",
       "evidence": "docs/qa/bna-01-browser-compatibility.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "BNA-02",
@@ -267,9 +275,9 @@
       "actual": "18 scenarios + 8 graph tests",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "BNA-03",
@@ -281,9 +289,9 @@
       "actual": "15 provider tests",
       "status": "PASS",
       "evidence": "docs/qa/vitest-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "BNA-04",
@@ -292,12 +300,12 @@
       "title": "11 tools, schemas, permission policy, no eval",
       "method": "unit tools tests",
       "expected": "11 tools with in/out schemas",
-      "actual": "11 tools, 76 total tests",
+      "actual": "11 tools, 101 total tests",
       "status": "PASS",
       "evidence": "docs/qa/vitest-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "BNA-05",
@@ -309,9 +317,9 @@
       "actual": "checkpointer 6 tests, storage 13 tests",
       "status": "PASS",
       "evidence": "docs/qa/vitest-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "BNA-06",
@@ -323,9 +331,9 @@
       "actual": "38 baselines stable",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "BNA-07",
@@ -337,9 +345,51 @@
       "actual": "5 security checks + 8 unit tests",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-08",
+      "requirementId": "BNA-08",
+      "area": "mock",
+      "title": "Mock Mode: 12 scenarios on the real runtime, no provider",
+      "method": "E2E M01–M12 in the production build + network guard",
+      "expected": "12/12 scenarios pass with 0 external LLM/HTTP requests",
+      "actual": "16/16 checks pass (12 scenarios + 4 mode UI checks)",
+      "status": "PASS",
+      "evidence": "docs/qa/mock-scenarios.json",
+      "date": "2026-12-10",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-09",
+      "requirementId": "BNA-09",
+      "area": "mock",
+      "title": "Execution parity and mode isolation",
+      "method": "integration: same graph/state/tools/checkpointer, demo reset, credential isolation",
+      "expected": "identical runtime; no cross-mode data; no key read",
+      "actual": "tests/integration/mode-isolation.test.ts + mock-mode.test.ts",
+      "status": "PASS",
+      "evidence": "docs/qa/vitest-results.json",
+      "date": "2026-12-10",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
+    },
+    {
+      "id": "BNA-10",
+      "requirementId": "BNA-10",
+      "area": "mock",
+      "title": "Mock Mode benchmark (runtime, not intelligence)",
+      "method": "warm-up + 3 measured runs × 6 scenarios in the production build",
+      "expected": "record raw numbers separately from LLM score",
+      "actual": "18/18 runs · P50 runtime 2000 ms · P50 real 60 ms",
+      "status": "PASS",
+      "evidence": "docs/qa/mock-mode.json",
+      "date": "2026-12-10",
+      "environment": "Chromium 158 headless · local production build",
+      "commit": "working-tree"
     },
     {
       "id": "QA-01",
@@ -351,9 +401,9 @@
       "actual": "7 pass / 0 fail",
       "status": "PASS",
       "evidence": "docs/qa/static-analysis.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "QA-04",
@@ -365,9 +415,9 @@
       "actual": "Chromium 158 PASS on 1440×900 and 390×844",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "QA-04-FIREFOX",
@@ -379,9 +429,9 @@
       "actual": "BLOCKED: XPCOMGlueLoad libmozgtk.so (no GTK host libraries)",
       "status": "BLOCKED",
       "evidence": "docs/qa/browser-matrix.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "QA-04-WEBKIT",
@@ -393,9 +443,9 @@
       "actual": "BLOCKED: WebKit revision for Playwright 1.56 missing; newPage closes",
       "status": "BLOCKED",
       "evidence": "docs/qa/browser-matrix.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "QA-05",
@@ -407,9 +457,9 @@
       "actual": "3/3 tasks PASS (calculator, datetime, workspace write/read)",
       "status": "PASS",
       "evidence": "docs/qa/real-llm.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "QA-06",
@@ -421,9 +471,9 @@
       "actual": "30/30 pass, P50 158 ms",
       "status": "PASS",
       "evidence": "docs/benchmarks/benchmark_browser.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "QA-07",
@@ -435,9 +485,9 @@
       "actual": "Local production routes 200/404 correct; remote deployment pending repository creation",
       "status": "BLOCKED",
       "evidence": "docs/qa/local-smoke.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "A11Y-01",
@@ -449,9 +499,9 @@
       "actual": "6/6 pages pass",
       "status": "PASS",
       "evidence": "docs/qa/a11y-application.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "SEC-UI-01",
@@ -463,9 +513,9 @@
       "actual": "PASS",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "SEC-UI-02",
@@ -477,9 +527,9 @@
       "actual": "PASS",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "SEC-UI-03",
@@ -491,9 +541,9 @@
       "actual": "PASS",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "REL-UI-01",
@@ -505,9 +555,9 @@
       "actual": "PASS",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "REL-UI-02",
@@ -519,9 +569,9 @@
       "actual": "PASS",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     },
     {
       "id": "PWA-01",
@@ -533,9 +583,9 @@
       "actual": "PASS",
       "status": "PASS",
       "evidence": "docs/qa/playwright-results.json",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
-      "commit": "6583767"
+      "commit": "working-tree"
     }
   ],
   "scenarios": [
@@ -679,6 +729,114 @@
       "evidence": "",
       "browser": "chromium",
       "note": "HyangDan2/PKPilot0025 does not exist yet; deployment is a pending remote action."
+    },
+    {
+      "id": "M01",
+      "name": "Basic conversation (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 2804,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M02",
+      "name": "Single tool call (calculator) (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 1842,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M03",
+      "name": "CSV analysis (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 2977,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M04",
+      "name": "Chart from CSV data (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 3582,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M05",
+      "name": "JSON processing (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 2646,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M06",
+      "name": "Document summary to file (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 3652,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M07",
+      "name": "Multi-step workspace chain (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 4089,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M08",
+      "name": "Approval gate (overwrite) (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 3117,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M09",
+      "name": "External HTTP blocked (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 1738,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M10",
+      "name": "Checkpoint and resume (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 5536,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M11",
+      "name": "Cancellation (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 1021,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
+    },
+    {
+      "id": "M12",
+      "name": "Iteration limit (Mock Mode)",
+      "status": "PASS",
+      "evidence": "docs/qa/playwright-mock.json",
+      "browser": "chromium",
+      "durationMs": 1570,
+      "note": "Simulated model, real graph and tools; no provider key and no external request."
     }
   ],
   "browsers": [
@@ -1095,6 +1253,257 @@
       "evidence": "docs/qa/a11y-qa-dashboard.json"
     }
   ],
+  "mock": {
+    "scorecard": {
+      "real": {
+        "unit": 101,
+        "integrationE2E": "S01–S19 Chromium E2E PASS",
+        "realLlm": "3/3 live tool tasks PASS",
+        "provider": "OpenAI-compatible endpoint required"
+      },
+      "mock": {
+        "unitIntegration": "23 Mock/parity/isolation tests PASS",
+        "e2eScenarios": "16/16 checks PASS (M01–M12 + 4 UI)",
+        "externalRequests": 0,
+        "providerKeyReads": 0,
+        "intelligenceScore": "N/A — the model is simulated and is not scored for intelligence"
+      }
+    },
+    "scenarios": [
+      {
+        "id": "BNA08-CTA",
+        "name": "Landing demo CTA routes to ?mode=mock",
+        "status": "PASS",
+        "durationMs": 947,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "landing page demo CTA routes to /app/?mode=mock"
+      },
+      {
+        "id": "BNA08-RESET",
+        "name": "Demo workspace reset isolation",
+        "status": "PASS",
+        "durationMs": 3813,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "reset demo workspace re-seeds it without touching data outside the demo"
+      },
+      {
+        "id": "BNA08-SWITCH",
+        "name": "In-flight mode switch guard",
+        "status": "PASS",
+        "durationMs": 1531,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "mode switch during a run asks first and cancels on confirm"
+      },
+      {
+        "id": "BNA08-UI",
+        "name": "Mode boot, banner, demo workspace, no API key",
+        "status": "PASS",
+        "durationMs": 1084,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "boots from ?mode=mock with the banner, demo workspace and simulated model"
+      },
+      {
+        "id": "M01",
+        "name": "Basic conversation",
+        "status": "PASS",
+        "durationMs": 2804,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M01 · basic conversation, zero tool calls, simulated tokens"
+      },
+      {
+        "id": "M02",
+        "name": "Single tool call (calculator)",
+        "status": "PASS",
+        "durationMs": 1842,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M02 · calculator runs for real and the answer quotes it"
+      },
+      {
+        "id": "M03",
+        "name": "CSV analysis",
+        "status": "PASS",
+        "durationMs": 2977,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M03 · CSV analysis executes csv_analyze on the demo file"
+      },
+      {
+        "id": "M04",
+        "name": "Chart from CSV data",
+        "status": "PASS",
+        "durationMs": 3582,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M04 · chart artifact is rendered and saved in the workspace"
+      },
+      {
+        "id": "M05",
+        "name": "JSON processing",
+        "status": "PASS",
+        "durationMs": 2646,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M05 · JSON processing reads the config file"
+      },
+      {
+        "id": "M06",
+        "name": "Document summary to file",
+        "status": "PASS",
+        "durationMs": 3652,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M06 · document summary is written to the workspace"
+      },
+      {
+        "id": "M07",
+        "name": "Multi-step workspace chain",
+        "status": "PASS",
+        "durationMs": 4089,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M07 · read → write → search chain runs three real tools"
+      },
+      {
+        "id": "M08",
+        "name": "Approval gate (overwrite)",
+        "status": "PASS",
+        "durationMs": 3117,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M08 · approval gate pauses, then the approved overwrite runs"
+      },
+      {
+        "id": "M09",
+        "name": "External HTTP blocked",
+        "status": "PASS",
+        "durationMs": 1738,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M09 · external HTTP is blocked with no network request"
+      },
+      {
+        "id": "M10",
+        "name": "Checkpoint and resume",
+        "status": "PASS",
+        "durationMs": 5536,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M10 · checkpoints are written to IndexedDB"
+      },
+      {
+        "id": "M11",
+        "name": "Cancellation",
+        "status": "PASS",
+        "durationMs": 1021,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M11 · Stop cancels the run"
+      },
+      {
+        "id": "M12",
+        "name": "Iteration limit",
+        "status": "PASS",
+        "durationMs": 1570,
+        "evidence": "docs/qa/playwright-mock.json",
+        "test": "M12 · iteration limit stops the run and reports it"
+      }
+    ],
+    "benchmark": {
+      "runs": 18,
+      "runtimeMs": {
+        "n": 18,
+        "min": 765,
+        "p50": 2000,
+        "p95": 2730,
+        "max": 2750,
+        "mean": 1654.9
+      },
+      "simulatedDelayMs": {
+        "n": 18,
+        "min": 723,
+        "p50": 1940,
+        "p95": 2650,
+        "max": 2670,
+        "mean": 1598.5
+      },
+      "realRuntimeMs": {
+        "n": 18,
+        "min": 22,
+        "p50": 60,
+        "p95": 80,
+        "max": 90,
+        "mean": 56.4
+      },
+      "toolExecutionMs": {
+        "n": 45,
+        "min": 0,
+        "p50": 0,
+        "p95": 6,
+        "max": 16,
+        "mean": 1.4
+      },
+      "checkpointSaveMs": {
+        "n": 18,
+        "min": 1,
+        "p50": 2,
+        "p95": 7,
+        "max": 9,
+        "mean": 2.8
+      },
+      "heapMB": {
+        "n": 18,
+        "min": 14,
+        "p50": 14,
+        "p95": 14,
+        "max": 14,
+        "mean": 14
+      },
+      "success": "18/18"
+    },
+    "parity": {
+      "graphNodes": [
+        "__start__",
+        "agent",
+        "approval",
+        "tools",
+        "limit",
+        "__end__"
+      ],
+      "graphIdentifier": "buildAgentGraph() (single module, both modes)",
+      "stateChannels": [
+        "messages",
+        "iterations",
+        "toolTrace",
+        "approvals",
+        "pendingApprovals",
+        "status"
+      ],
+      "toolRegistry": [
+        "calculator",
+        "datetime",
+        "text_process",
+        "json_process",
+        "csv_analyze",
+        "workspace_list_files",
+        "workspace_read_file",
+        "workspace_write_file",
+        "workspace_search",
+        "http_request",
+        "create_chart"
+      ],
+      "checkpointer": "IndexedDbCheckpointSaver (BaseCheckpointSaver)",
+      "runtimeInspector": "AgentRuntime.streamEvents (same event stream)",
+      "providerSwap": "src/agent/modelFactory.ts — OpenAICompatibleChatModel | MockLLMAdapter",
+      "test": "tests/integration/mode-isolation.test.ts"
+    },
+    "environment": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+      "build": "production (vite build) served as static files",
+      "viewport": "1440×900",
+      "scenarios": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M07",
+        "M12"
+      ],
+      "warmupRuns": 1,
+      "measuredRunsPerScenario": 3,
+      "streamingDelay": "simulated (excluded from realRuntimeMs)"
+    }
+  },
   "security": [
     {
       "id": "STATIC-05",

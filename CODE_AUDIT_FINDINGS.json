@@ -1,0 +1,414 @@
+{
+  "workOrder": "WO-BNA-02",
+  "product": "Rúna (PKPilot0025)",
+  "repository": "HyangDan2/PKPilot0025",
+  "branch": "beta",
+  "baselineCommit": "abfa7d41669f63bc1be66c940248036a180b658c",
+  "auditDate": "2026-12-10",
+  "method": "Read of every first-party source file under src/, tests/, scripts/ and .github/, plus baseline gates (tsc, vitest, eslint, vite build, Playwright). Every finding cites a file and the symbol or line where the behaviour is observable.",
+  "gateBaseline": {
+    "typecheck": "PASS",
+    "unitIntegration": "76/76 PASS (8 files)",
+    "lint": "PASS",
+    "build": "PASS",
+    "e2eChromium": "30/30 PASS before changes",
+    "interpretation": "A green baseline did not mean the new WO requirements were met; most P0/P1 findings below are missing capability or latent defects, not failing tests."
+  },
+  "summary": {
+    "total": 26,
+    "P0": 3,
+    "P1": 11,
+    "P2": 7,
+    "P3": 5,
+    "fixed": 22,
+    "open": 4
+  },
+  "areas": [
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "observations": [
+        "One LangGraph StateGraph (src/agent/graph.ts buildAgentGraph) with agent → [approval] → tools → agent and a limit node; the same module is used by every entry point.",
+        "The provider boundary existed only implicitly: src/app/useAgentRuntime.ts constructed OpenAICompatibleChatModel inline, so there was nowhere to put a second provider without branching inside the hook.",
+        "No execution-mode concept anywhere in src/ (no type, no settings field, no URL parameter)."
+      ]
+    },
+    {
+      "id": "functional",
+      "name": "Functional",
+      "observations": [
+        "Tool execution, approval, loop-abuse guard, iteration cap, cancellation and checkpointing are all real and tested.",
+        "Two latent defects in the iteration-limit path (AUD-005, AUD-006) and one in run finalisation (AUD-007).",
+        "The workspace/session/checkpoint namespaces had no demo concept; a demo would have shared the user's real records."
+      ]
+    },
+    {
+      "id": "uiux",
+      "name": "UI/UX",
+      "observations": [
+        "Header exposes readiness but no execution mode; the composer requires a provider key before a run can start (src/app/App.tsx handleSend).",
+        "Landing had exactly one application CTA and a secondary CTA to the docs; no keyless path.",
+        "Onboarding step 1 offered provider setup and samples only.",
+        "Inspector shows tokens/latency but nothing that distinguishes a simulated run from a real one."
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "observations": [
+        "API keys are held in a module-level Map (src/app/settings.ts) and never serialised; redaction is applied to traces and errors.",
+        "http_request enforces private-host blocking, mixed-content blocking, manual redirects and approval (src/tools/http.ts).",
+        "There was no switch that guarantees a mode cannot leave the browser; the only guard was the approval dialog."
+      ]
+    },
+    {
+      "id": "deployment",
+      "name": "Deployment",
+      "observations": [
+        "vite.config.ts base is /PKPilot0025/; the build rewrites absolute asset paths correctly (verified in dist/app/index.html).",
+        "The GitHub repository is now created and reachable (PUBLIC, empty at audit time), so the WO-BNA-01 release blocker no longer applies.",
+        ".github/workflows/pages.yml deploys on push to beta or main; it runs typecheck + tests + build but not the Playwright E2E suite."
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "AUD-001",
+      "severity": "P0",
+      "area": "architecture",
+      "title": "Mock Mode did not exist in any layer",
+      "file": "src/app/useAgentRuntime.ts",
+      "evidence": "The hook always constructed OpenAICompatibleChatModel (lines 62-68) and App.handleSend returned early without a provider key; there was no mode type, setting or URL parameter.",
+      "rootCause": "The runtime was written for a single provider and the mode concept was never modelled.",
+      "impact": "WO-BNA-02's core requirement — a keyless demo on the real runtime — was impossible.",
+      "proposedFix": "Introduce ExecutionMode (real|mock), a provider boundary (src/agent/modelFactory.ts) and a simulated adapter (src/agent/mockModel.ts); wire mode through settings, URL and runtime.",
+      "regressionTest": "tests/integration/mock-mode.test.ts, tests/integration/mode-isolation.test.ts, tests/e2e/mock-mode.spec.ts",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-002",
+      "severity": "P0",
+      "area": "functional",
+      "title": "No M01–M12 scenario library",
+      "file": "src/agent/mock/MOCK_SCENARIO_LIBRARY.json",
+      "evidence": "No scenario data existed. scripts/mock-provider.mjs is a test fixture selected by [[Sxx]] markers and is not a product surface.",
+      "rootCause": "Demo behaviour was never specified beyond the fixture.",
+      "impact": "A demo without a defined scenario set would either fake results or fail unpredictably.",
+      "proposedFix": "Add a versioned JSON library with 12 scenarios (trigger keywords, steps, sample prompts in EN/KO/JA) and a resolver that never fabricates an answer for an unsupported prompt.",
+      "regressionTest": "tests/integration/mock-mode.test.ts (library, resolution, per-scenario execution)",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-003",
+      "severity": "P0",
+      "area": "functional",
+      "title": "No demo workspace isolation, reset or export",
+      "file": "src/storage/workspaceStore.ts",
+      "evidence": "createWorkspace() and createSession() always generated random ids; listWorkspaces() returned every workspace; there was no demo prefix, seed or reset path.",
+      "rootCause": "Workspace identity was not designed for a sandbox.",
+      "impact": "A demo would have written into, and Reset would have deleted, the user's real workspace and checkpoints.",
+      "proposedFix": "Add id-prefixed demo workspace/session/thread (demo_, demo_thread_), seed datasets, Reset that deletes only prefixed records, and ZIP export.",
+      "regressionTest": "tests/integration/mode-isolation.test.ts (demo reset leaves the real workspace intact), mock-mode.spec.ts (reset re-seeds)",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-004",
+      "severity": "P1",
+      "area": "uiux",
+      "title": "Inspector could not distinguish simulated runs or token counts",
+      "file": "src/app/Inspector.tsx",
+      "evidence": "The metrics grid showed tokens/latency only; RuntimeSnapshot had no mode or mock field (src/runtime/controller.ts).",
+      "rootCause": "Telemetry assumed one provider.",
+      "impact": "A demo would have looked identical to a real run, including token usage it never measured.",
+      "proposedFix": "Add mode and mock telemetry to the snapshot, show SIMULATED tokens, and separate artificial streaming delay from real runtime time.",
+      "regressionTest": "tests/e2e/mock-mode.spec.ts (M01 asserts SIMULATED; benchmark reads both metrics)",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-005",
+      "severity": "P1",
+      "area": "functional",
+      "title": "Iteration-limit node left tool_calls unanswered, poisoning the next request",
+      "file": "src/agent/graph.ts",
+      "evidence": "limitNode returned only an AIMessage(limitMessage) (old lines 302-306). routeAfterAgent can route to 'limit' while the last AIMessage still carries tool_calls, so the transcript ended with assistant(tool_calls) and no tool messages.",
+      "rootCause": "The limit path treated the run as finished text-only.",
+      "impact": "Any OpenAI-compatible provider rejects the next request (400: tool_call_id without a response), so one limit hit broke the rest of the session.",
+      "proposedFix": "Emit one error ToolMessage per skipped call before the limit message.",
+      "regressionTest": "tests/integration/graph.test.ts 'answers every tool call it drops at the iteration limit'",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-006",
+      "severity": "P1",
+      "area": "functional",
+      "title": "Iteration counter was cumulative, so a session that hit the limit could never use tools again",
+      "file": "src/runtime/controller.ts",
+      "evidence": "send() called run() without resetting state.iterations; routeAfterAgent compares iterations >= maxIterations on every later turn.",
+      "rootCause": "The counter was stored in the checkpointed state and never scoped to a turn.",
+      "impact": "After a max_iterations run, every subsequent message was immediately routed to the limit node (reproduced in a browser probe before the fix).",
+      "proposedFix": "Reset iterations with graph.updateState() at the start of every new turn (send and regenerate).",
+      "regressionTest": "tests/integration/mock-mode.test.ts 'a turn after the iteration limit still runs tools'",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-007",
+      "severity": "P1",
+      "area": "functional",
+      "title": "A run stopped at the limit node was reported as 'completed'",
+      "file": "src/runtime/controller.ts",
+      "evidence": "After streaming, run() set status='completed' unless pendingApprovals existed; the graph state's status ('max_iterations') was never read.",
+      "rootCause": "Terminal status was derived from the runtime, not from the graph state.",
+      "impact": "The UI and session list claimed success for a run that stopped early; E2E caught it.",
+      "proposedFix": "Read values.status after the stream and map max_iterations to the runtime status plus an error event.",
+      "regressionTest": "tests/e2e/mock-mode.spec.ts M12 (state view shows max_iterations)",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-008",
+      "severity": "P1",
+      "area": "functional",
+      "title": "In-flight run not cancelled when the runtime was replaced",
+      "file": "src/app/useAgentRuntime.ts",
+      "evidence": "The effect cleanup only set runtimeRef.current = null; it never aborted the graph (old lines 124-127).",
+      "rootCause": "Unmount/replacement was treated as a view concern.",
+      "impact": "Switching workspace, session or mode mid-run left the old graph writing checkpoints and files in the background.",
+      "proposedFix": "Add AgentRuntime.dispose() (cancel if running) and call it in the effect cleanup; block mode switches during a run until the user confirms cancellation.",
+      "regressionTest": "tests/e2e/mock-mode.spec.ts 'mode switch during a run asks first and cancels on confirm'",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-009",
+      "severity": "P1",
+      "area": "security",
+      "title": "No mode-level network switch: external HTTP was only guarded by approval",
+      "file": "src/tools/http.ts",
+      "evidence": "approvalReason() gated the call, but execute() itself had no flag that could forbid egress; ToolContext had no such field.",
+      "rootCause": "Network policy lived at the approval layer only.",
+      "impact": "A demo could have sent real requests if a call were approved (or if the approval path changed).",
+      "proposedFix": "Add ToolContext.externalNetworkAllowed; Mock Mode sets it false; approvalReason returns null and execute throws permission_denied before any fetch.",
+      "regressionTest": "tests/integration/mock-mode.test.ts M09 (fetch spy never called); mock-mode.spec.ts M09 (network guard empty)",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-010",
+      "severity": "P1",
+      "area": "uiux",
+      "title": "Landing page had no keyless demo entry",
+      "file": "src/landing/Landing.tsx",
+      "evidence": "Header CTA was 'Launch application' only; hero CTAs were 'Launch application' and 'Read the documentation'.",
+      "rootCause": "The landing page predated the demo requirement.",
+      "impact": "The demo was unreachable from the published entry point.",
+      "proposedFix": "Add 'Try Demo — No API Key Required' (header + hero) linking to {BASE}app/?mode=mock.",
+      "regressionTest": "tests/e2e/mock-mode.spec.ts 'landing page demo CTA routes to /app/?mode=mock'",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-011",
+      "severity": "P1",
+      "area": "uiux",
+      "title": "First-run onboarding had no demo choice",
+      "file": "src/app/Onboarding.tsx",
+      "evidence": "Step 1 showed three facts and a Next button; step 2 was provider settings.",
+      "rootCause": "Onboarding assumed a provider.",
+      "impact": "A visitor without an API key had no first-run path.",
+      "proposedFix": "Add the first-run choice (Connect AI Provider / Try Demo Without API Key) with data-testid onboarding-start-demo.",
+      "regressionTest": "covered by mock boot + manual review; onboarding is exercised by existing E2E",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-012",
+      "severity": "P1",
+      "area": "uiux",
+      "title": "Composer and welcome state assumed a provider",
+      "file": "src/app/Chat.tsx",
+      "evidence": "Welcome text always said 'Connect an OpenAI-compatible provider…'; composer showed 'no provider' when hasProvider was false.",
+      "rootCause": "Same single-provider assumption.",
+      "impact": "Mock Mode displayed a contradictory instruction and a misleading status.",
+      "proposedFix": "Mode-aware welcome copy and a 'Mock Mode · SIMULATED' composer status.",
+      "regressionTest": "tests/e2e/mock-mode.spec.ts (composer-mode text)",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-013",
+      "severity": "P1",
+      "area": "functional",
+      "title": "Mode switch during a run was unguarded",
+      "file": "src/app/App.tsx",
+      "evidence": "No mode state existed, therefore no switch path or guard.",
+      "rootCause": "Missing feature (AUD-001) plus no in-flight policy.",
+      "impact": "A switch would have orphaned a running graph.",
+      "proposedFix": "requestMode() opens a confirm dialog while running; confirm cancels and waits for the run to stop before switching; sidebar/settings stay modal.",
+      "regressionTest": "tests/e2e/mock-mode.spec.ts 'mode switch during a run asks first and cancels on confirm'",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-014",
+      "severity": "P1",
+      "area": "architecture",
+      "title": "No provider adapter boundary, so credential handling could not be isolated per mode",
+      "file": "src/app/useAgentRuntime.ts",
+      "evidence": "OpenAICompatibleChatModel was constructed inline with getApiKey bound to the active provider.",
+      "rootCause": "Single-provider design.",
+      "impact": "A mock path added inline would have had access to the key reader.",
+      "proposedFix": "createChatModel({mode}) factory: the mock branch receives only locale/timing callbacks, never the provider profile or key reader.",
+      "regressionTest": "tests/integration/mode-isolation.test.ts 'builds the mock adapter without any provider input'",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-015",
+      "severity": "P2",
+      "area": "security",
+      "title": "Loop-abuse guard could be bypassed by reordering nested argument keys",
+      "file": "src/agent/graph.ts",
+      "evidence": "argsHash used JSON.stringify(args, Object.keys(args).sort()), which sorts only top-level keys.",
+      "rootCause": "Shallow canonicalisation.",
+      "impact": "An identical call with a reordered nested object was treated as new, defeating the three-repeat refusal.",
+      "proposedFix": "Recursive stable stringify.",
+      "regressionTest": "tests/integration/graph.test.ts 'hashes nested tool arguments stably'",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-016",
+      "severity": "P2",
+      "area": "uiux",
+      "title": "Mock bar actions were clipped on mobile and could sit under the inspector",
+      "file": "src/styles/app.css",
+      "evidence": "main-area is a row flex container; the bar was added as a sibling of the chat panel and its action row did not wrap.",
+      "rootCause": "Layout assumption not checked at narrow widths.",
+      "impact": "Reset/Export were unreachable on a 390 px viewport (seen in the first evidence capture).",
+      "proposedFix": "Wrap the bar and chat in a column container; stack and wrap the bar on <=900 px.",
+      "regressionTest": "visual matrix 390x844/320x568 baselines; evidence bna02-11-mobile-mock.png",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-017",
+      "severity": "P2",
+      "area": "uiux",
+      "title": "Landing brand lockup rendered Rúna and HD²LAB overlapping",
+      "file": "src/styles/landing.css",
+      "evidence": "The landing entry imports tokens/base/landing only; .runa-logo-text's column layout lived in app.css, so the hero lockup fell back to inline text.",
+      "rootCause": "Shared component styles scoped to the wrong entry point.",
+      "impact": "The hero wordmark was visually broken on the published landing page.",
+      "proposedFix": "Move the brand lockup rules into base.css (shared) and keep app.css as-is.",
+      "regressionTest": "landing visual baseline (landing-desktop.png / landing-mobile.png)",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-018",
+      "severity": "P2",
+      "area": "uiux",
+      "title": "Performance dashboard drew a synthetic latency trend",
+      "file": "src/dashboard/Dashboard.tsx",
+      "evidence": "renderPerformance generated 12 points as p50 × (0.8 + (index*7)%9/20) — a fabricated series with no measured samples behind it.",
+      "rootCause": "A chart was needed and no sample series existed.",
+      "impact": "It presented invented numbers as measured performance, contradicting the project's own rule that nothing is estimated.",
+      "proposedFix": "Remove the derived chart; state that P50/P95 are the measured values and no per-run series is published.",
+      "regressionTest": "dashboard review + typecheck",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-019",
+      "severity": "P3",
+      "area": "uiux",
+      "title": "Toast timers restart on every change so a stack can persist",
+      "file": "src/app/Toasts.tsx",
+      "evidence": "useEffect depends on [toasts, onDismiss] and re-creates all timers each time a toast is added.",
+      "rootCause": "Effect keyed on the whole array.",
+      "impact": "Repeated actions (e.g. Reset) can leave several toasts visible longer than 4 s.",
+      "proposedFix": "Key timers per toast id (or store created-at) so existing timers are not reset.",
+      "regressionTest": "none yet",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-020",
+      "severity": "P3",
+      "area": "uiux",
+      "title": "Tool trace in the inspector is session-cumulative",
+      "file": "src/runtime/controller.ts",
+      "evidence": "stateTraceMerge merges the graph's toolTrace across turns; the Tools tab therefore lists earlier runs of the same session.",
+      "rootCause": "The trace belongs to the checkpointed state, not to one run.",
+      "impact": "Per-run tool counts can be misread; the benchmark sums all tool times in the session (documented).",
+      "proposedFix": "Optionally show a run boundary in the Tools tab; do not delete session history.",
+      "regressionTest": "none yet",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-021",
+      "severity": "P3",
+      "area": "uiux",
+      "title": "No demo-specific welcome copy",
+      "file": "src/app/Chat.tsx",
+      "evidence": "Welcome title/body came from chat.welcomeTitle/Body regardless of mode.",
+      "rootCause": "Missing mode copy.",
+      "impact": "The demo opened with a provider instruction.",
+      "proposedFix": "mode.demoWelcomeTitle/Body in EN/KO/JA.",
+      "regressionTest": "tests/e2e/mock-mode.spec.ts boot screenshot/copy",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-022",
+      "severity": "P3",
+      "area": "deployment",
+      "title": "User-facing docs described provider-only operation",
+      "file": "USER_GUIDE.md",
+      "evidence": "The guide's first run requires a provider; no demo path is mentioned.",
+      "rootCause": "Docs predated the demo.",
+      "impact": "A visitor could not discover the keyless path from the documentation.",
+      "proposedFix": "Add a Mock Mode / demo section to USER_GUIDE.md, docs/09-user-manual.md, README and the release notes.",
+      "regressionTest": "docs site build",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-023",
+      "severity": "P3",
+      "area": "functional",
+      "title": "Exported trace did not state the execution mode",
+      "file": "src/runtime/controller.ts",
+      "evidence": "buildTraceExport emitted product/version/thread/metrics but no mode.",
+      "rootCause": "Single-mode assumption.",
+      "impact": "An exported trace could not prove whether a simulated model or a provider produced the answer.",
+      "proposedFix": "Add executionMode and a mock block with a 'simulated' note.",
+      "regressionTest": "export path exercised by the existing trace E2E",
+      "status": "FIXED"
+    },
+    {
+      "id": "AUD-024",
+      "severity": "P3",
+      "area": "architecture",
+      "title": "LangChain's official fake models are unsuitable as the demo provider",
+      "file": "node_modules/@langchain/core/dist/utils/testing/chat_models.d.ts",
+      "evidence": "FakeStreamingChatModel/FakeListChatModel replay a fixed list of responses (and fake by character); they cannot resolve a scenario from the conversation or derive tool arguments from earlier tool results, and they are test utilities under utils/testing.",
+      "rootCause": "The official fakes are designed for unit tests.",
+      "impact": "Using them would have required a mock-only orchestration layer or shipping test code in the app bundle.",
+      "proposedFix": "Implement a minimal MockLLMAdapter that returns AIMessage/AIMessageChunk with tool_calls and streams tokens; it sits exactly where OpenAICompatibleChatModel sits.",
+      "regressionTest": "tests/integration/mock-mode.test.ts (12 scenarios), mode-isolation.test.ts",
+      "status": "DECIDED"
+    },
+    {
+      "id": "AUD-025",
+      "severity": "P2",
+      "area": "deployment",
+      "title": "Pages workflow deploys from beta as well as main",
+      "file": ".github/workflows/pages.yml",
+      "evidence": "on.push.branches: [beta, main].",
+      "rootCause": "Convenience during the beta phase.",
+      "impact": "A push to beta publishes to the same GitHub Pages site before the main merge.",
+      "proposedFix": "Keep beta deploys during WO-BNA-02 verification; after the main merge, restrict to main (documented in the release report).",
+      "regressionTest": "n/a",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-026",
+      "severity": "P3",
+      "area": "deployment",
+      "title": "CI does not run the browser E2E suites",
+      "file": ".github/workflows/pages.yml",
+      "evidence": "The workflow runs typecheck, npm test and build only.",
+      "rootCause": "The runner has no Playwright browsers installed.",
+      "impact": "Mock Mode E2E evidence is produced locally, not by CI, so a regression could ship.",
+      "proposedFix": "Add `npx playwright install --with-deps chromium` and a mock-mode E2E step when CI budget allows.",
+      "regressionTest": "n/a",
+      "status": "OPEN"
+    }
+  ]
+}

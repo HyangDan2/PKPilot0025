@@ -17,6 +17,26 @@ On first launch the six-step onboarding explains what runs where:
 
 You can skip onboarding and reopen it from **Settings → General → Restart**.
 
+## 1a. Try the demo without an API key
+
+Press **Try Demo — No API Key Required** on the landing page (or open
+`/PKPilot0025/app/?mode=mock`). Mock Mode runs the same LangGraph graph, the same
+eleven tools, the same IndexedDB workspace and the same checkpointer, but the
+language model is simulated:
+
+- a permanent banner reads **MOCK MODE — Simulated model, real runtime.**;
+- the scenario bar offers twelve scenarios (M01–M12). Pick one, press
+  **Use sample prompt**, then **Send**;
+- **Reset demo workspace** deletes only demo files, sessions and checkpoints;
+- **Export demo result** downloads the demo workspace as a ZIP;
+- the inspector marks token usage **SIMULATED** and separates *simulated delay*
+  from *real runtime time*;
+- no API key is read and no request leaves the browser.
+
+Switch back with the **Mock Mode / Real Mode** chip in the header. Switching
+during a run asks first and cancels the run; completed checkpoints are kept. Your
+provider profile and key are never touched by the switch.
+
 ## 2. Connect a provider
 
 **Settings → AI Provider**:

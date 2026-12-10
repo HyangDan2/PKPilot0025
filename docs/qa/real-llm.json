@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T17:36:35.868Z",
+  "generatedAt": "2026-12-10T00:58:04.508Z",
   "provider": {
     "baseUrl": "https://text.pollinations.ai/openai",
     "model": "openai",
@@ -10,26 +10,34 @@
   "tasks": [
     {
       "id": "REAL-01",
+      "prompt": "Use the calculator tool to compute (1280 * 1.15) + sqrt(144). Then report the exact result.",
       "status": "PASS",
-      "durationMs": 49188,
+      "durationMs": 2042,
       "answer": "1484",
-      "tools": []
+      "tools": [
+        "1 tool result(s)"
+      ]
     },
     {
       "id": "REAL-02",
+      "prompt": "Use the datetime tool to find the date exactly 45 days after 2026-12-10 (Asia/Seoul). Answer with the ISO date.",
       "status": "PASS",
-      "durationMs": 90291,
+      "durationMs": 1987,
       "answer": "2027-01-24",
-      "tools": []
+      "tools": [
+        "2 tool result(s)"
+      ]
     },
     {
       "id": "REAL-03",
+      "prompt": "Use the workspace tools to create a file at notes/real.txt with the content \"verified by a real model\", then read it back and confirm the content.",
       "status": "PASS",
-      "durationMs": 93426,
-      "answer": "Created and read back notes/real.txt. It contains exactly:\n\nverified by a real model",
-      "tools": []
+      "durationMs": 4012,
+      "answer": "Created and read back notes/real.txt. Its content is: verified by a real model",
+      "tools": [
+        "4 tool result(s)"
+      ]
     }
   ],
-  "status": "PASS",
-  "note": "REAL-03 was re-run with a longer timeout on the same endpoint (see real-llm-workspace.json) because the anonymous queue exceeded the first run's 120 s wait."
+  "status": "PASS"
 }

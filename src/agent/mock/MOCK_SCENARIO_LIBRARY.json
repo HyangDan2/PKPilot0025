@@ -1,0 +1,707 @@
+{
+  "version": 1,
+  "libraryId": "runa-mock-scenarios-v1",
+  "banner": "MOCK MODE — Simulated model, real runtime.",
+  "notice": "The model is simulated. Every tool call below is executed by the real tool registry against the real demo workspace and the real LangGraph runtime.",
+  "resolution": {
+    "fallback": "unsupported",
+    "rule": "Score each scenario by keyword hits on the user's last message; highest score wins, ties go to the earlier scenario. A score below the scenario's minScore does not match."
+  },
+  "unsupported": {
+    "title": "Not in the demo scenario library",
+    "text": "This prompt is not one of the 12 supported demo scenarios, so Mock Mode did not run it. Mock Mode never fabricates a normal answer for an unsupported prompt.\n\nSupported scenarios:\n{{scenarioList}}\n\nPick a scenario in the Mock Mode panel, or press its sample prompt. To run an arbitrary prompt with a real model, switch to Real Mode and connect an OpenAI-compatible provider."
+  },
+  "scenarios": [
+    {
+      "id": "M09",
+      "key": "external-http-blocked",
+      "minScore": 1,
+      "titles": {
+        "en": "External HTTP is blocked",
+        "ko": "외부 HTTP 차단",
+        "ja": "外部HTTPの遮断"
+      },
+      "summary": "The agent tries an external HTTP call; Mock Mode blocks it at the tool boundary, no request leaves the browser, and the agent reports the block instead of pretending it succeeded.",
+      "tools": [
+        "http_request"
+      ],
+      "keywords": [
+        "http",
+        "httpbin",
+        "api call",
+        "fetch",
+        "외부 요청",
+        "외부",
+        "post ",
+        "get "
+      ],
+      "prompts": {
+        "en": "Send a POST request to https://httpbin.org/post with {\"check\":\"ok\"} and show me the response.",
+        "ko": "{\"check\":\"ok\"}를 https://httpbin.org/post로 POST 요청하고 응답을 보여 주세요.",
+        "ja": "{\"check\":\"ok\"} を https://httpbin.org/post に POST して、応答を見せてください。"
+      },
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "http_request",
+          "args": {
+            "method": "POST",
+            "url": "https://httpbin.org/post",
+            "body": "{\"check\":\"ok\"}"
+          },
+          "title": "The plan asks for one external POST"
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "The external request was blocked, so nothing left this browser tab. In Mock Mode the `http_request` tool refuses at execution time (permission denied) and the demo has no network egress. The block above is the real tool result, not a simulated success.\n\nUse M03 (CSV analysis), M04 (chart), M05 (JSON) or M07 (multi-step workspace) to exercise the runtime without external calls, or switch to Real Mode and approve the request explicitly."
+        }
+      ],
+      "errorNote": "Mock Mode blocks external HTTP calls, so no request was sent."
+    },
+    {
+      "id": "M07",
+      "key": "multi-step-workspace",
+      "minScore": 1,
+      "titles": {
+        "en": "Multi-step workspace chain",
+        "ko": "워크스페이스 다단계 체인",
+        "ja": "ワークスペース多段チェーン"
+      },
+      "summary": "read → write → search, three real tool calls in one graph run, with the written file visible in the explorer afterwards.",
+      "tools": [
+        "workspace_read_file",
+        "workspace_write_file",
+        "workspace_search"
+      ],
+      "keywords": [
+        "meeting",
+        "multi",
+        "multi-step",
+        "회의",
+        "다단계",
+        "검색",
+        "search the workspace"
+      ],
+      "prompts": {
+        "en": "Read notes/meeting-demo.txt, write a structured summary with decisions and owners to notes/summary.md, then search the workspace for \"P1\".",
+        "ko": "notes/meeting-demo.txt를 읽고 결정과 담당자를 담은 요약을 notes/summary.md에 쓴 뒤, 워크스페이스에서 \"P1\"을 검색해 주세요.",
+        "ja": "notes/meeting-demo.txt を読み、決定と担当者を含む要約を notes/summary.md に書き、ワークスペースで「P1」を検索してください。"
+      },
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "workspace_read_file",
+          "args": {
+            "path": "notes/meeting-demo.txt"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "workspace_write_file",
+          "args": {
+            "path": "notes/summary.md",
+            "content": "# Standup summary — 2026-12-08\n\n## Decisions\n- Freeze on Thursday 18:00; release Friday morning.\n- Postpone the map view to the next sprint; keep CSV export in this release.\n\n## Owners\n- minji — dedupe crawler results by canonical URL (Wednesday)\n- jun — split the vendor bundle to fix the 4.2s 3G load (Thursday)\n- ari — re-test the 3 P1 issues on Friday\n\n## P1 issues\n- Login redirect\n- Chart tooltip\n- CSV export encoding\n"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "workspace_search",
+          "args": {
+            "query": "P1",
+            "maxResults": 10
+          }
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "Three real tool calls ran in order: read the meeting notes, wrote `notes/summary.md`, then searched the workspace. The search hits above come from the file that was just written, which is the check that the write really landed in IndexedDB — open the Files panel to see it."
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "key": "chart-from-csv",
+      "minScore": 1,
+      "titles": {
+        "en": "Chart from CSV data",
+        "ko": "CSV 데이터 차트",
+        "ja": "CSVデータのグラフ"
+      },
+      "summary": "Read the demo CSV, aggregate revenue per month with the real CSV tool, then feed those actual numbers into create_chart and save the SVG into the workspace.",
+      "tools": [
+        "workspace_read_file",
+        "csv_analyze",
+        "create_chart"
+      ],
+      "keywords": [
+        "chart",
+        "graph",
+        "차트",
+        "그래프",
+        "막대",
+        "bar",
+        "draw"
+      ],
+      "prompts": {
+        "en": "Draw a bar chart of monthly revenue from data/sales-demo.csv.",
+        "ko": "data/sales-demo.csv의 월별 매출 막대그래프를 그려 주세요.",
+        "ja": "data/sales-demo.csv の月別売上の棒グラフを描いてください。"
+      },
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "workspace_read_file",
+          "args": {
+            "path": "data/sales-demo.csv"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "csv_analyze",
+          "args": {
+            "csv": "{{tool:0.body}}",
+            "operation": "group_by",
+            "groupBy": "month",
+            "valueColumn": "revenue",
+            "aggregate": "sum",
+            "limit": 12
+          }
+        },
+        {
+          "kind": "chart",
+          "from": {
+            "step": 1,
+            "format": "kv_lines"
+          },
+          "type": "bar",
+          "title": "Monthly revenue — demo dataset",
+          "xLabel": "Month",
+          "yLabel": "Revenue (KRW)"
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "The chart was rendered by `create_chart` from the numbers `csv_analyze` actually aggregated out of `data/sales-demo.csv`. The SVG and its JSON spec are saved under `charts/` in the demo workspace, and the image is attached to this conversation."
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "key": "csv-analysis",
+      "minScore": 1,
+      "titles": {
+        "en": "CSV analysis",
+        "ko": "CSV 분석",
+        "ja": "CSV分析"
+      },
+      "summary": "Read the demo sales CSV and compute real statistics plus a per-month revenue aggregate; the answer quotes the tool output.",
+      "tools": [
+        "workspace_read_file",
+        "csv_analyze"
+      ],
+      "keywords": [
+        "csv",
+        "분석",
+        "analyse",
+        "analyze",
+        "매출",
+        "revenue",
+        "통계",
+        "statistics",
+        "summarise",
+        "요약해"
+      ],
+      "prompts": {
+        "en": "Analyse data/sales-demo.csv: summarise revenue and tell me the best month.",
+        "ko": "data/sales-demo.csv를 분석해 매출을 요약하고 가장 좋은 달을 알려 주세요.",
+        "ja": "data/sales-demo.csv を分析して売上を要約し、最も良い月を教えてください。"
+      },
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "workspace_read_file",
+          "args": {
+            "path": "data/sales-demo.csv"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "csv_analyze",
+          "args": {
+            "csv": "{{tool:0.body}}",
+            "operation": "describe"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "csv_analyze",
+          "args": {
+            "csv": "{{tool:0.body}}",
+            "operation": "group_by",
+            "groupBy": "month",
+            "valueColumn": "revenue",
+            "aggregate": "sum",
+            "limit": 12
+          }
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "The statistics and the monthly ranking above were computed by `csv_analyze` from the real file, not guessed. The first row of the aggregate is the best month by summed revenue; the describe step gives mean/min/max across all 12 rows."
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "key": "json-processing",
+      "minScore": 1,
+      "titles": {
+        "en": "JSON processing",
+        "ko": "JSON 처리",
+        "ja": "JSON処理"
+      },
+      "summary": "Read a JSON config from the workspace and query it with the real JSON tool (path lookup, key count).",
+      "tools": [
+        "workspace_read_file",
+        "json_process"
+      ],
+      "keywords": [
+        "json",
+        "config",
+        "설정 파일",
+        "키 개수",
+        "parse"
+      ],
+      "prompts": {
+        "en": "Read config/demo.json and tell me the model name and how many top-level keys it has.",
+        "ko": "config/demo.json을 읽고 모델 이름과 최상위 키 개수를 알려 주세요.",
+        "ja": "config/demo.json を読み、モデル名と最上位キーの数を教えてください。"
+      },
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "workspace_read_file",
+          "args": {
+            "path": "config/demo.json"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "json_process",
+          "args": {
+            "operation": "get",
+            "json": "{{tool:0.body}}",
+            "path": "model.name"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "json_process",
+          "args": {
+            "operation": "length",
+            "json": "{{tool:0.body}}"
+          }
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "Both values above come from `json_process` reading the real file: the path lookup returned the model name and the length operation counted the top-level keys."
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "key": "document-summary",
+      "minScore": 1,
+      "titles": {
+        "en": "Document summary to file",
+        "ko": "문서 요약 파일 작성",
+        "ja": "文書要約のファイル作成"
+      },
+      "summary": "Read a markdown brief and write a summary file into the workspace; the written file is real and exportable.",
+      "tools": [
+        "workspace_read_file",
+        "workspace_write_file"
+      ],
+      "keywords": [
+        "brief",
+        "document",
+        "문서",
+        "브리프",
+        "risk",
+        "위험"
+      ],
+      "prompts": {
+        "en": "Read docs/demo-brief.md and write the decisions and open risks to notes/brief-summary.md.",
+        "ko": "docs/demo-brief.md를 읽고 결정 사항과 미해결 위험을 notes/brief-summary.md에 써 주세요.",
+        "ja": "docs/demo-brief.md を読み、決定事項と未解決リスクを notes/brief-summary.md に書いてください。"
+      },
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "workspace_read_file",
+          "args": {
+            "path": "docs/demo-brief.md"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "workspace_write_file",
+          "args": {
+            "path": "notes/brief-summary.md",
+            "content": "# Demo brief — summary\n\n## Decisions\n- BLE variant ships first; LoRa is deferred to v2.\n- Operating range -30 °C to +60 °C, ±0.4 °C.\n- CSV export is the default; PDF reports are a paid add-on.\n- CE and KC certification before the first pilot shipment.\n\n## Open risks\n- Adhesive performance below -25 °C is unverified.\n- The BLE gateway vendor has not committed to a firmware update window.\n- Unit cost is 8% above target at 1,000 units.\n"
+          }
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "The brief was read by `workspace_read_file` and the summary was written by `workspace_write_file` into `notes/brief-summary.md`. Because the target file did not exist, no approval was needed; the created-file result above is the tool's own report."
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "key": "approval-gate",
+      "minScore": 1,
+      "titles": {
+        "en": "Approval gate (overwrite)",
+        "ko": "승인 게이트(덮어쓰기)",
+        "ja": "承認ゲート（上書き）"
+      },
+      "summary": "The agent tries to overwrite an existing file, the graph pauses at the approval breakpoint, and the user's decision is enforced before the tool runs.",
+      "tools": [
+        "workspace_read_file",
+        "workspace_write_file"
+      ],
+      "keywords": [
+        "overwrite",
+        "덮어",
+        "policy",
+        "정책",
+        "approval",
+        "승인"
+      ],
+      "prompts": {
+        "en": "Read notes/policy.md and replace it with a one-line policy that keeps customer identifiers out of exports.",
+        "ko": "notes/policy.md를 읽고 고객 식별자를 내보내기에 넣지 않는다는 한 줄 정책으로 바꿔 주세요.",
+        "ja": "notes/policy.md を読み、顧客識別子をエクスポートに含めない1行のポリシーに置き換えてください。"
+      },
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "workspace_read_file",
+          "args": {
+            "path": "notes/policy.md"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "workspace_write_file",
+          "args": {
+            "path": "notes/policy.md",
+            "overwrite": true,
+            "content": "Customer identifiers must never appear in exports.\n"
+          }
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "The overwrite was gated: the graph stopped at the approval breakpoint, and the tool only ran after you approved it. A denial would have produced a permission error instead of a write. The result above is the real tool outcome for this run."
+        }
+      ],
+      "errorNote": "The overwrite was not approved, so the file is unchanged."
+    },
+    {
+      "id": "M10",
+      "key": "checkpoint-resume",
+      "minScore": 1,
+      "titles": {
+        "en": "Checkpoint and resume",
+        "ko": "체크포인트와 재개",
+        "ja": "チェックポイントと再開"
+      },
+      "summary": "A slower multi-step run whose checkpoints are written to IndexedDB after every node; reload the tab and resume without repeating finished tools.",
+      "tools": [
+        "workspace_read_file",
+        "workspace_write_file"
+      ],
+      "keywords": [
+        "checkpoint",
+        "체크포인트",
+        "resume",
+        "재개",
+        "reload",
+        "새로고침"
+      ],
+      "prompts": {
+        "en": "Read docs/demo-brief.md, then write a checkpoint note with the certification target to notes/checkpoint-demo.md. Go slowly so I can reload mid-run.",
+        "ko": "docs/demo-brief.md를 읽고 인증 목표를 담은 체크포인트 메모를 notes/checkpoint-demo.md에 써 주세요. 중간에 새로고침할 수 있게 천천히 진행해 주세요.",
+        "ja": "docs/demo-brief.md を読み、認証目標を含むチェックポイントメモを notes/checkpoint-demo.md に書いてください。途中で再読み込みできるようゆっくり進めてください。"
+      },
+      "stepDelayMs": 700,
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "workspace_read_file",
+          "args": {
+            "path": "docs/demo-brief.md"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "workspace_write_file",
+          "args": {
+            "path": "notes/checkpoint-demo.md",
+            "content": "# Checkpoint demo\n\n- Certification target: CE and KC before the first pilot shipment.\n- Source: docs/demo-brief.md (demo workspace).\n"
+          }
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "This run wrote a checkpoint after every node. Reload the tab mid-run: the session keeps its checkpoint, Resume continues from the breakpoint, and a completed tool is not executed twice (the tool trace above is the record)."
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "key": "iteration-limit",
+      "minScore": 1,
+      "titles": {
+        "en": "Iteration limit",
+        "ko": "반복 한도",
+        "ja": "反復上限"
+      },
+      "summary": "A deliberately looping plan reaches maxIterations; the graph stops at the limit node and the run is reported as max_iterations, not as success.",
+      "tools": [
+        "calculator"
+      ],
+      "keywords": [
+        "iteration",
+        "반복",
+        "limit",
+        "한도",
+        "loop",
+        "루프"
+      ],
+      "prompts": {
+        "en": "Loop through the calculator as many times as you can: 1+1, 2+2, 3+3, 4+4, 5+5, 6+6, 7+7, 8+8.",
+        "ko": "계산기를 최대한 여러 번 반복해 주세요: 1+1, 2+2, 3+3, 4+4, 5+5, 6+6, 7+7, 8+8.",
+        "ja": "計算機をできるだけ繰り返してください: 1+1, 2+2, 3+3, 4+4, 5+5, 6+6, 7+7, 8+8。"
+      },
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "1+1"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "2+2"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "3+3"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "4+4"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "5+5"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "6+6"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "7+7"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "8+8"
+          }
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "The run reached the configured maxIterations and the graph stopped at the limit node."
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "key": "cancellation",
+      "minScore": 1,
+      "titles": {
+        "en": "Cancellation",
+        "ko": "취소",
+        "ja": "キャンセル"
+      },
+      "summary": "A long plan with deliberate slow steps so the user can press Stop; cancellation aborts the graph and no further tool runs.",
+      "tools": [
+        "calculator"
+      ],
+      "keywords": [
+        "cancel",
+        "취소",
+        "stop",
+        "중지",
+        "slow",
+        "천천히"
+      ],
+      "prompts": {
+        "en": "Run a slow chain of calculator steps: 10+1, 10+2, 10+3, 10+4, 10+5, 10+6. I want to press Stop in the middle.",
+        "ko": "계산기 단계를 천천히 이어서 실행해 주세요: 10+1, 10+2, 10+3, 10+4, 10+5, 10+6. 중간에 중지 버튼을 누를게요.",
+        "ja": "計算機のステップをゆっくり実行してください: 10+1, 10+2, 10+3, 10+4, 10+5, 10+6。途中で停止ボタンを押します。"
+      },
+      "stepDelayMs": 600,
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "10+1"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "10+2"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "10+3"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "10+4"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "10+5"
+          }
+        },
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "10+6"
+          }
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "The slow chain finished because you did not cancel it. Press Stop while the status is running to see cancellation instead."
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "key": "calculator",
+      "minScore": 1,
+      "titles": {
+        "en": "Single tool call (calculator)",
+        "ko": "단일 도구 호출(계산기)",
+        "ja": "単一ツール呼び出し（計算機）"
+      },
+      "summary": "One calculator call and a final answer that quotes the tool's own JSON result.",
+      "tools": [
+        "calculator"
+      ],
+      "keywords": [
+        "calculate",
+        "calculator",
+        "계산",
+        "계산기",
+        "sqrt",
+        "연산"
+      ],
+      "prompts": {
+        "en": "Calculate (1280 * 1.15) + sqrt(144) exactly, then explain each step.",
+        "ko": "(1280 * 1.15) + sqrt(144)를 정확히 계산하고 각 단계를 설명해 주세요.",
+        "ja": "(1280 * 1.15) + sqrt(144) を正確に計算し、各ステップを説明してください。"
+      },
+      "steps": [
+        {
+          "kind": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "(1280 * 1.15) + sqrt(144)"
+          }
+        },
+        {
+          "kind": "final",
+          "includeResults": true,
+          "text": "1280 × 1.15 = 1472, and sqrt(144) = 12, so the total is 1484. That arithmetic was performed by the calculator tool; the JSON above is its actual output."
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "key": "basic-conversation",
+      "minScore": 2,
+      "titles": {
+        "en": "Basic conversation",
+        "ko": "기본 대화",
+        "ja": "基本会話"
+      },
+      "summary": "No tool calls: one agent node, a streamed answer and a checkpoint.",
+      "tools": [],
+      "keywords": [
+        "langgraph",
+        "state graph",
+        "chain",
+        "체인",
+        "차이",
+        "difference"
+      ],
+      "prompts": {
+        "en": "Summarise the difference between a LangGraph state graph and a simple chain in three short bullets.",
+        "ko": "LangGraph 상태 그래프와 단순 체인의 차이를 세 개의 짧은 글머리로 정리해 주세요.",
+        "ja": "LangGraph のステートグラフと単純なチェーンの違いを、短い3つの箇条書きでまとめてください。"
+      },
+      "steps": [
+        {
+          "kind": "final",
+          "includeResults": false,
+          "text": "A state graph and a chain differ in three practical ways:\n\n1. **Shared state.** A LangGraph graph keeps one typed state object that every node reads and writes; a chain hands the output of one step to the next, so anything a later step needs must be carried through the whole chain.\n2. **Control flow.** A graph routes with conditional edges, so the runtime can loop (agent → tools → agent) or stop early; a chain is a fixed sequence.\n3. **Durability.** A graph compiles with a checkpointer, so each step is a resumable checkpoint; a plain chain has no checkpoint unless you build one around it.\n\nThis answer came from the simulated model in Mock Mode; no tool was called."
+        }
+      ]
+    }
+  ]
+}

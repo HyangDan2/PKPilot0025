@@ -96,3 +96,17 @@ because a key stored beside the data in the same origin would not add protection
 This is a local release candidate. Send security reports to
 hyperdimensionaldesignlab@gmail.com with the version (`0.1.0`), browser and a
 reproduction. Do not include real API keys in a report.
+
+## Mock Mode boundary (WO-BNA-02)
+
+Mock Mode is a keyless demo. It is structurally unable to reach the network or a
+credential:
+
+- the simulated provider (`src/agent/mockModel.ts`) holds no `fetch` and is
+  constructed without the provider profile or key reader;
+- `ToolContext.externalNetworkAllowed` is `false`, and `http_request.execute()`
+  throws `permission_denied` before creating a request;
+- no code path falls back from Real Mode to Mock Mode on an error.
+
+The demo workspace, sessions and checkpoint threads use `demo_` / `demo_thread_`
+ids, and Reset only deletes prefixed records.

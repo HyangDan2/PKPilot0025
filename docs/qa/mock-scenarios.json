@@ -1,0 +1,270 @@
+{
+  "generatedAt": "2026-12-10T01:03:28.485567Z",
+  "workOrder": "WO-BNA-02",
+  "suite": "tests/e2e/mock-mode.spec.ts",
+  "browser": "chromium",
+  "total": 16,
+  "passed": 16,
+  "scenarios": [
+    {
+      "id": "M01",
+      "name": "Basic conversation",
+      "status": "PASS",
+      "durationMs": 2804,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M01 · basic conversation, zero tool calls, simulated tokens"
+    },
+    {
+      "id": "M02",
+      "name": "Single tool call (calculator)",
+      "status": "PASS",
+      "durationMs": 1842,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M02 · calculator runs for real and the answer quotes it"
+    },
+    {
+      "id": "M03",
+      "name": "CSV analysis",
+      "status": "PASS",
+      "durationMs": 2977,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M03 · CSV analysis executes csv_analyze on the demo file"
+    },
+    {
+      "id": "M04",
+      "name": "Chart from CSV data",
+      "status": "PASS",
+      "durationMs": 3582,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M04 · chart artifact is rendered and saved in the workspace"
+    },
+    {
+      "id": "M05",
+      "name": "JSON processing",
+      "status": "PASS",
+      "durationMs": 2646,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M05 · JSON processing reads the config file"
+    },
+    {
+      "id": "M06",
+      "name": "Document summary to file",
+      "status": "PASS",
+      "durationMs": 3652,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M06 · document summary is written to the workspace"
+    },
+    {
+      "id": "M07",
+      "name": "Multi-step workspace chain",
+      "status": "PASS",
+      "durationMs": 4089,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M07 · read → write → search chain runs three real tools"
+    },
+    {
+      "id": "M08",
+      "name": "Approval gate (overwrite)",
+      "status": "PASS",
+      "durationMs": 3117,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M08 · approval gate pauses, then the approved overwrite runs"
+    },
+    {
+      "id": "M09",
+      "name": "External HTTP blocked",
+      "status": "PASS",
+      "durationMs": 1738,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M09 · external HTTP is blocked with no network request"
+    },
+    {
+      "id": "M10",
+      "name": "Checkpoint and resume",
+      "status": "PASS",
+      "durationMs": 5536,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M10 · checkpoints are written to IndexedDB"
+    },
+    {
+      "id": "M11",
+      "name": "Cancellation",
+      "status": "PASS",
+      "durationMs": 1021,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M11 · Stop cancels the run"
+    },
+    {
+      "id": "M12",
+      "name": "Iteration limit",
+      "status": "PASS",
+      "durationMs": 1570,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M12 · iteration limit stops the run and reports it"
+    }
+  ],
+  "uiChecks": [
+    {
+      "id": "BNA08-CTA",
+      "name": "Landing demo CTA routes to ?mode=mock",
+      "status": "PASS",
+      "durationMs": 947,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "landing page demo CTA routes to /app/?mode=mock"
+    },
+    {
+      "id": "BNA08-RESET",
+      "name": "Demo workspace reset isolation",
+      "status": "PASS",
+      "durationMs": 3813,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "reset demo workspace re-seeds it without touching data outside the demo"
+    },
+    {
+      "id": "BNA08-SWITCH",
+      "name": "In-flight mode switch guard",
+      "status": "PASS",
+      "durationMs": 1531,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "mode switch during a run asks first and cancels on confirm"
+    },
+    {
+      "id": "BNA08-UI",
+      "name": "Mode boot, banner, demo workspace, no API key",
+      "status": "PASS",
+      "durationMs": 1084,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "boots from ?mode=mock with the banner, demo workspace and simulated model"
+    }
+  ],
+  "all": [
+    {
+      "id": "BNA08-CTA",
+      "name": "Landing demo CTA routes to ?mode=mock",
+      "status": "PASS",
+      "durationMs": 947,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "landing page demo CTA routes to /app/?mode=mock"
+    },
+    {
+      "id": "BNA08-RESET",
+      "name": "Demo workspace reset isolation",
+      "status": "PASS",
+      "durationMs": 3813,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "reset demo workspace re-seeds it without touching data outside the demo"
+    },
+    {
+      "id": "BNA08-SWITCH",
+      "name": "In-flight mode switch guard",
+      "status": "PASS",
+      "durationMs": 1531,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "mode switch during a run asks first and cancels on confirm"
+    },
+    {
+      "id": "BNA08-UI",
+      "name": "Mode boot, banner, demo workspace, no API key",
+      "status": "PASS",
+      "durationMs": 1084,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "boots from ?mode=mock with the banner, demo workspace and simulated model"
+    },
+    {
+      "id": "M01",
+      "name": "Basic conversation",
+      "status": "PASS",
+      "durationMs": 2804,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M01 · basic conversation, zero tool calls, simulated tokens"
+    },
+    {
+      "id": "M02",
+      "name": "Single tool call (calculator)",
+      "status": "PASS",
+      "durationMs": 1842,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M02 · calculator runs for real and the answer quotes it"
+    },
+    {
+      "id": "M03",
+      "name": "CSV analysis",
+      "status": "PASS",
+      "durationMs": 2977,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M03 · CSV analysis executes csv_analyze on the demo file"
+    },
+    {
+      "id": "M04",
+      "name": "Chart from CSV data",
+      "status": "PASS",
+      "durationMs": 3582,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M04 · chart artifact is rendered and saved in the workspace"
+    },
+    {
+      "id": "M05",
+      "name": "JSON processing",
+      "status": "PASS",
+      "durationMs": 2646,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M05 · JSON processing reads the config file"
+    },
+    {
+      "id": "M06",
+      "name": "Document summary to file",
+      "status": "PASS",
+      "durationMs": 3652,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M06 · document summary is written to the workspace"
+    },
+    {
+      "id": "M07",
+      "name": "Multi-step workspace chain",
+      "status": "PASS",
+      "durationMs": 4089,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M07 · read → write → search chain runs three real tools"
+    },
+    {
+      "id": "M08",
+      "name": "Approval gate (overwrite)",
+      "status": "PASS",
+      "durationMs": 3117,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M08 · approval gate pauses, then the approved overwrite runs"
+    },
+    {
+      "id": "M09",
+      "name": "External HTTP blocked",
+      "status": "PASS",
+      "durationMs": 1738,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M09 · external HTTP is blocked with no network request"
+    },
+    {
+      "id": "M10",
+      "name": "Checkpoint and resume",
+      "status": "PASS",
+      "durationMs": 5536,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M10 · checkpoints are written to IndexedDB"
+    },
+    {
+      "id": "M11",
+      "name": "Cancellation",
+      "status": "PASS",
+      "durationMs": 1021,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M11 · Stop cancels the run"
+    },
+    {
+      "id": "M12",
+      "name": "Iteration limit",
+      "status": "PASS",
+      "durationMs": 1570,
+      "evidence": "docs/qa/playwright-mock.json",
+      "test": "M12 · iteration limit stops the run and reports it"
+    }
+  ]
+}

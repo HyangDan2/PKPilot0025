@@ -1,5 +1,6 @@
 import type { CapabilityResult } from '../agent/provider';
 import { registerSecret, forgetSecret } from '../agent/redact';
+import { DEFAULT_EXECUTION_MODE, isExecutionMode, type ExecutionMode } from '../agent/executionMode';
 import type { Locale } from '../i18n';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
@@ -36,8 +37,12 @@ export type AppSettings = {
   locale: Locale;
   onboardingDone: boolean;
   tutorialDone: boolean;
+  /** Real provider or the simulated demo runtime. Provider config is kept when switching. */
+  mode: ExecutionMode;
   activeWorkspaceId?: string;
   activeSessionId?: string;
+  demoWorkspaceId?: string;
+  demoSessionId?: string;
   providers: ProviderProfile[];
   activeProviderId?: string;
   runtime: RuntimeSettings;
@@ -60,6 +65,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   locale: 'en',
   onboardingDone: false,
   tutorialDone: false,
+  mode: DEFAULT_EXECUTION_MODE,
   providers: [],
   runtime: DEFAULT_RUNTIME,
   ui: { sidebarCollapsed: false, inspectorCollapsed: false, sidebarWidth: 272, inspectorWidth: 372 },
@@ -100,6 +106,7 @@ export function loadSettings(): AppSettings {
     return {
       ...structuredClone(DEFAULT_SETTINGS),
       ...parsed,
+      mode: isExecutionMode(parsed.mode) ? parsed.mode : DEFAULT_EXECUTION_MODE,
       runtime: { ...DEFAULT_RUNTIME, ...(parsed.runtime ?? {}) },
       ui: { ...DEFAULT_SETTINGS.ui, ...(parsed.ui ?? {}) },
       providers: parsed.providers ?? [],

@@ -87,10 +87,15 @@ export async function getWorkspace(id: string): Promise<Workspace | undefined> {
   return idbGet<Workspace>(STORES.workspaces, id);
 }
 
-export async function createWorkspace(name: string): Promise<Workspace> {
+export async function createWorkspace(name: string, options: { id?: string } = {}): Promise<Workspace> {
   const trimmed = name.trim() || 'Untitled workspace';
   const now = Date.now();
-  const workspace: Workspace = { id: newId('ws'), name: trimmed.slice(0, 80), createdAt: now, updatedAt: now };
+  const workspace: Workspace = {
+    id: options.id ?? newId('ws'),
+    name: trimmed.slice(0, 80),
+    createdAt: now,
+    updatedAt: now,
+  };
   await idbPut(STORES.workspaces, workspace);
   return workspace;
 }
@@ -315,15 +320,19 @@ export async function getSession(id: string): Promise<SessionRecord | undefined>
   return idbGet<SessionRecord>(STORES.sessions, id);
 }
 
-export async function createSession(workspaceId: string, title = 'New session'): Promise<SessionRecord> {
+export async function createSession(
+  workspaceId: string,
+  title = 'New session',
+  options: { id?: string; threadId?: string } = {},
+): Promise<SessionRecord> {
   const now = Date.now();
   const session: SessionRecord = {
-    id: newId('s'),
+    id: options.id ?? newId('s'),
     workspaceId,
     title,
     createdAt: now,
     updatedAt: now,
-    threadId: newId('thread'),
+    threadId: options.threadId ?? newId('thread'),
     status: 'idle',
     messageCount: 0,
   };

@@ -1,7 +1,7 @@
 {
   "name": "runa",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Rúna (PKPilot0025) — Browser-Native AI Agent on official LangGraph.js, no agent server.",
   "license": "MIT",

@@ -13,6 +13,11 @@ import { ApprovalDialog } from './Approval';
 import { Tutorial } from './Tutorial';
 import { Toasts, type Toast } from './Toasts';
 import { Icon } from '../ui/Icons';
+import { Modal } from '../ui/Modal';
+import { MockBanner, MockBar } from './MockPanel';
+import { MOCK_SCENARIOS, scenarioPrompt, type MockScenario } from '../agent/mockScenarios';
+import { ensureDemoWorkspace, exportDemoWorkspace, isDemoWorkspace, resetDemoWorkspace } from './demoWorkspace';
+import { modeFromSearch, DEMO_ID_PREFIX, DEMO_THREAD_PREFIX, type ExecutionMode } from '../agent/executionMode';
 import { useAgentRuntime } from './useAgentRuntime';
 import { useWorkspaceLock } from './useWorkspaceLock';
 import {
@@ -72,6 +77,13 @@ function downloadBlob(filename: string, blob: Blob): void {
 export function App() {
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [secretVersion, setSecretVersion] = useState(0);
+
+  // `?mode=mock` is the landing page's demo entry point. It only ever selects
+  // a mode; it never supplies a provider, a key or a workspace.
+  useEffect(() => {
+    const fromUrl = modeFromSearch(typeof window === 'undefined' ? '' : window.location.search);
+    if (fromUrl) setSettings((current) => (current.mode === fromUrl ? current : { ...current, mode: fromUrl }));
+  }, []);
 
   useEffect(() => {
     saveSettings(settings);
@@ -140,8 +152,11 @@ function Shell({
   const [sidebarWidth, setSidebarWidth] = useState(settings.ui.sidebarWidth);
   const [inspectorWidth, setInspectorWidth] = useState(settings.ui.inspectorWidth);
   const [unreadApproval, setUnreadApproval] = useState(false);
-  const bootRef = useRef(false);
+  const [mockScenarioId, setMockScenarioId] = useState<string>('M01');
+  const [pendingMode, setPendingMode] = useState<ExecutionMode | null>(null);
+  const bootRef = useRef<string>('');
   const runtimeRef = useRef<AgentRuntime | null>(null);
+  const mode = settings.mode;
 
   const workspace = workspaces.find((item) => item.id === workspaceId);
   const session = sessions.find((item) => item.id === sessionId);
@@ -185,13 +200,23 @@ function Shell({
     }
   }, [workspaceId]);
 
-  // Boot: workspaces → sessions → files.
+  // Boot: workspaces → sessions → files. Re-runs when the execution mode
+  // changes, because Real and Mock use disjoint workspace/session sets.
   useEffect(() => {
-    if (bootRef.current) return;
-    bootRef.current = true;
+    if (bootRef.current === mode) return;
+    bootRef.current = mode;
     void (async () => {
       try {
-        let list = await listWorkspaces();
+        if (mode === 'mock') {
+          const demo = await ensureDemoWorkspace();
+          setWorkspaces([demo.workspace]);
+          setWorkspaceId(demo.workspace.id);
+          setSessions([demo.session]);
+          setSessionId(demo.session.id);
+          updateSettings({ demoWorkspaceId: demo.workspace.id, demoSessionId: demo.session.id });
+          return;
+        }
+        let list = (await listWorkspaces()).filter((item) => !isDemoWorkspace(item));
         if (list.length === 0) {
           const created = await createWorkspace('My workspace');
           list = [created];
@@ -204,7 +229,7 @@ function Shell({
         setStorageError((error as Error).message);
       }
     })();
-  }, [settings.activeWorkspaceId, updateSettings]);
+  }, [mode, settings.activeWorkspaceId, updateSettings]);
 
   useEffect(() => {
     if (!workspaceId) return;
@@ -276,15 +301,17 @@ function Shell({
 
   const handleSend = async (text: string) => {
     if (readOnly) return;
-    if (!provider || !getProviderKey(provider.id)) {
-      pushToast('warning', t('chat.noProvider'));
-      setSettingsOpen(true);
-      return;
-    }
-    if (readiness.state !== 'ready' && readiness.state !== 'unverified') {
-      pushToast('warning', t('settings.capabilityUnverified'));
-      setSettingsOpen(true);
-      return;
+    if (mode !== 'mock') {
+      if (!provider || !getProviderKey(provider.id)) {
+        pushToast('warning', t('chat.noProvider'));
+        setSettingsOpen(true);
+        return;
+      }
+      if (readiness.state !== 'ready' && readiness.state !== 'unverified') {
+        pushToast('warning', t('settings.capabilityUnverified'));
+        setSettingsOpen(true);
+        return;
+      }
     }
     // The runtime is rebuilt when the workspace or session changes; wait for
     // it instead of dropping the send on the floor.
@@ -316,6 +343,67 @@ function Shell({
 
   const handleStop = () => {
     runtime?.cancel();
+  };
+
+  // Switching mode during a run would orphan the running graph, so the switch
+  // is refused until the run is cancelled first.
+  const requestMode = (next: ExecutionMode) => {
+    if (next === mode) return;
+    if (snapshot.running) {
+      setPendingMode(next);
+      return;
+    }
+    updateSettings({ mode: next });
+  };
+
+  const confirmModeSwitch = async () => {
+    const next = pendingMode;
+    setPendingMode(null);
+    if (!next) return;
+    const active = runtimeRef.current;
+    active?.cancel();
+    for (let attempt = 0; attempt < 60 && active?.getSnapshot().running; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    updateSettings({ mode: next });
+  };
+
+  const handleSelectScenario = (scenario: MockScenario) => {
+    setMockScenarioId(scenario.id);
+    setDraft(scenarioPrompt(scenario, locale));
+  };
+
+  const handleUseSamplePrompt = () => {
+    const scenario = MOCK_SCENARIOS.find((item) => item.id === mockScenarioId) ?? MOCK_SCENARIOS[0];
+    if (scenario) handleSelectScenario(scenario);
+  };
+
+  const handleResetDemo = async () => {
+    if (!window.confirm(t('mode.resetConfirm'))) return;
+    try {
+      const demo = await resetDemoWorkspace();
+      setWorkspaces([demo.workspace]);
+      setWorkspaceId(demo.workspace.id);
+      setSessions([demo.session]);
+      setSessionId(demo.session.id);
+      setFiles(await listEntries(demo.workspace.id));
+      setDraft('');
+      setAttachments([]);
+      updateSettings({ demoWorkspaceId: demo.workspace.id, demoSessionId: demo.session.id });
+      pushToast('success', t('mode.resetDone'));
+    } catch (error) {
+      pushToast('error', (error as Error).message);
+    }
+  };
+
+  const handleExportDemo = async () => {
+    try {
+      const result = await exportDemoWorkspace();
+      downloadBlob(`runa-demo-${Date.now()}.zip`, new Blob([result.zip as BlobPart], { type: 'application/zip' }));
+      pushToast('success', `${t('mode.exportDone')} · ${result.files} files · ${formatBytes(result.bytes)}`);
+    } catch (error) {
+      pushToast('error', (error as Error).message);
+    }
   };
 
   const handleRegenerate = async () => {
@@ -434,7 +522,13 @@ function Shell({
 
   const handleNewSession = async () => {
     if (!workspaceId) return;
-    const created = await createSession(workspaceId, t('sidebar.newSession'));
+    const created =
+      mode === 'mock'
+        ? await createSession(workspaceId, t('sidebar.newSession'), {
+            id: `${DEMO_ID_PREFIX}session_${uid('x')}`,
+            threadId: `${DEMO_THREAD_PREFIX}${uid('x')}`,
+          })
+        : await createSession(workspaceId, t('sidebar.newSession'));
     setSessions(await listSessions(workspaceId));
     setSessionId(created.id);
     setDraft('');
@@ -591,7 +685,11 @@ function Shell({
         sidebarCollapsed={settings.ui.sidebarCollapsed}
         inspectorCollapsed={settings.ui.inspectorCollapsed}
         readOnly={readOnly}
+        mode={mode}
+        onRequestMode={requestMode}
       />
+
+      {mode === 'mock' ? <MockBanner running={snapshot.running} /> : null}
 
       {offline ? (
         <div className="banner banner-offline" role="alert">
@@ -649,7 +747,18 @@ function Shell({
         <div className="resizer resizer-left" role="separator" aria-orientation="vertical" aria-label={t('sidebar.resize')} onPointerDown={(event) => startResize('left', event)} />
 
         <main className="main-area" data-tour="chat">
-          <Chat
+          <div className="main-column">
+            {mode === 'mock' ? (
+              <MockBar
+                scenarioId={mockScenarioId}
+                onSelectScenario={handleSelectScenario}
+                onUsePrompt={handleUseSamplePrompt}
+                onReset={() => void handleResetDemo()}
+                onExport={() => void handleExportDemo()}
+                busy={snapshot.running}
+              />
+            ) : null}
+            <Chat
             messages={snapshot.messages}
             toolTrace={snapshot.toolTrace}
             events={snapshot.events}
@@ -672,9 +781,11 @@ function Shell({
             restoreError={loadError !== null}
             onNewSession={() => void handleNewSession()}
             readOnly={readOnly}
-            hasProvider={Boolean(provider && getProviderKey(provider.id))}
+            hasProvider={mode === 'mock' ? true : Boolean(provider && getProviderKey(provider.id))}
+            mode={mode}
             pendingApprovalCount={snapshot.pendingApproval?.length ?? 0}
-          />
+            />
+          </div>
         </main>
 
         <div className="resizer resizer-right" role="separator" aria-orientation="vertical" aria-label="Resize inspector" onPointerDown={(event) => startResize('right', event)} />
@@ -683,6 +794,28 @@ function Shell({
         </div>
         {mobilePanel ? <button type="button" className="drawer-backdrop" aria-label={t('common.close')} onClick={() => setMobilePanel(null)} /> : null}
       </div>
+
+      {pendingMode ? (
+        <Modal
+          open
+          onClose={() => setPendingMode(null)}
+          title={t('mode.switchRunningTitle')}
+          size="sm"
+          closeLabel={t('mode.stay')}
+          footer={
+            <div className="modal-actions">
+              <button type="button" className="btn btn-ghost" data-testid="cancel-mode-switch" onClick={() => setPendingMode(null)}>
+                {t('mode.stay')}
+              </button>
+              <button type="button" className="btn btn-danger" data-testid="confirm-mode-switch" onClick={() => void confirmModeSwitch()}>
+                {t('mode.switch')}
+              </button>
+            </div>
+          }
+        >
+          <p>{t('mode.switchRunning')}</p>
+        </Modal>
+      ) : null}
 
       {unreadApproval && snapshot.pendingApproval?.length ? (
         <ApprovalDialog pending={snapshot.pendingApproval} onDecide={(decisions) => void handleDecide(decisions)} />
@@ -721,6 +854,10 @@ function Shell({
           setOnboardingOpen(false);
           setSamplesOpen(true);
           if (!settings.onboardingDone) updateSettings({ onboardingDone: true });
+        }}
+        onStartDemo={() => {
+          updateSettings({ mode: 'mock', onboardingDone: true });
+          setOnboardingOpen(false);
         }}
         onFinish={() => updateSettings({ onboardingDone: true })}
       />

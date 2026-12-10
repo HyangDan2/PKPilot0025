@@ -5,15 +5,12 @@ counted as a PASS in the QA report.
 
 ## Environment blocks
 
-### 1. GitHub Pages deployment and live smoke test — BLOCKED
-`HyangDan2/PKPilot0025` does not exist on GitHub, so there is no push, Pages
-build, live URL, S20 smoke test or `v0.1.0` tag. The production bundle was built
-and served under `/PKPilot0025/` locally with the same base path and all routes
-verified.
-
-**Unblock:** create the repository, grant the connection write access, push
-`beta`, enable Pages with GitHub Actions, run the smoke script against the URL,
-then tag.
+### 1. GitHub Pages deployment — see the release report
+`HyangDan2/PKPilot0025` now exists as a public repository, so the WO-BNA-01
+blocker is resolved. WO-BNA-02 pushes `beta`, merges to `main`, deploys through
+`.github/workflows/pages.yml` and records the live smoke result in
+`docs/qa/live-smoke.json`. If a permission boundary stops the workflow, the exact
+error is reported instead of being worked around.
 
 ### 2. Firefox E2E — BLOCKED
 The QA container has no GTK libraries. Firefox exits with
@@ -27,6 +24,33 @@ immediately.
 
 **Unblock:** install the matching Playwright WebKit build on a host with its
 native dependencies.
+
+## Mock Mode limitations
+
+### M1. Simulated model
+Mock Mode generates answers from `MOCK_SCENARIO_LIBRARY.json` and quotes the real
+tool output. It does not measure or claim model intelligence, and token counts are
+labelled `SIMULATED`. TTFT and total latency include an intentional streaming
+delay; the inspector and benchmark separate it from real runtime time.
+
+### M2. Unsupported prompts are not answered
+A prompt outside M01–M12 returns the scenario list instead of a normal answer.
+This is deliberate: the demo must not fabricate a result.
+
+### M3. Session-cumulative tool trace
+The inspector's Tools tab shows the checkpointed `toolTrace` for the whole demo
+session, so earlier runs of that session are included. Reset the demo workspace
+for a clean trace. (AUD-020)
+
+### M4. Toast stacking
+Repeated actions such as Reset can leave several toasts visible for longer than
+the 4 s timeout because the timer effect restarts on every new toast. Cosmetic.
+(AUD-019)
+
+### M5. CI does not run E2E
+The Pages workflow runs typecheck, unit/integration tests and the build, but not
+Playwright (the runner has no browsers installed). Mock Mode E2E evidence is
+produced locally and attached under `docs/qa/`. (AUD-026)
 
 ## Product limitations
 

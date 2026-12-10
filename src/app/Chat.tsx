@@ -9,6 +9,7 @@ import { formatDuration } from './format';
 import { ERROR_I18N_KEY, type ErrorKind } from '../agent/errors';
 import type { RunEvent } from '../runtime/controller';
 import type { ToolTraceEntry } from '../agent/state';
+import type { ExecutionMode } from '../agent/executionMode';
 
 type Attachment = { path: string; name: string; size: number };
 
@@ -185,6 +186,7 @@ export function Chat({
   onNewSession,
   readOnly,
   hasProvider,
+  mode,
   pendingApprovalCount,
 }: {
   messages: BaseMessage[];
@@ -210,6 +212,7 @@ export function Chat({
   onNewSession: () => void;
   readOnly: boolean;
   hasProvider: boolean;
+  mode: ExecutionMode;
   pendingApprovalCount: number;
 }) {
   const { t } = useI18n();
@@ -267,8 +270,8 @@ export function Chat({
               <RunaMark size={48} />
             </div>
             <p className="eyebrow">{t('app.tagline')}</p>
-            <h1>{t('chat.welcomeTitle')}</h1>
-            <p className="welcome-body">{t('chat.welcomeBody')}</p>
+            <h1>{mode === 'mock' ? t('mode.demoWelcomeTitle') : t('chat.welcomeTitle')}</h1>
+            <p className="welcome-body">{mode === 'mock' ? t('mode.demoWelcomeBody') : t('chat.welcomeBody')}</p>
             {!hasProvider ? (
               <div className="welcome-actions">
                 <button type="button" className="btn btn-primary" onClick={onOpenSettings}>
@@ -278,7 +281,7 @@ export function Chat({
                   <Icon name="sparkle" size={14} /> {t('sidebar.samples')}
                 </button>
               </div>
-            ) : (
+            ) : mode === 'mock' ? null : (
               <div className="welcome-actions">
                 <button type="button" className="btn" onClick={() => setDraft('Analyse data/sales-2026.csv and chart monthly revenue.')}>
                   <Icon name="chart" size={14} /> CSV analysis
@@ -453,7 +456,19 @@ export function Chat({
         </div>
         <div className="composer-meta">
           <span>{t('chat.hint')}</span>
-          {!hasProvider ? (
+          {mode === 'mock' ? (
+            <span className="composer-status" data-testid="composer-mode">
+              {status === 'running' || running ? (
+                <>
+                  <span className="dot dot-live" /> {t('chat.streaming')}
+                </>
+              ) : (
+                <>
+                  <span className="dot dot-warn" /> {t('mode.mock')} · {t('mode.simulated')}
+                </>
+              )}
+            </span>
+          ) : !hasProvider ? (
             <button type="button" className="text-btn" onClick={onOpenSettings}>
               <Icon name="key" size={12} /> {t('chat.noProvider')}
             </button>

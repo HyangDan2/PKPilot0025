@@ -40,10 +40,23 @@ export type AgentGraphDeps = {
   onCheckpoint?: (event: { phase: 'save' | 'write'; checkpointId?: string }) => void;
 };
 
+function stableStringify(value: unknown): string {
+  if (value === undefined) return 'undefined';
+  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? String(value);
+  if (Array.isArray(value)) return `[${value.map((item) => stableStringify(item)).join(',')}]`;
+  const record = value as Record<string, unknown>;
+  return `{${Object.keys(record)
+    .sort()
+    .map((key) => `${JSON.stringify(key)}:${stableStringify(record[key])}`)
+    .join(',')}}`;
+}
+
 export function argsHash(name: string, args: unknown): string {
   const stable = (() => {
     try {
-      return JSON.stringify(args, Object.keys(args as Record<string, unknown>).sort());
+      // Nested keys are sorted too: sorting only the top level let a model
+      // bypass the loop-abuse guard by reordering an inner object.
+      return stableStringify(args);
     } catch {
       return String(args);
     }
@@ -309,11 +322,34 @@ export function buildAgentGraph(deps: AgentGraphDeps) {
     return { messages, toolTrace: trace, status: 'running' as const, approvals: [], pendingApprovals: [] };
   };
 
-  const limitNode = async (state: AgentStateType) => ({
-    messages: [new AIMessage({ content: options.limitMessage })],
-    status: 'max_iterations' as const,
-    iterations: state.iterations,
-  });
+  // The limit node must also answer every tool call it drops. An assistant
+  // message with tool_calls and no matching tool results is invalid history:
+  // the next request to an OpenAI-compatible provider fails with a 400, so a
+  // stopped run used to poison the rest of the session.
+  const limitNode = async (state: AgentStateType) => {
+    const ai = lastAiMessage(state);
+    const skipped: BaseMessage[] = (ai?.tool_calls ?? [])
+      .filter((call) => Boolean(call.id))
+      .map(
+        (call) =>
+          new ToolMessage({
+            content: JSON.stringify({
+              error: {
+                kind: 'iteration_limit',
+                message: 'Tool call skipped: the iteration limit was reached before this call could run.',
+              },
+            }),
+            tool_call_id: call.id as string,
+            name: call.name,
+            status: 'error',
+          }),
+      );
+    return {
+      messages: [...skipped, new AIMessage({ content: options.limitMessage })],
+      status: 'max_iterations' as const,
+      iterations: state.iterations,
+    };
+  };
 
   const routeAfterAgent = async (state: AgentStateType) => {
     const ai = lastAiMessage(state);

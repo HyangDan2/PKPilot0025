@@ -83,12 +83,23 @@ export const httpRequestTool: ToolDefinition<z.infer<typeof inputSchema>, z.infe
   outputSchema,
   permission: 'external',
   approvalReason: (args, ctx) => {
+    if (ctx.externalNetworkAllowed === false) {
+      // No approval is offered in Mock Mode: the call is refused outright by
+      // execute() below, so the agent sees a clean, real tool error.
+      return null;
+    }
     const url = parseTargetUrl(args.url);
     const allowlisted = ctx.allowlist.map((host) => host.trim().toLowerCase()).filter(Boolean).includes(url.hostname.toLowerCase());
     if (args.method === 'GET' && allowlisted) return null;
     return `${args.method} ${url.origin}${url.pathname}`;
   },
   async execute(args, ctx) {
+    if (ctx.externalNetworkAllowed === false) {
+      throw new AgentError(
+        'permission_denied',
+        'Mock Mode blocks external HTTP: this demo never leaves the browser. Switch to Real Mode and approve the request to send it.',
+      );
+    }
     const url = parseTargetUrl(args.url);
     const started = performance.now();
     const controller = new AbortController();

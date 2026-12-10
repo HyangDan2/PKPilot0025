@@ -6,6 +6,9 @@ import type { AgentStatus } from '../agent/state';
 import type { ApprovalDecision, ToolTraceEntry } from '../agent/state';
 import type { CheckpointHookEvent } from '../storage/checkpointSaver';
 import { redact, redactValue } from '../agent/redact';
+import type { ExecutionMode } from '../agent/executionMode';
+import { DEFAULT_EXECUTION_MODE } from '../agent/executionMode';
+import type { MockResolutionInfo } from '../agent/mockModel';
 
 export type RunEventType =
   | 'user_input'
@@ -66,8 +69,21 @@ export type CheckpointInfo = {
   at?: number;
 };
 
+export type MockRuntimeInfo = {
+  simulated: true;
+  tokensSimulated: true;
+  scenarioId?: string;
+  title?: string;
+  unsupported?: boolean;
+  matchedKeywords: string[];
+  /** Artificial delay introduced by the mock model, measured separately from real runtime time. */
+  streamDelayMs: number;
+};
+
 export type RuntimeSnapshot = {
   status: AgentStatus;
+  mode: ExecutionMode;
+  mock: MockRuntimeInfo | null;
   currentNode?: string;
   nodes: Record<string, NodeState>;
   events: RunEvent[];
@@ -96,9 +112,11 @@ export type AgentRuntimeCallbacks = {
 
 const EVENT_LIMIT = 400;
 
-function emptySnapshot(): RuntimeSnapshot {
+function emptySnapshot(mode: ExecutionMode = DEFAULT_EXECUTION_MODE): RuntimeSnapshot {
   return {
     status: 'idle',
+    mode,
+    mock: null,
     nodes: {},
     events: [],
     streamingText: '',
@@ -134,6 +152,7 @@ export class AgentRuntime {
   readonly graph: ReturnType<typeof buildAgentGraph>;
   readonly options: RuntimeOptions;
   readonly threadId: string;
+  readonly mode: ExecutionMode;
   private snapshot: RuntimeSnapshot = emptySnapshot();
   private callbacks: AgentRuntimeCallbacks;
   private controller: AbortController | null = null;
@@ -146,12 +165,50 @@ export class AgentRuntime {
   constructor(args: {
     deps: AgentGraphDeps;
     threadId: string;
+    mode?: ExecutionMode;
     callbacks?: AgentRuntimeCallbacks;
   }) {
     this.options = args.deps.options;
     this.threadId = args.threadId;
+    this.mode = args.mode ?? DEFAULT_EXECUTION_MODE;
     this.callbacks = args.callbacks ?? {};
+    this.snapshot = emptySnapshot(this.mode);
     this.graph = buildAgentGraph(args.deps);
+  }
+
+  /** Published by the mock adapter; ignored in Real Mode. */
+  setMockResolution(info: MockResolutionInfo): void {
+    if (this.mode !== 'mock') return;
+    this.snapshot.mock = {
+      simulated: true,
+      tokensSimulated: true,
+      scenarioId: info.scenarioId,
+      title: info.title,
+      unsupported: info.unsupported,
+      matchedKeywords: info.matchedKeywords,
+      streamDelayMs: this.snapshot.mock?.streamDelayMs ?? 0,
+    };
+    this.emit();
+  }
+
+  /** Artificial model delay since the start of the run, in milliseconds. */
+  noteSimulatedDelay(durationMs: number): void {
+    if (this.mode !== 'mock') return;
+    this.snapshot.mock = {
+      simulated: true,
+      tokensSimulated: true,
+      scenarioId: this.snapshot.mock?.scenarioId,
+      title: this.snapshot.mock?.title,
+      unsupported: this.snapshot.mock?.unsupported,
+      matchedKeywords: this.snapshot.mock?.matchedKeywords ?? [],
+      streamDelayMs: durationMs,
+    };
+    this.emit();
+  }
+
+  /** Stop an in-flight run when the runtime is replaced (mode/workspace switch). */
+  dispose(): void {
+    if (this.snapshot.running) this.cancel();
   }
 
   getSnapshot(): RuntimeSnapshot {
@@ -173,6 +230,8 @@ export class AgentRuntime {
       const snap = this.snapshot;
       this.callbacks.onUpdate?.({
         ...snap,
+        mode: snap.mode,
+        mock: snap.mock ? { ...snap.mock } : null,
         nodes: { ...snap.nodes },
         events: [...snap.events],
         metrics: { ...snap.metrics },
@@ -295,6 +354,9 @@ export class AgentRuntime {
       ? `${text}\n\n[Attached files]\n${attachmentNotes.map((note) => `- ${note}`).join('\n')}`
       : text;
     this.pushEvent({ at: Date.now(), type: 'user_input', title: text.slice(0, 160) });
+    // The iteration counter is per turn, not cumulative for the session: a run
+    // that once reached the limit must not block tools on every later message.
+    await this.graph.updateState(this.config(), { iterations: 0 } as never);
     await this.run({ messages: [new HumanMessage(content)] });
   }
 
@@ -334,7 +396,7 @@ export class AgentRuntime {
     if (lastHuman === -1) return;
     const removals = messages.slice(lastHuman + 1).map((message) => new RemoveMessage({ id: message.id as string }));
     if (!removals.length) return;
-    await this.graph.updateState(this.config(), { messages: removals });
+    await this.graph.updateState(this.config(), { messages: removals, iterations: 0 });
     await this.run(null);
   }
 
@@ -356,6 +418,7 @@ export class AgentRuntime {
       events: this.snapshot.events,
       metrics: { startedAt, llmCalls: 0, toolCalls: 0, iterations: 0 },
       tokens: { input: 0, output: 0, total: 0 },
+      mock: this.mode === 'mock' ? { simulated: true, tokensSimulated: true, matchedKeywords: [], streamDelayMs: 0 } : null,
       pendingApproval: null,
       lastRunId: runId,
     };
@@ -495,10 +558,23 @@ export class AgentRuntime {
       this.snapshot.toolTrace = (values.toolTrace as ToolTraceEntry[] | undefined) ?? this.snapshot.toolTrace;
       this.snapshot.metrics.iterations = this.snapshot.iterations;
       const pendingApproval = (values.pendingApprovals as PendingApproval[] | undefined) ?? [];
+      const graphStatus = (values.status as AgentStatus | undefined) ?? 'completed';
       if (pendingApproval.length) {
         this.snapshot.pendingApproval = pendingApproval;
         this.snapshot.status = 'awaiting_approval';
         this.pushEvent({ at: Date.now(), type: 'approval_requested', detail: `${pendingApproval.length} tool call(s)` });
+      } else if (graphStatus === 'max_iterations') {
+        // The graph stopped at the limit node; the run must not be reported as
+        // a clean completion.
+        this.snapshot.status = 'max_iterations';
+        this.snapshot.error = { kind: 'max_iterations', message: this.options.limitMessage };
+        this.pushEvent({
+          at: Date.now(),
+          type: 'error',
+          errorKind: 'max_iterations',
+          title: ERROR_I18N_KEY.max_iterations,
+          detail: this.options.limitMessage,
+        });
       } else if (this.snapshot.status !== 'max_iterations') {
         this.snapshot.status = 'completed';
         this.pushEvent({ at: Date.now(), type: 'graph_complete' });
@@ -548,6 +624,8 @@ export class AgentRuntime {
     return redactValue({
       product: 'Rúna',
       version: '0.1.0',
+      executionMode: snapshot.mode,
+      ...(snapshot.mock ? { mock: { ...snapshot.mock, note: 'Model output and token counts are simulated; tools, checkpoints and events are real.' } } : {}),
       exportedAt: new Date().toISOString(),
       threadId: this.threadId,
       status: snapshot.status,

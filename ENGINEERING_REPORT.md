@@ -113,3 +113,14 @@ The product is complete and usable as a local release candidate. Every functiona
 requirement has a passing test or a recorded blocked reason with evidence. The
 release gate remains BLOCKED because publication and two browser engines are
 unresolved, and the report says so instead of rounding up.
+
+
+## WO-BNA-02 update (2026-12-10)
+
+This engineering predates the audit and Mock Mode work. The current numbers and evidence are:
+
+- Audit: `CODE_AUDIT_REPORT.md` / `CODE_AUDIT_FINDINGS.json` (26 findings, 22 fixed, 4 open).
+- Mock Mode: `MOCK_MODE_SPEC.md`, `MOCK_QA_REPORT.md`, 16/16 Chromium E2E (`docs/qa/mock-scenarios.json`).
+- Parity: `EXECUTION_PARITY_REPORT.md`.
+- Benchmark: `docs/benchmarks/benchmark_mock.json` (18/18 runs; P50 real runtime 60 ms excluding simulated delay).
+- Dashboards: `src/data/qa.json` now carries a separated Real/Mock scorecard (`mock`).

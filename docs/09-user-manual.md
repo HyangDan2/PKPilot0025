@@ -12,6 +12,19 @@
 The key is gone when you reload; that is intentional. Keep it in a password
 manager and paste it again.
 
+## Demo without an API key
+
+1. Open `/PKPilot0025/app/?mode=mock` (or press **Try Demo — No API Key Required**).
+2. Choose a scenario in the Mock Mode bar (M01–M12) and press **Use sample prompt**.
+3. Send it. The graph, tools, files and checkpoints are real; the model is simulated.
+4. Inspect the run: mode is shown as **Mock Mode**, tokens as **SIMULATED**, and
+   the inspector separates simulated streaming delay from real runtime time.
+5. **Reset demo workspace** clears only the demo; **Export demo result** saves it.
+
+Unsupported prompts are answered with the list of supported scenarios — Mock Mode
+never invents a result. External HTTP is blocked in Mock Mode (`permission_denied`).
+Switch back with the header chip; switching mid-run cancels the run after a confirmation.
+
 ## Choosing a provider
 
 | Provider | Base URL | Notes |

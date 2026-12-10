@@ -13,6 +13,10 @@ tools, workspace, checkpoints and execution trace all live in the page; the only
 network call is to the OpenAI-compatible provider the user configures. There is
 no agent server, no account and no telemetry.
 
+- **No API key?** Press **Try Demo — No API Key Required** (`app/?mode=mock`):
+  twelve scenarios (M01–M12) run on the same graph, tools, workspace and
+  checkpointer with a simulated model, an isolated demo workspace, zero network
+  calls and clearly labelled `SIMULATED` tokens. See `MOCK_MODE_SPEC.md`.
 - **Runtime**: official `@langchain/langgraph` 1.7.7 — one `StateGraph`, a
   conditional edge, an iterative tool loop, `streamEvents` token streaming,
   iteration cap, cancellation, tool-failure recovery, execution trace and human
@@ -36,7 +40,7 @@ no agent server, no account and no telemetry.
 npm ci
 npm run dev          # http://localhost:5173/PKPilot0025/
 npm run build        # static site in dist/
-npm test             # unit + integration (76 tests)
+npm test             # unit + integration
 npm run test:e2e     # Chromium E2E on the production build
 ```
 

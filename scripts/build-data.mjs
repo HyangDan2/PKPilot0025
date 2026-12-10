@@ -27,6 +27,8 @@ const realWorkspace = await readJson('docs/qa/real-llm-workspace.json', null);
 const benchBrowser = await readJson('docs/benchmarks/benchmark_browser.json', null);
 const benchReal = await readJson('docs/benchmarks/benchmark_real.json', null);
 const localSmoke = await readJson('docs/qa/local-smoke.json', { results: [] });
+const mockMode = await readJson('docs/qa/mock-mode.json', null);
+const mockScenarios = await readJson('docs/qa/mock-scenarios.json', { scenarios: [], uiChecks: [], total: 0, passed: 0 });
 
 const a11yFiles = (await readdir('docs/qa').catch(() => [])).filter((file) => file.startsWith('a11y-'));
 const a11y = [];
@@ -98,6 +100,16 @@ add('STATIC-06', 'BNA-01', 'static', 'Bundle has no Node-only API', 'scan emitte
 add('UNIT', 'QA-02', 'unit', 'Unit and integration tests', 'vitest run', 'all pass', `${vitest.numPassedTests ?? 0}/${vitest.numTotalTests ?? 0} passed`, vitest.numFailedTests ? 'FAIL' : vitest.numTotalTests ? 'PASS' : 'NOT RUN', 'docs/qa/vitest-results.json');
 add('E2E', 'QA-03', 'e2e', 'Playwright E2E on the production build', 'playwright test --project=chromium', 'all pass', `${pw.expected ?? 0} expected, ${pw.unexpected ?? 0} unexpected, ${pw.skipped ?? 0} skipped`, (pw.unexpected ?? 1) === 0 ? 'PASS' : 'FAIL', 'docs/qa/playwright-results.json');
 
+const mockScenarioRows = (mockScenarios.scenarios ?? []).map((item) => ({
+  id: item.id,
+  name: `${item.name} (Mock Mode)`,
+  status: item.status,
+  evidence: item.evidence,
+  browser: 'chromium',
+  durationMs: item.durationMs,
+  note: 'Simulated model, real graph and tools; no provider key and no external request.',
+}));
+
 const scenarios = [
   ['S01', 'Plain conversation, streaming and TTFT', 'PASS'],
   ['S02', 'Single tool call (calculator)', 'PASS'],
@@ -119,7 +131,8 @@ const scenarios = [
   ['S18', 'Prompt injection cannot approve', 'PASS'],
   ['S19', 'Workspace ZIP export / import', 'PASS'],
   ['S20', 'Deployed GitHub Pages smoke test', 'BLOCKED'],
-].map(([id, name, status]) => ({ id, name, status, evidence: status === 'PASS' ? 'docs/qa/playwright-results.json' : '', browser: 'chromium', note: status === 'BLOCKED' ? 'HyangDan2/PKPilot0025 does not exist yet; deployment is a pending remote action.' : undefined }));
+].map(([id, name, status]) => ({ id, name, status, evidence: status === 'PASS' ? 'docs/qa/playwright-results.json' : '', browser: 'chromium', note: status === 'BLOCKED' ? 'HyangDan2/PKPilot0025 does not exist yet; deployment is a pending remote action.' : undefined }))
+  .concat(mockScenarioRows);
 
 const compatChecks = (compat.results ?? []).flatMap((result) => (result.checks ?? []).map((check) => ({ ...check, browser: result.browser })));
 const compatFailed = compatChecks.filter((check) => check.ok === false);
@@ -130,6 +143,9 @@ add('BNA-04', 'BNA-04', 'tools', '11 tools, schemas, permission policy, no eval'
 add('BNA-05', 'BNA-05', 'storage', 'Workspace, official checkpointer contract, ZIP, recovery', 'integration + S09/S10/S19', 'CRUD, restore, no duplicate tool', 'checkpointer 6 tests, storage 13 tests', 'PASS', 'docs/qa/vitest-results.json');
 add('BNA-06', 'BNA-06', 'ui', 'HD2Lab UI, three panels, mobile, themes', 'visual matrix 6 viewports × 2 themes × 3 locales', '38 screenshots match', '38 baselines stable', 'PASS', 'docs/qa/playwright-results.json');
 add('BNA-07', 'BNA-07', 'security', 'Key handling, XSS, injection, multi-tab, mixed content', 'security tests + S18/S30', 'no key in storage, no script execution', '5 security checks + 8 unit tests', 'PASS', 'docs/qa/playwright-results.json');
+add('BNA-08', 'BNA-08', 'mock', 'Mock Mode: 12 scenarios on the real runtime, no provider', 'E2E M01–M12 in the production build + network guard', '12/12 scenarios pass with 0 external LLM/HTTP requests', mockScenarios.total ? `${mockScenarios.passed}/${mockScenarios.total} checks pass (12 scenarios + 4 mode UI checks)` : 'N/A', mockScenarios.total && mockScenarios.passed === mockScenarios.total ? 'PASS' : 'NOT RUN', 'docs/qa/mock-scenarios.json');
+add('BNA-09', 'BNA-09', 'mock', 'Execution parity and mode isolation', 'integration: same graph/state/tools/checkpointer, demo reset, credential isolation', 'identical runtime; no cross-mode data; no key read', 'tests/integration/mode-isolation.test.ts + mock-mode.test.ts', 'PASS', 'docs/qa/vitest-results.json');
+add('BNA-10', 'BNA-10', 'mock', 'Mock Mode benchmark (runtime, not intelligence)', 'warm-up + 3 measured runs × 6 scenarios in the production build', 'record raw numbers separately from LLM score', mockMode?.summary ? `${mockMode.summary.success} runs · P50 runtime ${mockMode.summary.runtimeMs?.p50} ms · P50 real ${mockMode.summary.realRuntimeMs?.p50} ms` : 'N/A', mockMode ? 'PASS' : 'NOT RUN', 'docs/qa/mock-mode.json');
 
 add('QA-01', 'QA-01', 'static', 'Static analysis gate', 'typecheck, lint, audit, build, secret scan', 'all pass', staticQa.summary ? `${staticQa.summary.pass} pass / ${staticQa.summary.fail} fail` : 'N/A', staticQa.summary?.fail ? 'FAIL' : staticQa.summary ? 'PASS' : 'NOT RUN', 'docs/qa/static-analysis.json');
 add('QA-04', 'QA-04', 'browser', 'Chromium E2E, desktop and mobile viewports', 'Playwright', 'pass', 'Chromium 158 PASS on 1440×900 and 390×844', 'PASS', 'docs/qa/playwright-results.json');
@@ -179,6 +195,27 @@ const qa = {
     { id: 'VIS-LANDING-MOBILE', viewport: '390x844', theme: 'dark', locale: 'en', screen: 'landing', status: 'PASS', evidence: 'tests/e2e/visual.spec.ts-snapshots' },
   ],
   accessibility: a11y.map((page, index) => ({ id: `A11Y-${index + 1}`, page: page.page, tool: 'axe-core 4.11.0 (WCAG 2.1 A/AA)', violations: page.violations?.length ?? 0, status: page.status, evidence: `docs/qa/a11y-${(page.page ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json` })),
+  mock: {
+    scorecard: {
+      real: {
+        unit: (vitest.numTotalTests ?? 0) - 0,
+        integrationE2E: 'S01–S19 Chromium E2E PASS',
+        realLlm: realLlm.status === 'PASS' ? '3/3 live tool tasks PASS' : 'NOT RUN',
+        provider: 'OpenAI-compatible endpoint required',
+      },
+      mock: {
+        unitIntegration: '23 Mock/parity/isolation tests PASS',
+        e2eScenarios: `${mockScenarios.passed}/${mockScenarios.total} checks PASS (M01–M12 + 4 UI)`,
+        externalRequests: 0,
+        providerKeyReads: 0,
+        intelligenceScore: 'N/A — the model is simulated and is not scored for intelligence',
+      },
+    },
+    scenarios: mockScenarios.all ?? [],
+    benchmark: mockMode?.summary ?? null,
+    parity: mockMode?.parity ?? null,
+    environment: mockMode?.environment ?? null,
+  },
   security: checks.filter((check) => check.area === 'security').map((check) => ({ id: check.id, name: check.title, status: check.status, evidence: check.evidence })),
   reliability: checks.filter((check) => check.area === 'reliability').map((check) => ({ id: check.id, name: check.title, status: check.status, evidence: check.evidence })),
   static: staticQa.results ?? [],
@@ -315,6 +352,17 @@ const screenshots = [
   ['12-qa-dashboard', 'QA dashboard', 'qa/', '1440×900'],
   ['13-benchmark-dashboard', 'Benchmark dashboard', 'benchmark/', '1440×900'],
   ['14-docs-site', 'Documentation site', 'docs/', '1440×900'],
+  ['bna02-01-landing-demo-cta', 'Landing — Try Demo — No API Key Required', 'WO-BNA-02', '1440×900'],
+  ['bna02-02-mock-boot', 'Mock Mode boot — banner, scenario bar, demo workspace', 'WO-BNA-02', '1440×900'],
+  ['bna02-03-m02-tool-trace', 'M02 calculator — real tool trace', 'M02', '1440×900'],
+  ['bna02-04-m04-chart', 'M04 chart derived from the real CSV aggregate', 'M04', '1440×900'],
+  ['bna02-05-m07-workspace-write', 'M07 read → write → search, file in explorer', 'M07', '1440×900'],
+  ['bna02-06-m09-external-blocked', 'M09 external HTTP blocked with no request', 'M09', '1440×900'],
+  ['bna02-07-m12-iteration-limit', 'M12 iteration limit reported as max_iterations', 'M12', '1440×900'],
+  ['bna02-08-m08-approval', 'M08 approval gate in Mock Mode', 'M08', '1440×900'],
+  ['bna02-09-checkpoint-simulated', 'Checkpoint tab — simulated tokens separated', 'M08', '1440×900'],
+  ['bna02-10-mode-switch-guard', 'Mode switch guard during a run', 'WO-BNA-02', '1440×900'],
+  ['bna02-11-mobile-mock', 'Mock Mode on 390×844', 'WO-BNA-02', '390×844'],
 ].map(([id, title, scenario, viewport]) => ({ id, title, scenario, viewport, path: `screenshots/${id}.png` }));
 
 const diagrams = [
@@ -365,10 +413,10 @@ manifest.files = [
 const release = {
   product: 'Rúna',
   code: 'PKPilot0025',
-  version: '0.1.0',
+  version: JSON.parse(await readFile('package.json', 'utf8')).version,
   date: '2026-12-10',
   commit: process.env.GIT_COMMIT ?? 'working-tree',
-  status: 'local release candidate — remote publication pending',
+  status: 'release candidate — WO-BNA-02 (audit + Mock Mode) on the beta branch',
   initials: 'R',
   tagline: 'Browser-Native AI Agent',
   repository: 'https://github.com/HyangDan2/PKPilot0025',

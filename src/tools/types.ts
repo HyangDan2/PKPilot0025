@@ -37,6 +37,12 @@ export type ToolContext = {
   httpTimeoutMs: number;
   maxHttpBytes: number;
   maxReadBytes: number;
+  /**
+   * Mock Mode sets this to false. The tool registry stays identical in both
+   * modes (execution parity), but no tool may leave the browser while the
+   * demo is running.
+   */
+  externalNetworkAllowed?: boolean;
 };
 
 export type ToolOutput<T = unknown> = {

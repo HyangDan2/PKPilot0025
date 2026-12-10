@@ -1,7 +1,7 @@
 {
   "product": "Rúna",
   "code": "PKPilot0025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "basePath": "/PKPilot0025/",
   "stack": {
     "runtime": "1.7.7",
@@ -42,5 +42,5 @@
     "charts": "docs/charts/"
   },
   "releaseManifest": "RELEASE_MANIFEST.json",
-  "generatedAt": "2026-12-09T18:23:20.514Z"
+  "generatedAt": "2026-12-10T01:13:33.345Z"
 }

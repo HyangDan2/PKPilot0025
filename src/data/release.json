@@ -1,10 +1,10 @@
 {
   "product": "Rúna",
   "code": "PKPilot0025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "date": "2026-12-10",
-  "commit": "6583767",
-  "status": "local release candidate — remote publication pending",
+  "commit": "working-tree",
+  "status": "release candidate — WO-BNA-02 (audit + Mock Mode) on the beta branch",
   "initials": "R",
   "tagline": "Browser-Native AI Agent",
   "repository": "https://github.com/HyangDan2/PKPilot0025",

@@ -12,6 +12,12 @@ const root = process.cwd();
 const release = JSON.parse(await readFile('src/data/release.json', 'utf8'));
 const qa = JSON.parse(await readFile('src/data/qa.json', 'utf8'));
 const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+let liveSmoke = null;
+try {
+  liveSmoke = JSON.parse(await readFile('docs/qa/live-smoke.json', 'utf8'));
+} catch {
+  liveSmoke = null;
+}
 
 const git = (args, fallback = '') => {
   try {
@@ -33,7 +39,7 @@ async function walk(dir, out = []) {
   return out;
 }
 
-const rootDocs = ['README.md', 'ARCHITECTURE.md', 'USER_GUIDE.md', 'DEVELOPER_GUIDE.md', 'SECURITY.md', 'QA_REPORT.md', 'ENGINEERING_REPORT.md', 'KNOWN_LIMITATIONS.md', 'CLOSURE_REPORT.md', 'CHANGELOG.md', 'LICENSE', 'package.json'];
+const rootDocs = ['README.md', 'ARCHITECTURE.md', 'USER_GUIDE.md', 'DEVELOPER_GUIDE.md', 'SECURITY.md', 'QA_REPORT.md', 'ENGINEERING_REPORT.md', 'KNOWN_LIMITATIONS.md', 'CLOSURE_REPORT.md', 'CHANGELOG.md', 'LICENSE', 'package.json', 'CODE_AUDIT_REPORT.md', 'CODE_AUDIT_FINDINGS.json', 'EXECUTION_PARITY_REPORT.md', 'MOCK_MODE_SPEC.md', 'MOCK_QA_REPORT.md'];
 const artifacts = [];
 for (const file of [...rootDocs, ...(await walk('docs')), ...(await walk('dist'))]) {
   const bytes = await readFile(file);
@@ -53,7 +59,7 @@ const manifest = {
   workingTreeDirty: dirty,
   license: 'MIT',
   repository: release.repository,
-  repositoryStatus: 'not created yet — no remote push, no Pages deployment, no tag',
+  repositoryStatus: liveSmoke?.status === 'PASS' ? `published — ${liveSmoke.url} (live smoke ${liveSmoke.generatedAt})` : 'repository exists; Pages deployment not verified',
   routes: {
     landing: '/PKPilot0025/',
     app: '/PKPilot0025/app/',

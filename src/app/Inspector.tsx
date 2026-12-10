@@ -203,6 +203,8 @@ export function Inspector({
       JSON.stringify(
         {
           status: snapshot.status,
+          mode: snapshot.mode,
+          mock: snapshot.mock,
           currentNode: snapshot.currentNode ?? null,
           iterations: snapshot.iterations,
           messages: snapshot.messages.length,
@@ -223,6 +225,12 @@ export function Inspector({
     <aside className="inspector" aria-label={t('inspector.title')}>
       <div className="inspector-metrics">
         <div className="metric">
+          <span className="metric-label">{t('mode.executionMode')}</span>
+          <span className={`metric-value ${snapshot.mode === 'mock' ? 'is-mock' : ''}`} data-testid="execution-mode" data-mode={snapshot.mode}>
+            {snapshot.mode === 'mock' ? t('mode.mock') : t('mode.real')}
+          </span>
+        </div>
+        <div className="metric">
           <span className="metric-label">{t('inspector.currentNode')}</span>
           <span className="metric-value">{snapshot.currentNode ?? t('inspector.idle')}</span>
         </div>
@@ -232,7 +240,9 @@ export function Inspector({
         </div>
         <div className="metric">
           <span className="metric-label">{t('inspector.tokens')}</span>
-          <span className="metric-value" data-metric="tokens">{snapshot.tokens.total}</span>
+          <span className="metric-value" data-metric="tokens" title={snapshot.mock ? t('mode.simulatedTokens') : undefined}>
+            {snapshot.mock ? t('mode.simulated') : snapshot.tokens.total}
+          </span>
         </div>
         <div className="metric">
           <span className="metric-label">{t('inspector.ttft')}</span>
@@ -273,8 +283,15 @@ export function Inspector({
               <dl className="kv">
                 <dt>{t('inspector.llmCalls')}</dt><dd>{snapshot.metrics.llmCalls}</dd>
                 <dt>{t('inspector.toolCalls')}</dt><dd>{snapshot.metrics.toolCalls}</dd>
-                <dt>{t('inspector.tokenInput')}</dt><dd>{n(snapshot.tokens.input)}</dd>
-                <dt>{t('inspector.tokenOutput')}</dt><dd>{n(snapshot.tokens.output)}</dd>
+                <dt>{t('inspector.tokenInput')}</dt><dd>{snapshot.mock ? t('mode.notAvailable') : n(snapshot.tokens.input)}</dd>
+                <dt>{t('inspector.tokenOutput')}</dt><dd>{snapshot.mock ? t('mode.notAvailable') : n(snapshot.tokens.output)}</dd>
+                {snapshot.mock ? (
+                  <>
+                    <dt>{t('mode.streamDelay')}</dt><dd data-metric="simulated-delay">{formatDuration(snapshot.mock.streamDelayMs)}</dd>
+                    <dt>{t('mode.realLatency')}</dt><dd data-metric="real-latency">{formatDuration(Math.max(0, (snapshot.metrics.totalMs ?? 0) - snapshot.mock.streamDelayMs))}</dd>
+                    <dt>{t('mode.activeScenario')}</dt><dd>{snapshot.mock.scenarioId ?? t('mode.none')}</dd>
+                  </>
+                ) : null}
                 <dt>{t('inspector.lastSaved')}</dt><dd>{snapshot.checkpoint.at ? time(snapshot.checkpoint.at) : '—'}</dd>
               </dl>
             </div>

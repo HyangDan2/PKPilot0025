@@ -156,3 +156,14 @@ done.
 2. Run Firefox/WebKit on a host with GTK/WebKit libraries → QA-04 PASS.
 3. Re-run `npm run data` and `scripts/build-release.mjs` to update the
    dashboards and manifest with those results.
+
+
+## WO-BNA-02 update (2026-12-10)
+
+This qa predates the audit and Mock Mode work. The current numbers and evidence are:
+
+- Audit: `CODE_AUDIT_REPORT.md` / `CODE_AUDIT_FINDINGS.json` (26 findings, 22 fixed, 4 open).
+- Mock Mode: `MOCK_MODE_SPEC.md`, `MOCK_QA_REPORT.md`, 16/16 Chromium E2E (`docs/qa/mock-scenarios.json`).
+- Parity: `EXECUTION_PARITY_REPORT.md`.
+- Benchmark: `docs/benchmarks/benchmark_mock.json` (18/18 runs; P50 real runtime 60 ms excluding simulated delay).
+- Dashboards: `src/data/qa.json` now carries a separated Real/Mock scorecard (`mock`).

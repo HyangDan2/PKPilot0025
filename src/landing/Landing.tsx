@@ -65,6 +65,9 @@ export function Landing() {
           <a className="btn btn-primary" href={`${BASE}app/`}>
             Launch application <Icon name="external" size={13} />
           </a>
+          <a className="btn btn-demo" data-testid="landing-demo-cta" href={`${BASE}app/?mode=mock`}>
+            Try demo
+          </a>
         </div>
       </header>
 
@@ -82,11 +85,11 @@ export function Landing() {
               No agent server. No account. Your key, your endpoint, your browser.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary btn-lg" href={`${BASE}app/`}>
+              <a className="btn btn-primary btn-lg" data-testid="hero-launch" href={`${BASE}app/`}>
                 Launch application <Icon name="chevronRight" size={14} />
               </a>
-              <a className="btn btn-lg" href={`${BASE}docs/`}>
-                Read the documentation
+              <a className="btn btn-lg btn-demo" data-testid="hero-demo" href={`${BASE}app/?mode=mock`}>
+                <Icon name="sparkle" size={14} /> Try Demo — No API Key Required
               </a>
             </div>
             <dl className="hero-meta">
@@ -182,8 +185,10 @@ export function Landing() {
           </ol>
           <p className="honesty-note">
             <Icon name="info" size={14} />
-            Rúna needs an OpenAI-compatible LLM endpoint. Without a provider key the workspace and inspector open, but the agent cannot run.
-            Real-provider verification status is published in the <a href={`${BASE}qa/`}>QA dashboard</a> — never assumed.
+            Rúna needs an OpenAI-compatible LLM endpoint for Real Mode. With no key, press{' '}
+            <a href={`${BASE}app/?mode=mock`}>Try Demo — No API Key Required</a>: a simulated model on the same real graph, tools,
+            workspace and checkpointer, with no network calls. Real-provider verification status is published in the{' '}
+            <a href={`${BASE}qa/`}>QA dashboard</a> — never assumed.
           </p>
         </section>
 
