@@ -5,12 +5,25 @@ counted as a PASS in the QA report.
 
 ## Environment blocks
 
-### 1. GitHub Pages deployment — see the release report
-`HyangDan2/PKPilot0025` now exists as a public repository, so the WO-BNA-01
-blocker is resolved. WO-BNA-02 pushes `beta`, merges to `main`, deploys through
-`.github/workflows/pages.yml` and records the live smoke result in
-`docs/qa/live-smoke.json`. If a permission boundary stops the workflow, the exact
-error is reported instead of being worked around.
+### 1. GitHub Pages deployment — BLOCKED by a GitHub App permission boundary
+The repository exists (public, empty) and the release is committed locally on
+`beta`, but GitHub rejects the first push:
+
+```
+! [remote rejected] beta -> beta (refusing to allow a GitHub App to create or
+update workflow `.github/workflows/pages.yml` without `workflows` permission)
+```
+
+The app installation has `contents:write` and `actions:write` but no
+`workflows:write` or `pages:write`. Because the repository is empty, the baseline
+commit that adds `.github/workflows/pages.yml` is part of the first push; rewriting
+history to drop it would remove the recorded baseline and CI, so it was not done.
+
+**Unblock:** grant *Workflows: read and write* and *Pages: read and write* to the
+app installation (https://github.com/settings/installations/179718766), then push
+`beta`, merge to `main`, enable Pages (GitHub Actions), run
+`scripts/smoke-deployed.mjs` against the live URL and push the `v0.2.0` tag.
+Evidence: `docs/qa/live-smoke.json` (status BLOCKED, exact error).
 
 ### 2. Firefox E2E — BLOCKED
 The QA container has no GTK libraries. Firefox exits with

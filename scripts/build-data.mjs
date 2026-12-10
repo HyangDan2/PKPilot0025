@@ -27,6 +27,7 @@ const realWorkspace = await readJson('docs/qa/real-llm-workspace.json', null);
 const benchBrowser = await readJson('docs/benchmarks/benchmark_browser.json', null);
 const benchReal = await readJson('docs/benchmarks/benchmark_real.json', null);
 const localSmoke = await readJson('docs/qa/local-smoke.json', { results: [] });
+const liveSmoke = await readJson('docs/qa/live-smoke.json', null);
 const mockMode = await readJson('docs/qa/mock-mode.json', null);
 const mockScenarios = await readJson('docs/qa/mock-scenarios.json', { scenarios: [], uiChecks: [], total: 0, passed: 0 });
 
@@ -153,7 +154,7 @@ add('QA-04-FIREFOX', 'QA-04', 'browser', 'Firefox E2E', 'Playwright firefox', 'p
 add('QA-04-WEBKIT', 'QA-04', 'browser', 'WebKit E2E', 'Playwright webkit', 'pass', 'BLOCKED: WebKit revision for Playwright 1.56 missing; newPage closes', 'BLOCKED', 'docs/qa/browser-matrix.json');
 add('QA-05', 'QA-05', 'real-llm', 'Real provider tool calling', 'live OpenAI-compatible endpoint (Pollinations anonymous)', 'tool call + execution', `${realLlm.tasks?.filter((task) => task.status === 'PASS').length ?? 0}/3 tasks PASS (calculator, datetime, workspace write/read)`, realLlm.status === 'PASS' ? 'PASS' : 'FAIL', 'docs/qa/real-llm.json');
 add('QA-06', 'QA-06', 'benchmark', 'Fixture benchmark and browser metrics', '30 tasks + 10 latency repeats', 'record real numbers', benchBrowser ? `${benchBrowser.summary.success}/30 pass, P50 ${benchBrowser.summary.latencyP50} ms` : 'N/A', benchBrowser ? 'PASS' : 'NOT RUN', 'docs/benchmarks/benchmark_browser.json');
-add('QA-07', 'QA-07', 'deployment', 'GitHub Pages deployment and live smoke', 'push, Pages build, HTTP 200 routes', 'all routes 200', localSmoke.results?.length ? 'Local production routes 200/404 correct; remote deployment pending repository creation' : 'N/A', 'BLOCKED', 'docs/qa/local-smoke.json');
+add('QA-07', 'QA-07', 'deployment', 'GitHub Pages deployment and live smoke', 'push, Pages build, HTTP 200 routes', 'all routes 200', liveSmoke?.status === 'PASS' ? `Live ${liveSmoke.url} verified` : liveSmoke?.status === 'BLOCKED' ? `BLOCKED: ${liveSmoke.error}` : localSmoke.results?.length ? 'Local production routes 200/404 correct; remote deployment pending' : 'N/A', liveSmoke?.status === 'PASS' ? 'PASS' : 'BLOCKED', liveSmoke ? 'docs/qa/live-smoke.json' : 'docs/qa/local-smoke.json');
 
 add('A11Y-01', 'BNA-06', 'accessibility', 'WCAG 2.1 AA automated checks', 'axe-core on 6 pages', '0 serious/critical', `${a11yPass}/${a11y.length} pages pass`, a11y.length && a11yPass === a11y.length ? 'PASS' : 'FAIL', 'docs/qa/a11y-application.json');
 add('SEC-UI-01', 'BNA-07', 'security', 'Model HTML cannot execute', 'S30 XSS payload', 'no script/img/link executed', 'PASS', 'PASS', 'docs/qa/playwright-results.json');

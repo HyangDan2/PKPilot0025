@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T01:13:28.626Z",
+  "generatedAt": "2026-12-10T01:18:08.299Z",
   "commit": "working-tree",
   "totals": {
     "pass": 29,
@@ -482,9 +482,9 @@
       "title": "GitHub Pages deployment and live smoke",
       "method": "push, Pages build, HTTP 200 routes",
       "expected": "all routes 200",
-      "actual": "Local production routes 200/404 correct; remote deployment pending repository creation",
+      "actual": "BLOCKED: ! [remote rejected] beta -> beta (refusing to allow a GitHub App to create or update workflow `.github/workflows/pages.yml` without `workflows` permission)",
       "status": "BLOCKED",
-      "evidence": "docs/qa/local-smoke.json",
+      "evidence": "docs/qa/live-smoke.json",
       "date": "2026-12-10",
       "environment": "Chromium 158 headless · local production build",
       "commit": "working-tree"

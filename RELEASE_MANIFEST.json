@@ -3,10 +3,10 @@
   "code": "PKPilot0025",
   "version": "0.2.0",
   "date": "2026-12-10",
-  "generatedAt": "2026-12-10T01:16:20.817Z",
-  "commit": "2dd65ec",
-  "builtFrom": "2dd65ec",
-  "workingTreeDirty": false,
+  "generatedAt": "2026-12-10T01:18:11.997Z",
+  "commit": "ae883b8",
+  "builtFrom": "ae883b8",
+  "workingTreeDirty": true,
   "license": "MIT",
   "repository": "https://github.com/HyangDan2/PKPilot0025",
   "repositoryStatus": "repository exists; Pages deployment not verified",
@@ -385,6 +385,11 @@
       "sha256": "2be3f41f7b11c736cdcee6c36b412a4864163bcbb1fdcdb9f3a89e0cfeb1604d"
     },
     {
+      "path": "docs/qa/live-smoke.json",
+      "bytes": 1575,
+      "sha256": "86b2407792f2c400fd50377825f5a5222a8c969ad71c2fd1f682ac0ea10895f6"
+    },
+    {
       "path": "docs/qa/local-smoke.json",
       "bytes": 1086,
       "sha256": "c21ac074597b24480c2e8680bfa510efc8a9a10df84a4acac5379c8865e08bb3"
@@ -687,29 +692,29 @@
       "sha256": "3d008c84ef2ab24f232795b7a02d2f18692a12cc541b17f5d75f9d5726c9d657"
     },
     {
-      "path": "dist/assets/benchmark-Bkx2i-fX.js",
-      "bytes": 56555,
-      "sha256": "bb58617c514c9c0bf0b8367634c0d51bef0e75d7da05dadfbb108535cea37a77"
+      "path": "dist/assets/benchmark-BNNW3nQu.js",
+      "bytes": 56632,
+      "sha256": "4cae945a7784d23a190ed3cdfef5a009af1cbb76b3052683445b762a45397a00"
     },
     {
-      "path": "dist/assets/benchmark-Bkx2i-fX.js.map",
+      "path": "dist/assets/benchmark-BNNW3nQu.js.map",
       "bytes": 18683,
-      "sha256": "f2c39f9f892d5f26bdd642bfe214a68f3c6def7d8385bb5aabdaaa481b0b83d3"
+      "sha256": "1fe2d14fbd34660587adc084a70c732c417c2794bd4d2869654f01083d1e39a1"
     },
     {
-      "path": "dist/assets/benchmark-DHi8dFZH.js.map",
+      "path": "dist/assets/benchmark-oSqAg0QC.js.map",
       "bytes": 102,
-      "sha256": "cb77cc6514bb75d6c30417a0a41c59e1631fc51e4967bf712b270ad7430b0e60"
+      "sha256": "efe60229d2f54127e8a6dec1d8861860980830410c1a200cd80c0647fd7ee081"
     },
     {
-      "path": "dist/assets/charts-D5KRpdFA.js",
+      "path": "dist/assets/charts-Dh_R8TgL.js",
       "bytes": 4859,
-      "sha256": "ff2a3fa3c044ba58cf5ad5e658c9a6ba7ae0679a573ee5d896662c9a48e2c43e"
+      "sha256": "6f222bfbd2318222f787693bacf2d90170c83562c9905bd1101479c5ecacdd02"
     },
     {
-      "path": "dist/assets/charts-D5KRpdFA.js.map",
+      "path": "dist/assets/charts-Dh_R8TgL.js.map",
       "bytes": 13348,
-      "sha256": "009b4f1d20f31a1ea2c6f303d3f10ae9adabb42ac1da1281cec49afa8506ef24"
+      "sha256": "7ccbc140bd0d47913b3b48aa1ff8b6a8fca874af216450620248d337e607cc71"
     },
     {
       "path": "dist/assets/docs-DPacZMhl.js",
@@ -762,19 +767,19 @@
       "sha256": "8b55c64ba0e3e53b81f797ae207c4bff6bd81ad388e80231733c56bdf9fcebec"
     },
     {
-      "path": "dist/assets/main-dashboard-B0yV1Ku_.js",
-      "bytes": 64146,
-      "sha256": "2660b4bbe463363c8c579914ab64aa649551f859670a815857a8fdaf57615be0"
-    },
-    {
-      "path": "dist/assets/main-dashboard-B0yV1Ku_.js.map",
-      "bytes": 93410,
-      "sha256": "d5d1884a55e4540debe3ee15fbbaf9bac5ffd570b34422e5c2859438ee0901a9"
-    },
-    {
       "path": "dist/assets/main-dashboard-BZRFkOD3.css",
       "bytes": 16662,
       "sha256": "75c181c9994a7c9b76da3c9ae29184a096c59034eb3c8d54e5e5e5fecb2d93b5"
+    },
+    {
+      "path": "dist/assets/main-dashboard-CqD5XjsJ.js",
+      "bytes": 64145,
+      "sha256": "5d7443f361b143f23f9bf002eb0619de24a211275075483869058495b30d403e"
+    },
+    {
+      "path": "dist/assets/main-dashboard-CqD5XjsJ.js.map",
+      "bytes": 93410,
+      "sha256": "cd2b53dcb80e611c88eea4d48abb01241ccab3e70d6507fa132af5695482c053"
     },
     {
       "path": "dist/assets/Markdown-D_J4Dw4j.js",
@@ -797,9 +802,9 @@
       "sha256": "f2a8cc823b1615893573886c29ff7d37caa49d054480ceb2d7fbdad13ffcbb68"
     },
     {
-      "path": "dist/assets/qa-D7gu6fCj.js.map",
+      "path": "dist/assets/qa-luIKd2ew.js.map",
       "bytes": 95,
-      "sha256": "34cc5a5161438ca9c003a74f725f09a72134997cbe0822ef535e75d26906b1f1"
+      "sha256": "bd85a85d7b0d3163de20451313378e8fe455173254e7396d14bed4fc055815ae"
     },
     {
       "path": "dist/assets/react-Bfuij6NQ.js",
@@ -822,14 +827,14 @@
       "sha256": "d0341c67c10fa2f823fb815710d58fcc27290cb36e2885a2ace8ece7b2a080c8"
     },
     {
-      "path": "dist/assets/report-OVJRJY2I.js.map",
+      "path": "dist/assets/report-Dn7df0kp.js.map",
       "bytes": 99,
-      "sha256": "bdbfffee93b035253ca73ada61953af7c16661ea6315be7f6cb41ad5cc7d0ba6"
+      "sha256": "a13ff6441134ce36fcd49795954c0141b13981c70d07507012b87afa3d6c6173"
     },
     {
       "path": "dist/benchmark/index.html",
       "bytes": 1452,
-      "sha256": "f36cbe5f81411e2df6290a327ea96d599a2a00dfa34ab425548f5b2c8564326f"
+      "sha256": "e8f13ca9ca2298781cde463d26e09cdf228654753ece9f5cc0b00606c60729eb"
     },
     {
       "path": "dist/brand/hd2lab-apple-touch-official.png",
@@ -944,7 +949,7 @@
     {
       "path": "dist/charts/index.html",
       "bytes": 795,
-      "sha256": "caf2c6d8be505d7678ada003dcd8afb8d5f38ec5f41ff6c421cb171547512fed"
+      "sha256": "16bd8ff86b0204478e584884f19757bb8cdce060734b84eecb207c263ec30387"
     },
     {
       "path": "dist/diagrams/01-system-architecture.svg",
@@ -1039,12 +1044,12 @@
     {
       "path": "dist/qa/index.html",
       "bytes": 1431,
-      "sha256": "1e2904528db47a134b48816d7a56a4de6d28792718c6910412b81aaff5f3afca"
+      "sha256": "481660884333d310b40e9c52f2c99ea5d2bfb755dd1e5c228b0f4878c2273b1d"
     },
     {
       "path": "dist/report/index.html",
       "bytes": 1458,
-      "sha256": "2d45a4c703b7e6f78c3cf45fc7ed5fe96d1a454e996ec69bb7de04251ac8848e"
+      "sha256": "853206a7f8231de4b2d56ebafadcd143f9092cfb3fe4c500fdb69c8dc9058b7d"
     },
     {
       "path": "dist/screenshots/01-onboarding.png",
@@ -1122,10 +1127,10 @@
       "sha256": "890e8fa2f3aa3f1966f949198b74a4cb9199ab735e6e3049ad9f772a8e62d905"
     }
   ],
-  "artifactCount": 217,
+  "artifactCount": 218,
   "package": {
     "path": "release/runa-pkpilot0025-v0.2.0.zip",
-    "bytes": 11805858,
-    "sha256": "4cd9693871ed00c65d12986fb52ad2581e139234f5ba2a5facbaa2ec53c7b455"
+    "bytes": 11806848,
+    "sha256": "d540dcf781c527ca80d56944442ddb8c7660d039a7d8da6273efca00c91e79e0"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T01:13:28.613Z",
+  "generatedAt": "2026-12-10T01:18:08.295Z",
   "environment": {
     "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
     "viewport": "1440x900",
@@ -44,15 +44,15 @@
       "kind": "css"
     },
     {
-      "file": "assets/benchmark-BTypxHFz.js",
-      "rawBytes": 56555,
-      "gzipBytes": 11822,
+      "file": "assets/benchmark-BNNW3nQu.js",
+      "rawBytes": 56632,
+      "gzipBytes": 11864,
       "kind": "js"
     },
     {
-      "file": "assets/charts-x4ht0RdH.js",
+      "file": "assets/charts-Dh_R8TgL.js",
       "rawBytes": 4859,
-      "gzipBytes": 2194,
+      "gzipBytes": 2196,
       "kind": "js"
     },
     {
@@ -68,16 +68,16 @@
       "kind": "css"
     },
     {
+      "file": "assets/landing-BZuXk5XH.js",
+      "rawBytes": 12446,
+      "gzipBytes": 3797,
+      "kind": "js"
+    },
+    {
       "file": "assets/landing-BeTquSjg.css",
       "rawBytes": 8825,
       "gzipBytes": 1980,
       "kind": "css"
-    },
-    {
-      "file": "assets/landing-C9LsN9oQ.js",
-      "rawBytes": 12446,
-      "gzipBytes": 3796,
-      "kind": "js"
     },
     {
       "file": "assets/langgraph-M9TT0jBX.js",
@@ -92,9 +92,9 @@
       "kind": "css"
     },
     {
-      "file": "assets/main-dashboard-i5hnt-CW.js",
-      "rawBytes": 64146,
-      "gzipBytes": 18230,
+      "file": "assets/main-dashboard-CqD5XjsJ.js",
+      "rawBytes": 64145,
+      "gzipBytes": 18229,
       "kind": "js"
     },
     {
@@ -110,19 +110,19 @@
       "kind": "js"
     },
     {
-      "file": "assets/release-C-UlgY5U.js",
+      "file": "assets/release-BJaSqoCu.js",
       "rawBytes": 159,
       "gzipBytes": 163,
       "kind": "js"
     }
   ],
   "bundleTotals": {
-    "raw": 1960649,
-    "gzip": 569091
+    "raw": 1960725,
+    "gzip": 569135
   },
   "initial": {
     "appGzipBytes": 450377,
-    "landingGzipBytes": 69444
+    "landingGzipBytes": 69445
   },
   "load": {
     "domInteractiveMs": 13,

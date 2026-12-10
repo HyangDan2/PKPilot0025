@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T01:13:29.225Z",
+  "generatedAt": "2026-12-10T01:18:08.788Z",
   "commit": "working-tree",
   "modules": [
     {
@@ -905,7 +905,7 @@
     {
       "id": "EV-QA-07",
       "label": "GitHub Pages deployment and live smoke",
-      "path": "docs/qa/local-smoke.json",
+      "path": "docs/qa/live-smoke.json",
       "kind": "qa-evidence",
       "requirement": "QA-07"
     },
