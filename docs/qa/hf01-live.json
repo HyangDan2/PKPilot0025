@@ -1,0 +1,98 @@
+{
+  "baseUrl": "https://hyangdan2.github.io/PKPilot0025/",
+  "startedAt": "2026-12-10T12:04:14.652Z",
+  "steps": [
+    {
+      "step": "scenario-1",
+      "scenario": "M01",
+      "status": "completed",
+      "turnId": 1,
+      "messages": 2,
+      "checkpointId": "1f1f491d-3bef-6b20-8003-19f72991b5dc",
+      "pendingNodes": []
+    },
+    {
+      "step": "scenario-2",
+      "scenario": "M02",
+      "status": "completed",
+      "turnId": 2,
+      "messages": 6,
+      "checkpointId": "1f1f491d-4fca-6b41-8009-a912a912d11f",
+      "pendingNodes": []
+    },
+    {
+      "step": "scenario-3",
+      "scenario": "M03",
+      "status": "completed",
+      "turnId": 3,
+      "messages": 14,
+      "checkpointId": "1f1f491d-7197-60c0-8013-7910248f37cd",
+      "pendingNodes": []
+    },
+    {
+      "step": "scenario-4-pre",
+      "scenario": "M04",
+      "status": "completed",
+      "turnId": 4,
+      "messages": 22,
+      "checkpointId": "1f1f491d-90cd-6c50-801d-18d200bc41b7",
+      "pendingNodes": []
+    },
+    {
+      "step": "scenario-4",
+      "scenario": "M02 (repeat in the same session)",
+      "status": "completed",
+      "turnId": 5,
+      "messages": 26,
+      "checkpointId": "1f1f491d-a693-6801-8023-c8f83ae15b14",
+      "pendingNodes": []
+    }
+  ],
+  "consoleErrors": [],
+  "landing": {
+    "title": "Rúna — Browser-Native AI Agent | HD2Lab",
+    "demoHref": "/PKPilot0025/app/?mode=mock"
+  },
+  "onboarding": {
+    "shown": true,
+    "dismissedBy": "onboarding-start-demo"
+  },
+  "version": {
+    "deployedUrl": "https://hyangdan2.github.io/PKPilot0025/app/?mode=mock",
+    "lockStateAttribute": "held",
+    "runtimeLifecycle": "ready",
+    "serviceWorkerControlled": true,
+    "caches": [
+      "runa-v0.1.0"
+    ],
+    "mainScripts": [
+      "app-Bkv6i--J.js"
+    ]
+  },
+  "workspaceFiles": [
+    "monthly-revenue-demo-dataset-20261210-120425.json",
+    "monthly-revenue-demo-dataset-20261210-120425.svg",
+    "demo.json",
+    "sales-demo.csv",
+    "demo-brief.md",
+    "meeting-demo.txt",
+    "policy.md"
+  ],
+  "fileViewer": {
+    "path": "charts/monthly-revenue-demo-dataset-20261210-120425.svg",
+    "kind": "other",
+    "downloadEnabled": true
+  },
+  "viewerClosed": true,
+  "toolTrace": {
+    "rows": 8,
+    "errors": 0
+  },
+  "afterReload": {
+    "controlled": true,
+    "lifecycle": "ready",
+    "lockState": "held",
+    "restoredMessages": 26
+  },
+  "finishedAt": "2026-12-10T12:04:32.875Z"
+}

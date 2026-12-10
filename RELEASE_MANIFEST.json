@@ -3,9 +3,9 @@
   "code": "PKPilot0025",
   "version": "0.3.0",
   "date": "2026-12-10",
-  "generatedAt": "2026-12-10T11:59:47.036Z",
-  "commit": "1203e09",
-  "builtFrom": "1203e09",
+  "generatedAt": "2026-12-10T12:06:39.076Z",
+  "commit": "7948e22",
+  "builtFrom": "7948e22",
   "workingTreeDirty": true,
   "license": "MIT",
   "repository": "https://github.com/HyangDan2/PKPilot0025",
@@ -20,10 +20,10 @@
   },
   "checks": {
     "qa": {
-      "pass": 35,
+      "pass": 32,
       "fail": 0,
       "blocked": 2,
-      "notRun": 0,
+      "notRun": 3,
       "total": 37
     },
     "realLlm": "PASS",
@@ -404,9 +404,14 @@
       "sha256": "eeb5e03953976bfccf491cb0b2cce63cd88ed3e7c989733d6b680fe5cd848e9c"
     },
     {
+      "path": "docs/qa/hf01-live.json",
+      "bytes": 2424,
+      "sha256": "08f10bc9e7a533146f749d5620080a9cdc3b96e84fa599a9fb36becd045ac652"
+    },
+    {
       "path": "docs/qa/hf01-results.json",
-      "bytes": 19651,
-      "sha256": "30b1bfe1b014efbd85b8656fd0001dadcf4886ebb11460ccc2360b53dda6922f"
+      "bytes": 12776,
+      "sha256": "ee76fb6a59c8934870a08024ca008c6bf2d63fd1c938bd68a6ebebce6312f1e2"
     },
     {
       "path": "docs/qa/live-evidence.json",
@@ -440,8 +445,8 @@
     },
     {
       "path": "docs/qa/playwright-results.json",
-      "bytes": 113833,
-      "sha256": "b94bfe4c12085f51f6bfeeb56b16636c2a72b6310f51b77cdf4a5cf9258b0c17"
+      "bytes": 10136,
+      "sha256": "1b61f6d23a4a77fc6b3f903f66807b7bdd1f17d2920826852e3dc425b6cba33c"
     },
     {
       "path": "docs/qa/real-llm-workspace.json",
@@ -625,73 +630,73 @@
     },
     {
       "path": "docs/screenshots/hf01/01-boot-mock-workspace.png",
-      "bytes": 230750,
-      "sha256": "811aecd266a0fce4b64aaf146d8bb5eeec6606e363642894558994f2a907a410"
+      "bytes": 230684,
+      "sha256": "95438e02a8f057c818b26c1e191a2f9ebd9bb6260dca2e42c6f8c0911ceb7c8a"
     },
     {
       "path": "docs/screenshots/hf01/02-golden-path-m01-m04.png",
-      "bytes": 257900,
-      "sha256": "894e3e84362a54e3e0e3740faf122c67eb6d5328bc5a725934398f8fea23f685"
+      "bytes": 258033,
+      "sha256": "582a8dd511148e1a9dfbb3e1dc088bb50e6522f951cff8e983b69da303dda47c"
     },
     {
       "path": "docs/screenshots/hf01/03-third-turn-rerun-tool-ok.png",
-      "bytes": 271689,
-      "sha256": "382a1dc71a2b808655d9383ba95b4f9c5b5106a29a88f1b101559889b25fdb42"
+      "bytes": 271397,
+      "sha256": "36e5489680cf33a2d3076633cc00cc3d3dea5e7696a130eb816e24928c6993ca"
     },
     {
       "path": "docs/screenshots/hf01/04-thirty-runs-completed.png",
-      "bytes": 271549,
-      "sha256": "1da889c682cafebdd4df89faceb2f1deab7519fb75f79485be16cfb6cdf9cac9"
+      "bytes": 271244,
+      "sha256": "3a918171269659440d2935ab04546d72638dac46981f12d27383f2b2318d40a4"
     },
     {
       "path": "docs/screenshots/hf01/05-viewer-csv-table.png",
-      "bytes": 159314,
-      "sha256": "4bda006b0789fe13b8e268c832242d3b174d34100a5ba51514db49bfe3a3c204"
+      "bytes": 159406,
+      "sha256": "4652a9807696eac42132326bcb346d85ab66cc260dfcfa110c8e073342ad24aa"
     },
     {
       "path": "docs/screenshots/hf01/06-viewer-json.png",
-      "bytes": 150314,
-      "sha256": "fbe4869e615986b19b3c5b6714c5c0282e3deaa45c4c292bacecbf4c4c1bb7e5"
+      "bytes": 150406,
+      "sha256": "c989285513430d60c34df4ac9ba35a3c1621a05564ae8a063fc7b37a89cacacb"
     },
     {
       "path": "docs/screenshots/hf01/07-viewer-markdown.png",
-      "bytes": 178584,
-      "sha256": "7295902cc57dba957acacc362cae427b57de9df09d877b4b19275d50d2adc1ba"
+      "bytes": 178846,
+      "sha256": "91ae1707b53b23b289d70d290f2f8eef1503cf0394ec2ef6f89873ebf2e2c675"
     },
     {
       "path": "docs/screenshots/hf01/08-viewer-svg-chart.png",
-      "bytes": 159421,
-      "sha256": "b2ed6dc898053b10407e8837d99ab4ed3a4530a0c70dd19be6ee23b8cb199add"
+      "bytes": 156292,
+      "sha256": "2067d94f345cf7d9a9c8c63f8416b621f316c17d1e2170dcd55a15777082870c"
     },
     {
       "path": "docs/screenshots/hf01/09-viewer-image.png",
-      "bytes": 145032,
-      "sha256": "e2e9c1e08562b33342701fb255002e4d4f260233371df47d38cd4ce79ee8cc07"
+      "bytes": 144874,
+      "sha256": "4b5ac809d977de17b5f9f6f57aa3c3c592bdef39c8268eef76dc2fd59615970c"
     },
     {
       "path": "docs/screenshots/hf01/10-viewer-sanitized-svg.png",
-      "bytes": 149451,
-      "sha256": "c6f4c09374c4f7f5005a5a8f746649fe6be9ff82cd78493a9ccecbe00f56a3d3"
+      "bytes": 143259,
+      "sha256": "9c0d0dea5f0dd178a13fbe07e1ec8303f2443bd615d087f9234e2d90dd4857ba"
     },
     {
       "path": "docs/screenshots/hf01/11-control-bar-320-overflow.png",
-      "bytes": 218297,
-      "sha256": "fca0b882ca15f010f974db281fae25e1af3e52339e2ec9fb78fd245183aa9899"
+      "bytes": 216789,
+      "sha256": "cc34c7b03d0665fe179cf1fde704e85d2becd8351f17beedd320b549e127d183"
     },
     {
       "path": "docs/screenshots/hf01/12-control-bar-overflow-menu.png",
-      "bytes": 215073,
-      "sha256": "c88e0e60aef76af9c19fb35c6cf31f477470b41fd724599c5b1ceea4c907f6e5"
+      "bytes": 212582,
+      "sha256": "436ee3c2e8f3599f956c26cb797240e620642b8bc91c193c60a67e71b9b5038b"
     },
     {
       "path": "docs/screenshots/hf01/13-lock-contended-read-only.png",
-      "bytes": 256492,
-      "sha256": "8717b279491d73a25286a67eca742a4a0a6e16024b559640132d518bb3e46058"
+      "bytes": 243421,
+      "sha256": "e14b39be9a65e2ca77033eed966cf7674865c3846f4d954b01d5d44d8c2fee74"
     },
     {
       "path": "docs/screenshots/hf01/14-lock-recovered-automatic.png",
-      "bytes": 240948,
-      "sha256": "e219f42770ffdae12c49e99152ae8a01abab3ab040afe9503560aa03ec650d2c"
+      "bytes": 240867,
+      "sha256": "e4c72f3a17ce72bfaf34b700daa550da5601950f71a41eee4f6d5850fc262974"
     },
     {
       "path": "docs/screenshots/hf01/bar-280.png",
@@ -823,17 +828,17 @@
     {
       "path": "dist/app/index.html",
       "bytes": 2629,
-      "sha256": "6d60e0d544f8a1c6ac193154eda10745db79a5123aa34558b45f1f3dfa35b166"
+      "sha256": "128dcc5c154549cf0ba966ec212b5a11676c03c985a2e8e08eebd11d6e8a88ca"
     },
     {
-      "path": "dist/assets/app-Bkv6i--J.js",
-      "bytes": 325690,
-      "sha256": "635644da70e688fa67b3f0dacf63922096a09cd0c2268287ca461b1d7e11e047"
+      "path": "dist/assets/app-CjLEdS_W.js",
+      "bytes": 325778,
+      "sha256": "3deba5bcd36c7e128922014fbc4e7d6b200b86cd64c864c21e5c9b0fbfa5519c"
     },
     {
-      "path": "dist/assets/app-Bkv6i--J.js.map",
-      "bytes": 813903,
-      "sha256": "54901168a35cb3548f2d1fec856a0c29748b2866016cd5f8ff5445b239d04fda"
+      "path": "dist/assets/app-CjLEdS_W.js.map",
+      "bytes": 814259,
+      "sha256": "2d5ecce7c78064fa5817a8fb296495390c4dfeea10700aebeef94148951fc959"
     },
     {
       "path": "dist/assets/app-CN9IorJN.css",
@@ -1291,10 +1296,10 @@
       "sha256": "890e8fa2f3aa3f1966f949198b74a4cb9199ab735e6e3049ad9f772a8e62d905"
     }
   ],
-  "artifactCount": 251,
+  "artifactCount": 252,
   "package": {
     "path": "release/runa-pkpilot0025-v0.3.0.zip",
-    "bytes": 17486604,
-    "sha256": "99196d61624e9d972325a49e97d615f38b834387a8c4493f6abf739d22d07c3f"
+    "bytes": 17448748,
+    "sha256": "5781cb79db208c5e90ab980c9bea6e99be91e666186ea444e138212fded082eb"
   }
 }

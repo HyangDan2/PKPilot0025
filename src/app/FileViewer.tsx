@@ -88,7 +88,11 @@ function safeSvg(svg: string): { markup: string; changed: boolean } {
     FORBID_TAGS: ['script', 'foreignObject', 'a', 'image', 'use'],
     FORBID_ATTR: ['onload', 'onclick', 'onerror', 'href', 'xlink:href', 'style'],
   });
-  return { markup: clean, changed: clean.length !== svg.length };
+  // Only claim something was stripped when the input really carried a
+  // dangerous construct: DOMPurify also re-serializes the markup, so a length
+  // comparison would flag every legitimate chart.
+  const dangerous = /<script[\s>]|<foreignObject|<image[\s>]|<use[\s>]|\son\w+\s*=|javascript:|xlink:href|<a[\s>]/i.test(svg);
+  return { markup: clean, changed: dangerous };
 }
 
 export function FileViewer({

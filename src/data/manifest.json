@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T11:59:22.586Z",
-  "commit": "1203e09",
+  "generatedAt": "2026-12-10T12:06:35.933Z",
+  "commit": "7948e22",
   "modules": [
     {
       "path": "src/agent/chatModel.ts",
@@ -84,7 +84,7 @@
     },
     {
       "path": "src/app/FileViewer.tsx",
-      "lines": 332,
+      "lines": 336,
       "purpose": "Module"
     },
     {
@@ -926,7 +926,7 @@
     },
     {
       "id": "EV-HF01-RUNTIME",
-      "label": "9 HF01 checks in this group",
+      "label": "0 HF01 checks in this group",
       "path": "docs/qa/hf01-results.json",
       "kind": "qa-evidence",
       "requirement": "HF01-RUNTIME"
