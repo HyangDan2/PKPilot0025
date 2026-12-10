@@ -442,7 +442,7 @@ export function Dashboard({ mode }: { mode: Mode }) {
             ['Production build', qa.static.find((item) => /build/i.test(item.name))?.status ?? 'N/A', <Evidence key="1" path="docs/qa/static-analysis.json" />],
             ['Unit / integration / E2E', qa.totals.total ? (qa.totals.fail === 0 ? 'PASS' : 'FAIL') : 'N/A', <a key="2" href={`${BASE}qa/`}>QA dashboard</a>],
             ['Real LLM tool calling', benchmark.status === 'completed' ? 'PASS' : 'BLOCKED', <a key="3" href={`${BASE}benchmark/`}>Benchmark</a>],
-            ['Workspace / checkpoint persistence', qa.checks.find((item) => /checkpoint/i.test(item.id))?.status ?? 'N/A', <Evidence key="4" path="docs/qa/bna-01-browser-compatibility.json" />],
+            ['Workspace / checkpoint persistence', qa.checks.find((item) => /checkpoint|persistence|workspace/i.test(`${item.id} ${item.title}`))?.status ?? 'N/A', <Evidence key="4" path="docs/qa/bna-01-browser-compatibility.json" />],
             ['Secret leakage', qa.static.find((item) => /secret/i.test(item.name))?.status ?? 'N/A', <Evidence key="5" path="docs/qa/secret-scan.json" />],
             [
               'GitHub Pages deployment',

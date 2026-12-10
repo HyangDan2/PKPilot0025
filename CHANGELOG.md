@@ -48,7 +48,8 @@ Work order **WO-BNA-02 — Source Code Audit & Mock Mode**.
   `src/data/live-smoke.json` (written by `npm run data`), so they show the live
   200s, the 404 route, the recorded workflow run and the BLOCKED checks that
   actually remain (Firefox/WebKit host limits) — the verdict title and body can no
-  longer disagree.
+  longer disagree. The Workspace / checkpoint persistence gate resolves its check
+  by title instead of by id, so it reports the recorded PASS rather than N/A.
 
 ### Changed
 
