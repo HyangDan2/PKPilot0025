@@ -1,0 +1,47 @@
+# Archived copy of the GitHub Pages workflow, kept out of .github/workflows/ on purpose.
+# Add it back through the GitHub web UI (Actions > New workflow / Add file) as
+# .github/workflows/pages.yml (or deploy.yml) when you want Pages to build from Actions.
+# Rúna builds to dist/ with: npm ci && npm run typecheck && npm test && npm run build
+
+name: Deploy Rúna to GitHub Pages
+
+on:
+  push:
+    branches: [beta, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
