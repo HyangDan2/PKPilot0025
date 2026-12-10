@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://hyangdan2.github.io/PKPilot0025/",
-  "startedAt": "2026-12-10T12:11:04.202Z",
+  "startedAt": "2026-12-10T12:20:04.638Z",
   "steps": [
     {
       "step": "scenario-1",
@@ -8,7 +8,7 @@
       "status": "completed",
       "turnId": 1,
       "messages": 2,
-      "checkpointId": "1f1f492c-7be3-6510-8003-ec6457750353",
+      "checkpointId": "1f1f4940-9dca-6bb0-8003-121f08d8d2ba",
       "pendingNodes": []
     },
     {
@@ -17,7 +17,7 @@
       "status": "completed",
       "turnId": 2,
       "messages": 6,
-      "checkpointId": "1f1f492c-8f3a-67d0-8009-c0c9135e5475",
+      "checkpointId": "1f1f4940-b20c-6470-8009-4e0253ef0cda",
       "pendingNodes": []
     },
     {
@@ -26,7 +26,7 @@
       "status": "completed",
       "turnId": 3,
       "messages": 14,
-      "checkpointId": "1f1f492c-acd9-67f0-8013-367f4fadd968",
+      "checkpointId": "1f1f4940-cf13-6eb0-8013-114d7863f6fb",
       "pendingNodes": []
     },
     {
@@ -35,7 +35,7 @@
       "status": "completed",
       "turnId": 4,
       "messages": 22,
-      "checkpointId": "1f1f492c-ca34-6250-801d-dc887347eb07",
+      "checkpointId": "1f1f4940-ed40-6871-801d-cb7996cb8a23",
       "pendingNodes": []
     },
     {
@@ -44,7 +44,7 @@
       "status": "completed",
       "turnId": 5,
       "messages": 26,
-      "checkpointId": "1f1f492c-e054-6350-8023-406820ad1350",
+      "checkpointId": "1f1f4941-028c-6300-8023-14c58c9d4edb",
       "pendingNodes": []
     }
   ],
@@ -70,8 +70,8 @@
     ]
   },
   "workspaceFiles": [
-    "monthly-revenue-demo-dataset-20261210-121114.json",
-    "monthly-revenue-demo-dataset-20261210-121114.svg",
+    "monthly-revenue-demo-dataset-20261210-122014.json",
+    "monthly-revenue-demo-dataset-20261210-122014.svg",
     "demo.json",
     "sales-demo.csv",
     "demo-brief.md",
@@ -79,7 +79,7 @@
     "policy.md"
   ],
   "fileViewer": {
-    "path": "charts/monthly-revenue-demo-dataset-20261210-121114.svg",
+    "path": "charts/monthly-revenue-demo-dataset-20261210-122014.svg",
     "kind": "other",
     "downloadEnabled": true
   },
@@ -94,5 +94,5 @@
     "lockState": "held",
     "restoredMessages": 26
   },
-  "finishedAt": "2026-12-10T12:11:21.603Z"
+  "finishedAt": "2026-12-10T12:20:22.148Z"
 }
