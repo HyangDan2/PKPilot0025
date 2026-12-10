@@ -78,7 +78,14 @@ function downloadBlob(filename: string, blob: Blob): void {
 }
 
 export function App() {
-  const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
+  // The `?mode=mock` entry point must be applied in the *initial* state, not in
+  // an effect: a first commit with the wrong mode would boot the other
+  // workspace (and, before FIX-07, seed it before the lock existed).
+  const [settings, setSettings] = useState<AppSettings>(() => {
+    const loaded = loadSettings();
+    const fromUrl = modeFromSearch(typeof window === 'undefined' ? '' : window.location.search);
+    return fromUrl && fromUrl !== loaded.mode ? { ...loaded, mode: fromUrl } : loaded;
+  });
   const [secretVersion, setSecretVersion] = useState(0);
 
   // `?mode=mock` is the landing page's demo entry point. It only ever selects
@@ -170,7 +177,9 @@ function Shell({
    * the workspace record exists in React state: the boot step itself writes
    * (seeding the demo workspace), so it waits for the lock to resolve.
    */
-  const lockTargetId = workspaceId ?? (mode === 'mock' ? DEMO_WORKSPACE_ID : settings.activeWorkspaceId);
+  const lockTargetId =
+    workspaceId ??
+    (mode === 'mock' ? DEMO_WORKSPACE_ID : settings.activeWorkspaceId ?? 'workspace-pending');
   const lock = useWorkspaceLock(lockTargetId, {
     beforeRelease: async () => {
       const active = runtimeRef.current;
@@ -249,7 +258,9 @@ function Shell({
   // this tab owns the workspace.
   useEffect(() => {
     if (bootRef.current === mode) return;
-    if (lock.state === 'acquiring') return;
+    // `released` means "no workspace target yet" (e.g. real mode before the
+    // stored workspace id is known); booting then would seed the wrong set.
+    if (lock.state === 'acquiring' || lock.state === 'released') return;
     bootRef.current = mode;
     const maySeed = lock.canWrite;
     void (async () => {

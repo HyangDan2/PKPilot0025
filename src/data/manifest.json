@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T11:46:00.142Z",
-  "commit": "3ef602a",
+  "generatedAt": "2026-12-10T11:59:22.586Z",
+  "commit": "1203e09",
   "modules": [
     {
       "path": "src/agent/chatModel.ts",
@@ -64,7 +64,7 @@
     },
     {
       "path": "src/app/App.tsx",
-      "lines": 1124,
+      "lines": 1135,
       "purpose": "Application shell, settings, onboarding, sessions, file actions"
     },
     {

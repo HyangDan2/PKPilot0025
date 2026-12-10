@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T11:31:04.099Z",
+  "generatedAt": "2026-12-10T11:58:21.552Z",
   "tool": "axe-core 4.11.0",
   "standard": "WCAG 2.1 A/AA",
   "pages": [
@@ -10,7 +10,7 @@
       "serious": 0,
       "critical": 0,
       "status": "PASS",
-      "at": "2026-12-10T11:30:51.851Z"
+      "at": "2026-12-10T11:58:09.820Z"
     },
     {
       "page": "Application",
@@ -19,7 +19,7 @@
       "serious": 0,
       "critical": 0,
       "status": "PASS",
-      "at": "2026-12-10T11:30:53.018Z"
+      "at": "2026-12-10T11:58:10.958Z"
     },
     {
       "page": "Documentation",
@@ -28,7 +28,7 @@
       "serious": 0,
       "critical": 0,
       "status": "PASS",
-      "at": "2026-12-10T11:30:53.914Z"
+      "at": "2026-12-10T11:58:11.851Z"
     },
     {
       "page": "Engineering dashboard",
@@ -37,7 +37,7 @@
       "serious": 0,
       "critical": 0,
       "status": "PASS",
-      "at": "2026-12-10T11:30:54.952Z"
+      "at": "2026-12-10T11:58:12.725Z"
     },
     {
       "page": "QA dashboard",
@@ -46,7 +46,7 @@
       "serious": 0,
       "critical": 0,
       "status": "PASS",
-      "at": "2026-12-10T11:30:55.994Z"
+      "at": "2026-12-10T11:58:13.717Z"
     },
     {
       "page": "Benchmark dashboard",
@@ -55,7 +55,7 @@
       "serious": 0,
       "critical": 0,
       "status": "PASS",
-      "at": "2026-12-10T11:30:56.827Z"
+      "at": "2026-12-10T11:58:14.511Z"
     }
   ]
 }
