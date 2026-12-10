@@ -451,6 +451,25 @@ const release = {
   docsUrl: 'https://hyangdan2.github.io/PKPilot0025/docs/',
 };
 
+// The live deployment evidence the Deployment and Conclusion tabs render. The
+// dashboard reads this copy so a missing deployment shows as N/A, not as a
+// stale sentence; docs/qa/live-smoke.json keeps the full record, history included.
+const liveSmokeData = liveSmoke
+  ? {
+      generatedAt: liveSmoke.generatedAt ?? null,
+      status: liveSmoke.status ?? 'NOT RUN',
+      url: liveSmoke.url ?? null,
+      demoUrl: liveSmoke.demoUrl ?? null,
+      workflow: liveSmoke.workflow ?? null,
+      pages: liveSmoke.pages ?? null,
+      routes: liveSmoke.routes ?? [],
+      assets: liveSmoke.assets ?? {},
+      mockMode: liveSmoke.mockMode ?? {},
+      consoleErrors: liveSmoke.consoleErrors ?? null,
+    }
+  : null;
+
+await writeFile('src/data/live-smoke.json', JSON.stringify(liveSmokeData, null, 2));
 await writeFile('src/data/qa.json', JSON.stringify(qa, null, 2));
 await writeFile('src/data/metrics.json', JSON.stringify(metrics, null, 2));
 await writeFile('src/data/benchmark.json', JSON.stringify(benchmark, null, 2));

@@ -42,6 +42,13 @@ Work order **WO-BNA-02 — Source Code Audit & Mock Mode**.
 - Loop-abuse hash is stable for nested arguments (AUD-015).
 - Landing brand lockup, mobile mock-bar overflow, and a synthetic latency chart on
   the performance dashboard (AUD-016–018).
+- The Engineering dashboard no longer reports the deployment from hard-coded text
+  written before the repository existed. The Verdict inputs row, the Deployment
+  smoke test and the Conclusion verdict read `docs/qa/live-smoke.json` through
+  `src/data/live-smoke.json` (written by `npm run data`), so they show the live
+  200s, the 404 route, the recorded workflow run and the BLOCKED checks that
+  actually remain (Firefox/WebKit host limits) — the verdict title and body can no
+  longer disagree.
 
 ### Changed
 

@@ -7,6 +7,7 @@ import metricsData from '../data/metrics.json';
 import benchmarkData from '../data/benchmark.json';
 import manifestData from '../data/manifest.json';
 import releaseData from '../data/release.json';
+import liveSmokeData from '../data/live-smoke.json';
 import '../styles/dashboard.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -91,6 +92,71 @@ const metrics = metricsData as unknown as Metrics;
 const benchmark = benchmarkData as unknown as Benchmark;
 const manifest = manifestData as unknown as Manifest;
 const release = releaseData as unknown as { product: string; version: string; date: string; commit: string };
+
+type LiveSmoke = {
+  generatedAt: string | null;
+  status: string;
+  url: string | null;
+  demoUrl?: string | null;
+  workflow?: {
+    name: string;
+    runId: number;
+    runUrl: string;
+    headSha: string;
+    conclusion: string;
+    createdAt?: string;
+    updatedAt?: string;
+  } | null;
+  pages?: { buildType: string; sourceBranch: string; httpsEnforced: boolean; deploymentSha: string } | null;
+  routes: Array<{ route: string; status: number; title: string }>;
+  assets?: Record<string, string>;
+  mockMode?: Record<string, string>;
+  consoleErrors?: number | null;
+};
+
+const liveSmoke = liveSmokeData as unknown as LiveSmoke | null;
+
+// Everything the Deployment and Conclusion tabs say about the public site is read
+// from docs/qa/live-smoke.json through src/data/live-smoke.json. When that evidence
+// is missing, each value falls back to N/A instead of announcing a state.
+const liveRoutes = liveSmoke?.routes ?? [];
+const livePublished = liveRoutes.filter((route) => route.status === 200);
+const liveNotFound = liveRoutes.find((route) => route.status === 404);
+const liveOk = liveSmoke?.status === 'PASS' && livePublished.length > 0;
+const liveAssetsOk = Boolean(liveSmoke?.assets?.internalReferences && /0 broken/i.test(liveSmoke.assets.internalReferences));
+const liveMockOk = Boolean(liveSmoke?.mockMode?.M02);
+const deployWorkflow = liveSmoke?.workflow ?? null;
+const deployRunLabel = deployWorkflow
+  ? `${deployWorkflow.name} run ${deployWorkflow.runId} (${deployWorkflow.conclusion})`
+  : 'no workflow run recorded';
+const publishedStatus = (path: string) => {
+  const route = liveRoutes.find((item) => item.route === path.replace(/^\/PKPilot0025/, '') || item.route === path);
+  if (!route) return 'LOCAL PASS · not verified live';
+  return route.status === 200 ? 'LIVE 200' : `LIVE ${route.status}`;
+};
+const deploymentCheck = qa.checks.find((check) => check.requirementId === 'QA-07' || check.id === 'QA-07');
+const blockedChecks = qa.checks.filter((check) => check.status === 'BLOCKED');
+const verdictTitle = qa.totals.fail
+  ? 'FAIL — defects remain'
+  : blockedChecks.length || qa.totals.blocked || benchmark.status !== 'completed'
+    ? 'BLOCKED — release gates incomplete'
+    : 'PASS';
+const verdictBody = qa.totals.fail
+  ? `Fix the ${qa.totals.fail} failing check${qa.totals.fail === 1 ? '' : 's'} before release.`
+  : [
+      `${qa.totals.pass} of ${qa.totals.total} checks pass${qa.totals.blocked ? `, ${qa.totals.blocked} stay BLOCKED and are not counted as PASS` : ''}.`,
+      blockedChecks.length
+        ? `Blocked: ${blockedChecks.map((check) => `${check.title} — ${check.actual}`).join('; ')}.`
+        : '',
+      benchmark.status !== 'completed' ? 'Real-provider tool calling is BLOCKED in this environment (no live credential).' : '',
+      liveOk
+        ? `The public deployment is live at ${liveSmoke?.url}; the last recorded live smoke (${deployRunLabel}) saw ${livePublished.length} published URLs at 200 and ${liveSmoke?.consoleErrors ?? 0} console errors.`
+        : liveSmoke
+          ? `The live smoke is recorded as ${liveSmoke.status}.`
+          : 'The public deployment has not been smoke-tested yet.',
+    ]
+      .filter(Boolean)
+      .join(' ');
 
 const TOOLS = [
   ['calculator', 'read', 'Safe arithmetic parser (no eval)'],
@@ -378,7 +444,29 @@ export function Dashboard({ mode }: { mode: Mode }) {
             ['Real LLM tool calling', benchmark.status === 'completed' ? 'PASS' : 'BLOCKED', <a key="3" href={`${BASE}benchmark/`}>Benchmark</a>],
             ['Workspace / checkpoint persistence', qa.checks.find((item) => /checkpoint/i.test(item.id))?.status ?? 'N/A', <Evidence key="4" path="docs/qa/bna-01-browser-compatibility.json" />],
             ['Secret leakage', qa.static.find((item) => /secret/i.test(item.name))?.status ?? 'N/A', <Evidence key="5" path="docs/qa/secret-scan.json" />],
-            ['GitHub Pages deployment', 'PENDING — repository not created yet', <span key="6" className="muted">remote action</span>],
+            [
+              'GitHub Pages deployment',
+              liveOk
+                ? `PASS — ${livePublished.length} published URLs return 200`
+                : liveSmoke?.status === 'BLOCKED'
+                  ? 'BLOCKED'
+                  : deploymentCheck?.status ?? 'N/A',
+              <span key="6" className="muted">
+                {liveSmoke?.url ? (
+                  <a href={liveSmoke.url} target="_blank" rel="noreferrer noopener">live site</a>
+                ) : (
+                  'no live evidence'
+                )}
+                {deployWorkflow ? (
+                  <>
+                    {' · '}
+                    <a href={deployWorkflow.runUrl} target="_blank" rel="noreferrer noopener">
+                      run {deployWorkflow.runId}
+                    </a>
+                  </>
+                ) : null}
+              </span>,
+            ],
           ]}
         />
       </Section>
@@ -685,22 +773,25 @@ export function Dashboard({ mode }: { mode: Mode }) {
 
   const renderDeployment = () => (
     <>
-      <Section title="Publication structure" note="Served as a GitHub Pages project site; all paths are relative to /PKPilot0025/.">
+      <Section
+        title="Publication structure"
+        note={`Served as a GitHub Pages project site from ${liveSmoke?.pages?.sourceBranch ?? 'main'} through GitHub Actions; all paths are relative to /PKPilot0025/.`}
+      >
         <Table
           head={['Route', 'Content', 'Status']}
           rows={[
-            ['/PKPilot0025/', 'Product landing', 'LOCAL PASS · deployment pending'],
-            ['/PKPilot0025/app/', 'Application', 'LOCAL PASS · deployment pending'],
-            ['/PKPilot0025/docs/', 'Documentation', 'LOCAL PASS · deployment pending'],
-            ['/PKPilot0025/report/', 'Engineering dashboard', 'LOCAL PASS · deployment pending'],
-            ['/PKPilot0025/qa/', 'QA dashboard', 'LOCAL PASS · deployment pending'],
-            ['/PKPilot0025/benchmark/', 'Benchmark dashboard', 'LOCAL PASS · deployment pending'],
+            ['/PKPilot0025/', 'Product landing', publishedStatus('/PKPilot0025/')],
+            ['/PKPilot0025/app/', 'Application', publishedStatus('/PKPilot0025/app/')],
+            ['/PKPilot0025/docs/', 'Documentation', publishedStatus('/PKPilot0025/docs/')],
+            ['/PKPilot0025/report/', 'Engineering dashboard', publishedStatus('/PKPilot0025/report/')],
+            ['/PKPilot0025/qa/', 'QA dashboard', publishedStatus('/PKPilot0025/qa/')],
+            ['/PKPilot0025/benchmark/', 'Benchmark dashboard', publishedStatus('/PKPilot0025/benchmark/')],
           ]}
         />
       </Section>
       <Section title="Pipeline" note=".github/workflows/pages.yml — build, test gate, upload artifact, deploy.">
         <ol className="pipeline">
-          <li><strong>checkout</strong> beta branch</li>
+          <li><strong>checkout</strong> the pushed commit (main or beta)</li>
           <li><strong>setup-node</strong> 22</li>
           <li><strong>npm ci</strong> locked dependency graph</li>
           <li><strong>npm run typecheck</strong></li>
@@ -714,13 +805,41 @@ export function Dashboard({ mode }: { mode: Mode }) {
           rather than left live.
         </p>
       </Section>
-      <Section title="Smoke test">
+      <Section
+        title="Smoke test"
+        note={
+          liveOk
+            ? `Live smoke recorded ${liveSmoke?.generatedAt} against ${liveSmoke?.url} — ${deployRunLabel}.`
+            : 'No live smoke evidence yet; the local production build is the only record.'
+        }
+      >
         <Table
           head={['Check', 'Status', 'Note']}
           rows={[
-            ['HTTP 200 for the five routes', 'PENDING', 'Runs after the repository exists and Pages is enabled.'],
-            ['JS/CSS asset paths', 'PENDING', 'Local production build verified under the same sub-path.'],
-            ['IndexedDB + provider + agent run', 'PENDING', 'Local verification recorded in docs/qa/.'],
+            [
+              liveOk ? `HTTP 200 for the ${livePublished.length} published URLs` : 'HTTP 200 for the published routes',
+              liveOk ? 'PASS' : liveSmoke?.status ?? 'NOT RUN',
+              liveOk
+                ? `${livePublished.map((route) => route.route).join(', ')} all return 200; ${liveNotFound?.route ?? '/does-not-exist'} returns ${liveNotFound?.status ?? 404}.`
+                : 'The route table is written by scripts/smoke-deployed.mjs once Pages serves the site.',
+            ],
+            [
+              'JS/CSS asset paths',
+              liveAssetsOk ? 'PASS' : 'N/A',
+              liveAssetsOk
+                ? `Manifest, service worker, icons and OG image all 200; ${liveSmoke?.assets?.internalReferences}.`
+                : 'Asset paths are checked with the deployed smoke.',
+            ],
+            [
+              'IndexedDB + provider + agent run',
+              liveMockOk ? 'PASS' : 'N/A',
+              liveMockOk
+                ? `Live Mock Mode: ${[liveSmoke?.mockMode?.M02, liveSmoke?.mockMode?.M07, liveSmoke?.mockMode?.M08]
+                    .filter(Boolean)
+                    .map((item) => item!.replace(/\.$/, ''))
+                    .join('; ')}. Console errors: ${liveSmoke?.consoleErrors ?? 0}.`
+                : 'The agent run is verified locally in docs/qa/ until the deployed smoke records it.',
+            ],
           ]}
         />
       </Section>
@@ -772,17 +891,11 @@ export function Dashboard({ mode }: { mode: Mode }) {
   const renderConclusion = () => (
     <>
       <Section title="Verdict" note="PASS is only declared when every release gate is PASS.">
-        <div className={`verdict ${qa.totals.fail || qa.totals.blocked ? 'is-blocked' : ''}`}>
+        <div className={`verdict ${verdictTitle === 'PASS' ? '' : 'is-blocked'}`}>
           <Icon name={qa.totals.fail ? 'alert' : 'shield'} size={22} />
           <div>
-            <strong>{qa.totals.fail ? 'FAIL — defects remain' : qa.totals.blocked || benchmark.status !== 'completed' ? 'BLOCKED — release gates incomplete' : 'PASS'}</strong>
-            <p>
-              {qa.totals.fail
-                ? 'Fix failing checks before release.'
-                : benchmark.status !== 'completed'
-                  ? 'Real-provider tool calling is BLOCKED in this environment (no live credential), and the public deployment awaits repository creation. Neither is counted as PASS.'
-                  : 'All gates satisfied.'}
-            </p>
+            <strong>{verdictTitle}</strong>
+            <p>{verdictBody}</p>
           </div>
         </div>
       </Section>
@@ -800,8 +913,12 @@ export function Dashboard({ mode }: { mode: Mode }) {
       <Section title="Known limitations & unresolved">
         <ul className="check-list">
           <li>Real LLM verification passed with 3/3 tool tasks on a public anonymous endpoint; fixture runs are still labelled separately.</li>
-          <li>Firefox/WebKit E2E is blocked in this container by missing GTK/WebKit host libraries; Chromium is verified.</li>
-          <li>GitHub Pages deployment, live smoke test and v0.1.0 tag await creation of HyangDan2/PKPilot0025.</li>
+          <li>Firefox/WebKit E2E is blocked in this container by missing GTK/WebKit host libraries; Chromium is verified locally and on the live deployment.</li>
+          <li>
+            {liveOk
+              ? `GitHub Pages deployment and the live smoke test are complete — ${liveSmoke?.url}, ${deployRunLabel}; v${release.version} is tagged. The BLOCKED gates left are the container limits listed here.`
+              : 'GitHub Pages deployment and the live smoke test are not verified yet.'}
+          </li>
           <li>LangGraph 1.7&apos;s <code>interrupt()</code> needs AsyncLocalStorage (absent in browsers), so approval uses the official compile-time breakpoint plus state update.</li>
           <li>Workspace data can be evicted by the browser; export a ZIP for durable storage.</li>
         </ul>

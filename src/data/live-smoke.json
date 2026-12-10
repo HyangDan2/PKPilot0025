@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-12-10T04:46:00Z",
+  "status": "PASS",
+  "url": "https://hyangdan2.github.io/PKPilot0025/",
+  "demoUrl": "https://hyangdan2.github.io/PKPilot0025/app/?mode=mock",
+  "workflow": {
+    "name": "Deploy Rúna to GitHub Pages",
+    "runId": 48472144136,
+    "runUrl": "https://github.com/HyangDan2/PKPilot0025/actions/runs/48472144136",
+    "headSha": "70bc474ed3de3a2faaab1590804a722acf227498",
+    "event": "push",
+    "branch": "main",
+    "conclusion": "success",
+    "buildSeconds": 44,
+    "deploySeconds": 10,
+    "createdAt": "2026-12-10T04:27:57Z",
+    "updatedAt": "2026-12-10T04:28:59Z"
+  },
+  "pages": {
+    "buildType": "workflow",
+    "sourceBranch": "main",
+    "httpsEnforced": true,
+    "public": true,
+    "deploymentSha": "70bc474ed3de3a2faaab1590804a722acf227498"
+  },
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "Rúna — Browser-Native AI Agent | HD2Lab"
+    },
+    {
+      "route": "/app/",
+      "status": 200,
+      "title": "Rúna — Browser-Native AI Agent"
+    },
+    {
+      "route": "/app/?mode=mock",
+      "status": 200,
+      "title": "Rúna — Browser-Native AI Agent"
+    },
+    {
+      "route": "/docs/",
+      "status": 200,
+      "title": "Rúna — Documentation | HD2Lab"
+    },
+    {
+      "route": "/report/",
+      "status": 200,
+      "title": "Rúna — Engineering | HD2Lab"
+    },
+    {
+      "route": "/qa/",
+      "status": 200,
+      "title": "Rúna — QA | HD2Lab"
+    },
+    {
+      "route": "/benchmark/",
+      "status": 200,
+      "title": "Rúna — Benchmark | HD2Lab"
+    },
+    {
+      "route": "/does-not-exist",
+      "status": 404,
+      "title": "Page not found — Rúna"
+    }
+  ],
+  "assets": {
+    "manifest": "/PKPilot0025/manifest.webmanifest 200 application/manifest+json",
+    "serviceWorker": "/PKPilot0025/sw.js 200 application/javascript",
+    "icons": "/PKPilot0025/icons/favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png — all 200",
+    "ogImage": "/PKPilot0025/brand/og-image.png 200 (244 KB)",
+    "internalReferences": "22 same-origin href/src references across the six published pages, 0 broken"
+  },
+  "mockMode": {
+    "banner": "MOCK MODE — Simulated model, real runtime. visible on /app/?mode=mock",
+    "M02": "calculator executed by the real runtime: (1280 * 1.15) + sqrt(144) = 1484, tool trace in the inspector",
+    "M04": "chart toggle renders the CSV chart artifact",
+    "M07": "workspace write visible in the file explorer",
+    "M08": "approval gate shown for a sensitive action, approve path completes the run",
+    "mobile390x844": "Mock Mode boots, banner and composer usable",
+    "firstVisit": "onboarding modal offers 'Try Demo Without API Key' and opens Mock Mode",
+    "landingDemoCta": "landing 'Try the Demo' opens /PKPilot0025/app/?mode=mock"
+  },
+  "consoleErrors": 0
+}
