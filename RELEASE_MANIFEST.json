@@ -3,9 +3,9 @@
   "code": "PKPilot0025",
   "version": "0.3.0",
   "date": "2026-12-10",
-  "generatedAt": "2026-12-10T12:06:39.076Z",
-  "commit": "7948e22",
-  "builtFrom": "7948e22",
+  "generatedAt": "2026-12-10T12:15:19.859Z",
+  "commit": "4e5d535",
+  "builtFrom": "4e5d535",
   "workingTreeDirty": true,
   "license": "MIT",
   "repository": "https://github.com/HyangDan2/PKPilot0025",
@@ -20,10 +20,10 @@
   },
   "checks": {
     "qa": {
-      "pass": 32,
+      "pass": 35,
       "fail": 0,
       "blocked": 2,
-      "notRun": 3,
+      "notRun": 0,
       "total": 37
     },
     "realLlm": "PASS",
@@ -406,12 +406,12 @@
     {
       "path": "docs/qa/hf01-live.json",
       "bytes": 2424,
-      "sha256": "08f10bc9e7a533146f749d5620080a9cdc3b96e84fa599a9fb36becd045ac652"
+      "sha256": "76fafc743a44b184178f09df18a22f0fb7d43665446ea907570a3cdef7769e18"
     },
     {
       "path": "docs/qa/hf01-results.json",
-      "bytes": 12776,
-      "sha256": "ee76fb6a59c8934870a08024ca008c6bf2d63fd1c938bd68a6ebebce6312f1e2"
+      "bytes": 19652,
+      "sha256": "4962e99b37171529afbfda791712d8c3b51e099599bccd577d1c9bb585cb4c06"
     },
     {
       "path": "docs/qa/live-evidence.json",
@@ -445,8 +445,8 @@
     },
     {
       "path": "docs/qa/playwright-results.json",
-      "bytes": 10136,
-      "sha256": "1b61f6d23a4a77fc6b3f903f66807b7bdd1f17d2920826852e3dc425b6cba33c"
+      "bytes": 113834,
+      "sha256": "d1a0b1015e038caf299713ffe5c7f07ccd3022042d2250e11fadad288da2598c"
     },
     {
       "path": "docs/qa/real-llm-workspace.json",
@@ -700,38 +700,38 @@
     },
     {
       "path": "docs/screenshots/hf01/bar-280.png",
-      "bytes": 175754,
-      "sha256": "40fb56cdca850dc8c5d9bbd81f1f552d6cd66311e6e1fbeb90ab0ad8216bebce"
+      "bytes": 175719,
+      "sha256": "fff222d0e48cc0df932088b3e9e44590badbe24d7f09fbe63c7f645e8c9172dc"
     },
     {
       "path": "docs/screenshots/hf01/bar-320.png",
-      "bytes": 181645,
-      "sha256": "c1eb26cdd8d4b3e8d666bb73eaaafba2155e1ea8ee69391abdd1454889805a22"
+      "bytes": 181615,
+      "sha256": "98d8afebb31abce0891cdfb3d6012b1df8b379de65f3bd9a7e23429509559d69"
     },
     {
       "path": "docs/screenshots/hf01/bar-400.png",
-      "bytes": 193065,
-      "sha256": "a13b937013560b7eee8c7298603a0034df18e39f3db0674cbe4d6eb647148cd4"
+      "bytes": 193030,
+      "sha256": "d216bc379c3e86a5dacea0cbf368721886589226024d2d2616059ee8da9576dd"
     },
     {
       "path": "docs/screenshots/hf01/bar-480.png",
-      "bytes": 204246,
-      "sha256": "bada35a04be72e2bdf9d9a48524f2c5455246a48f1f69a21916458f97a56e159"
+      "bytes": 204212,
+      "sha256": "8a643349e2e721757292e6dbe2c4f1342180818c3d48a109085a35792a0ed9cf"
     },
     {
       "path": "docs/screenshots/hf01/bar-600.png",
-      "bytes": 213941,
-      "sha256": "462151e55c0c3ab93b1ef098afcf4bea9fa73448d0241b09e4f2edbc0d630464"
+      "bytes": 213908,
+      "sha256": "d6c7c84eea1de8f58a24ad7cb128a3b449696eaba97b2e7a700f798b394f97bb"
     },
     {
       "path": "docs/screenshots/hf01/bar-720.png",
-      "bytes": 226334,
-      "sha256": "819cb6844941408cb1ee59dcb041f431c7dc6ac38ac73b4508dcbd62a1b06d04"
+      "bytes": 226297,
+      "sha256": "35eef02b7fb9ee7c22403f6b221ce9caf93a1a5538bcc6e015e0d9aa48e6c10c"
     },
     {
       "path": "docs/screenshots/hf01/bar-960.png",
-      "bytes": 254738,
-      "sha256": "d6efa6bd9d991f230fd2c59b6edd4825c8c404a6e37bd6b0f7effee6dd8437b7"
+      "bytes": 254703,
+      "sha256": "96e7534268b173a1259a7a7ecf228433f7242df33e9ed7d984411efb796d750a"
     },
     {
       "path": "docs/screenshots/hf01/bar-en-dark.png",
@@ -740,8 +740,8 @@
     },
     {
       "path": "docs/screenshots/hf01/bar-en-light.png",
-      "bytes": 244780,
-      "sha256": "a21d7546e2890906af9079ad68dabce3ff10e247d42ecd541e5279133680f1e9"
+      "bytes": 244783,
+      "sha256": "fd60c2fd53b207252de8248fbea61d9e8e4e443be8e3c0c4c40cc2707f9e23d1"
     },
     {
       "path": "docs/screenshots/hf01/bar-ja-dark.png",
@@ -1299,7 +1299,7 @@
   "artifactCount": 252,
   "package": {
     "path": "release/runa-pkpilot0025-v0.3.0.zip",
-    "bytes": 17448748,
-    "sha256": "5781cb79db208c5e90ab980c9bea6e99be91e666186ea444e138212fded082eb"
+    "bytes": 17456632,
+    "sha256": "ebff8c261897b8bef72b79fc410c01a148da133aa85a9c6f1a33227202cbb693"
   }
 }

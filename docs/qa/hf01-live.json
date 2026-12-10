@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://hyangdan2.github.io/PKPilot0025/",
-  "startedAt": "2026-12-10T12:04:14.652Z",
+  "startedAt": "2026-12-10T12:11:04.202Z",
   "steps": [
     {
       "step": "scenario-1",
@@ -8,7 +8,7 @@
       "status": "completed",
       "turnId": 1,
       "messages": 2,
-      "checkpointId": "1f1f491d-3bef-6b20-8003-19f72991b5dc",
+      "checkpointId": "1f1f492c-7be3-6510-8003-ec6457750353",
       "pendingNodes": []
     },
     {
@@ -17,7 +17,7 @@
       "status": "completed",
       "turnId": 2,
       "messages": 6,
-      "checkpointId": "1f1f491d-4fca-6b41-8009-a912a912d11f",
+      "checkpointId": "1f1f492c-8f3a-67d0-8009-c0c9135e5475",
       "pendingNodes": []
     },
     {
@@ -26,7 +26,7 @@
       "status": "completed",
       "turnId": 3,
       "messages": 14,
-      "checkpointId": "1f1f491d-7197-60c0-8013-7910248f37cd",
+      "checkpointId": "1f1f492c-acd9-67f0-8013-367f4fadd968",
       "pendingNodes": []
     },
     {
@@ -35,7 +35,7 @@
       "status": "completed",
       "turnId": 4,
       "messages": 22,
-      "checkpointId": "1f1f491d-90cd-6c50-801d-18d200bc41b7",
+      "checkpointId": "1f1f492c-ca34-6250-801d-dc887347eb07",
       "pendingNodes": []
     },
     {
@@ -44,7 +44,7 @@
       "status": "completed",
       "turnId": 5,
       "messages": 26,
-      "checkpointId": "1f1f491d-a693-6801-8023-c8f83ae15b14",
+      "checkpointId": "1f1f492c-e054-6350-8023-406820ad1350",
       "pendingNodes": []
     }
   ],
@@ -66,12 +66,12 @@
       "runa-v0.1.0"
     ],
     "mainScripts": [
-      "app-Bkv6i--J.js"
+      "app-CjLEdS_W.js"
     ]
   },
   "workspaceFiles": [
-    "monthly-revenue-demo-dataset-20261210-120425.json",
-    "monthly-revenue-demo-dataset-20261210-120425.svg",
+    "monthly-revenue-demo-dataset-20261210-121114.json",
+    "monthly-revenue-demo-dataset-20261210-121114.svg",
     "demo.json",
     "sales-demo.csv",
     "demo-brief.md",
@@ -79,7 +79,7 @@
     "policy.md"
   ],
   "fileViewer": {
-    "path": "charts/monthly-revenue-demo-dataset-20261210-120425.svg",
+    "path": "charts/monthly-revenue-demo-dataset-20261210-121114.svg",
     "kind": "other",
     "downloadEnabled": true
   },
@@ -94,5 +94,5 @@
     "lockState": "held",
     "restoredMessages": 26
   },
-  "finishedAt": "2026-12-10T12:04:32.875Z"
+  "finishedAt": "2026-12-10T12:11:21.603Z"
 }
