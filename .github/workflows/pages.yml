@@ -32,6 +32,10 @@ jobs:
           path: dist
 
   deploy:
+    # GitHub Pages keeps one site per repository, and the github-pages
+    # environment only accepts deployments from main. beta still runs the
+    # build job as a check, but only main publishes.
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
