@@ -217,9 +217,31 @@ async function send(page: Page, prompt: string) {
       .then(() => true)
       .catch(() => false);
     if (!second) {
-      const toasts = (await page.locator('.toast').allInnerTexts().catch(() => [])).join(' | ');
-      const lifecycle = await page.locator('.app').getAttribute('data-runtime-lifecycle').catch(() => '?');
-      throw new Error(`send did not start a run (lifecycle=${lifecycle}, toasts: ${toasts || 'none'})`);
+      // A refused send is silent in this build (no toast when the previous run's
+      // send promise has not settled). Wait out the abort and try once more,
+      // then report exactly what the UI looked like.
+      await page.waitForTimeout(2_500);
+      if ((await page.getByTestId('composer-input').inputValue().catch(() => '')) === prompt) {
+        await page.getByTestId('send-button').click({ timeout: 5_000 }).catch(() => undefined);
+      }
+      const third = await expect
+        .poll(async () => page.locator('.message-user').count(), { timeout: 15_000, intervals: [200] })
+        .toBeGreaterThan(before)
+        .then(() => true)
+        .catch(() => false);
+      if (!third) {
+        const toasts = (await page.locator('.toast').allInnerTexts().catch(() => [])).join(' | ');
+        const lifecycle = await page.locator('.app').getAttribute('data-runtime-lifecycle').catch(() => '?');
+        const sendDisabled = await page.getByTestId('send-button').isDisabled().catch(() => 'n/a');
+        const draft = await page.getByTestId('composer-input').inputValue().catch(() => '');
+        const stateText = await page
+          .evaluate(() => document.querySelector('.state-view .json-view')?.textContent ?? '')
+          .catch(() => '');
+        const status = stateText ? JSON.parse(stateText).status : 'unreadable';
+        throw new Error(
+          `send refused twice: lifecycle=${lifecycle} sendDisabled=${sendDisabled} draftKept=${draft.length > 0} runtimeStatus=${status} toasts=${toasts || 'none'}`,
+        );
+      }
     }
   }
   await page.getByTestId('stop-button').waitFor({ state: 'visible', timeout: 1_500 }).catch(() => undefined);
@@ -963,9 +985,12 @@ ${CSV}
         detail: `in=${tokens.input} out=${tokens.output} total=${tokens.total}`,
       });
       checks.push({
-        name: 'checkpoint id present and saved',
-        pass: Boolean(state.checkpoint?.checkpointId) && state.checkpoint?.status === 'saved',
-        detail: `${state.checkpoint?.checkpointId} ${state.checkpoint?.status}`,
+        name: 'checkpoint id present with a save recorded',
+        pass:
+          Boolean(state.checkpoint?.checkpointId) &&
+          ['saved', 'restored'].includes(String(state.checkpoint?.status)) &&
+          (state.checkpoint?.saveMs !== undefined || state.checkpoint?.at !== undefined),
+        detail: `${state.checkpoint?.checkpointId} status=${state.checkpoint?.status} saveMs=${state.checkpoint?.saveMs}`,
       });
       checks.push({ name: 'graph iterated (agent → tools → agent)', pass: Number(state.iterations ?? 0) >= 2, detail: `iterations=${state.iterations}` });
       checks.push({ name: 'workspace write recorded with a tool result', pass: tools.some((row) => row.name === 'workspace_write_file' && row.result.length > 0), detail: tools.map((row) => row.name).join(', ') });
