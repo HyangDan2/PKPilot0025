@@ -1,0 +1,101 @@
+name: Live LLM QA (NVIDIA)
+
+# PKPilot0025-WO-LIVE-01 — real-model verification of Rúna's Browser-Native Agent.
+#
+# Manual only: this never runs on push, on a pull request or as part of the Pages
+# deployment. It does not modify, reuse or depend on `.github/workflows/pages.yml`,
+# and it never republishes the product.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_hint:
+        description: 'Preferred model id (optional). Gate A still proves tool calling with a live probe.'
+        required: false
+        default: ''
+      model_candidates:
+        description: 'Comma-separated candidate model ids to probe (optional).'
+        required: false
+        default: ''
+      skip_benchmark:
+        description: 'Set to 1 to run Gate A + Gate B only.'
+        required: false
+        default: '0'
+
+permissions:
+  contents: read
+
+concurrency:
+  # One live QA run at a time; a new dispatch cancels the previous one instead of
+  # spending the provider quota twice.
+  group: live-llm-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live-qa:
+    name: Gate A → B → C (real NVIDIA model, production build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      LIVE_MODEL_HINT: ${{ inputs.model_hint }}
+      LIVE_MODEL_CANDIDATES: ${{ inputs.model_candidates }}
+      LIVE_OUT: docs/qa/nvidia-live
+      LIVE_MAX_CALLS: '500'
+      LIVE_MAX_MS: '2100000'
+      LIVE_TIMEOUT_MINUTES: '60'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify the provider secret is present (value never printed)
+        run: |
+          echo "::add-mask::${NVIDIA_API_KEY}"
+          if [ -z "${NVIDIA_API_KEY}" ]; then
+            echo "::error::NVIDIA_API_KEY is not available to this workflow. Add it under Settings → Secrets and variables → Actions, then re-run."
+            exit 1
+          fi
+          echo "NVIDIA_API_KEY is present (${#NVIDIA_API_KEY} characters, masked). No value is echoed by this workflow."
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production build (the bundle Gate B runs)
+        run: npm run build
+
+      - name: Assert the production bundle contains no credential
+        run: node scripts/live-qa/assert-no-credential-in-dist.mjs
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Run live QA (proxy → Gate A → Gate B → Gate C → report → leak scan)
+        run: node scripts/live-qa/run.mjs
+
+      - name: Show the result summary
+        if: always()
+        run: |
+          if [ -f NVIDIA_LIVE_QA_REPORT.md ]; then
+            sed -n '1,40p' NVIDIA_LIVE_QA_REPORT.md
+          fi
+
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nvidia-live-qa-evidence
+          path: |
+            NVIDIA_LIVE_QA_REPORT.md
+            NVIDIA_LIVE_QA_RESULTS.json
+            docs/qa/nvidia-live/**
+            test-results/**/trace.zip
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 9
