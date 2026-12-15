@@ -208,10 +208,19 @@ async function send(page: Page, prompt: string) {
   if (!accepted) {
     // One retry: the composer can still hold the draft if the click landed
     // while the button was re-rendering.
-    if ((await input.inputValue().catch(() => '')) === prompt) await page.getByTestId('send-button').click();
-    await expect
+    if ((await input.inputValue().catch(() => '')) === prompt) {
+      await page.getByTestId('send-button').click().catch(() => undefined);
+    }
+    const second = await expect
       .poll(async () => page.locator('.message-user').count(), { timeout: 20_000, intervals: [200] })
-      .toBeGreaterThan(before);
+      .toBeGreaterThan(before)
+      .then(() => true)
+      .catch(() => false);
+    if (!second) {
+      const toasts = (await page.locator('.toast').allInnerTexts().catch(() => [])).join(' | ');
+      const lifecycle = await page.locator('.app').getAttribute('data-runtime-lifecycle').catch(() => '?');
+      throw new Error(`send did not start a run (lifecycle=${lifecycle}, toasts: ${toasts || 'none'})`);
+    }
   }
   await page.getByTestId('stop-button').waitFor({ state: 'visible', timeout: 1_500 }).catch(() => undefined);
 }
@@ -875,6 +884,11 @@ ${CSV}
       const cancelled = { status: cancel.status };
       result.screenshots.push(await shot(page, 'LIVE-11-cancelled'));
 
+      // A cancel leaves the runtime settling for a moment; the follow-up only
+      // starts from a ready runtime and an enabled composer.
+      await expect(page.locator('.app')).toHaveAttribute('data-runtime-lifecycle', 'ready', { timeout: 60_000 });
+      await expect(page.getByTestId('composer-input')).toBeEnabled({ timeout: 60_000 });
+      await page.waitForTimeout(500);
       await send(page, result.prompt[1] as string);
       const state = await waitForSettled(page);
       const tools = await readTools(page);
@@ -922,6 +936,7 @@ ${CSV}
 
   test('LIVE-12 · 실제 Runtime Inspector 정합성', async ({ page }) => {
     test.setTimeout(420_000);
+    let extraShots: string[] = [];
     const result = await runCase(page, {
       id: 'LIVE-12',
       title: 'Inspector values match the run that produced them',
@@ -936,7 +951,7 @@ ${CSV}
       const rows = tools.length;
       const tokens = (state.tokens ?? {}) as { input?: number; output?: number; total?: number };
       const stateShot = await shotInspector(p, 'state', 'LIVE-12-state');
-      result.screenshots.push(graphShot, timelineShot, stateShot);
+      extraShots = [graphShot, timelineShot, stateShot];
       checks.push({
         name: 'tool count in state matches the tool trace',
         pass: Number(state.metrics?.toolCalls ?? -1) === rows,
@@ -966,6 +981,10 @@ ${CSV}
         detail: `state messages=${state.messages}`,
       });
     });
+    if (extraShots.length) {
+      result.screenshots.push(...extraShots);
+      persist();
+    }
     expect(result.pass, result.error ?? JSON.stringify(result.checks)).toBe(true);
   });
 });

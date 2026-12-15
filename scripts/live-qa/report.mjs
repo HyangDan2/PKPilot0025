@@ -68,6 +68,20 @@ const providerLimits = [];
 if ((proxy?.totals?.rateLimited ?? 0) > 0) providerLimits.push(`${proxy.totals.rateLimited} provider response(s) were 429/402/403 during the QA window (rate limit or quota).`);
 if (gateA.checks?.streaming?.status === 'FAIL') providerLimits.push('Streaming probe did not return SSE chunks, so streaming had to be classified from the run itself.');
 if (gateA.models?.toolCapableAdvertised?.length === 0) providerLimits.push('The catalogue advertises no `supports_tools` model; the tool-capable model had to be proven by a live probe instead of read from metadata.');
+const probeFailures = (gateA.models?.probed ?? []).filter((probe) => !probe.pass);
+for (const probe of probeFailures) {
+  providerLimits.push(`Probe of \`${probe.modelId}\` did not yield a usable tool call: ${clean(probe.detail).slice(0, 180)}`);
+}
+const tokensAvailable = (cSummary.tokens?.available ?? false) || (proxy?.totals?.usage?.total ?? 0) > 0;
+if (!tokensAvailable) {
+  providerLimits.push(
+    'The endpoint omits `usage` on streamed responses (`stream_options.include_usage` is not honoured), so per-run token counts are N/A for every browser run. Non-streamed calls do report usage: ' +
+      JSON.stringify(gateA.checks?.chatCompletion?.usage ?? null) +
+      ' (chat probe) and ' +
+      JSON.stringify(gateA.checks?.streaming?.usage ?? null) +
+      ' (stream probe).',
+  );
+}
 const nonOk = (proxy?.calls ?? []).filter((call) => call.status !== 200);
 for (const call of nonOk.slice(0, 5)) providerLimits.push(`HTTP ${call.status} on ${call.path} (model ${call.model ?? '-'}): ${call.error ?? 'no body recorded'}`);
 
@@ -121,7 +135,7 @@ const markdown = `# NVIDIA Live LLM QA — Rúna (PKPilot0025)
 | Real Agent E2E | ${e2ePassed >= e2eTotal ? 'PASS' : 'FAIL'} ${e2ePassed}/${e2eTotal} |
 | Intelligence Benchmark | ${(cSummary.successRate ?? 0) >= 60 ? 'PASS' : 'FAIL'} ${cSummary.success ?? 0}/${cSummary.tasks ?? 0}${cSummary.partial ? ' (partial)' : ''} |
 | Actual Model | \`${model}\` |
-| Token Consumption | ${tokenTotals(proxy?.totals?.usage).total} total (${tokenTotals(proxy?.totals?.usage).prompt} in / ${tokenTotals(proxy?.totals?.usage).completion} out), provider-reported |
+| Token Consumption | ${tokensAvailable ? `${tokenTotals(proxy?.totals?.usage).total} total (${tokenTotals(proxy?.totals?.usage).prompt} in / ${tokenTotals(proxy?.totals?.usage).completion} out), provider-reported` : 'N/A — the endpoint omits usage on streamed responses (non-streamed probes do report it)'} |
 | P50 / P95 Latency | ${cSummary.latency?.p50 ?? '—'} ms / ${cSummary.latency?.p95 ?? '—'} ms (end-to-end, benchmark runs) |
 | Credential exposure scan | ${secretScan.verdict} |
 | **Final Verdict** | **${verdict}** |
@@ -205,12 +219,13 @@ Dataset: \`benchmark/dataset.json\` (unchanged, 30 tasks). Token counts and LLM 
 | Metric | Value |
 |---|---|
 | Task Success Rate | ${pct(cSummary.successRate)} (${cSummary.success ?? 0}/${cSummary.tasks ?? 0})${cSummary.partial ? ' — partial run' : ''} |
+| Task Success Rate excluding fixture-only tasks | ${pct(cSummary.adjustedForFixtureDependent?.successRate)} (${cSummary.adjustedForFixtureDependent?.success ?? 0}/${cSummary.adjustedForFixtureDependent?.tasks ?? 0}) |
 | Tool Selection Accuracy | ${pct(cSummary.toolSelectionAccuracy)} |
 | Tool Execution Accuracy | ${pct(cSummary.toolExecutionAccuracy)} |
 | Output Correctness | ${pct(cSummary.outputCorrectness)} |
 | Dataset strict-expect match (reference) | ${cSummary.strictHit ?? 0}/${cSummary.tasks ?? 0} |
 | LLM Call Count | ${cSummary.llmCalls ?? 0} |
-| Input / Output Tokens | ${cSummary.tokens?.prompt ?? 0} / ${cSummary.tokens?.completion ?? 0} (total ${Math.max(cSummary.tokens?.total ?? 0, (cSummary.tokens?.prompt ?? 0) + (cSummary.tokens?.completion ?? 0))}) |
+| Input / Output Tokens | ${cSummary.tokens?.available ? `${cSummary.tokens?.prompt ?? 0} / ${cSummary.tokens?.completion ?? 0} (total ${Math.max(cSummary.tokens?.total ?? 0, (cSummary.tokens?.prompt ?? 0) + (cSummary.tokens?.completion ?? 0))})` : 'N/A (provider omits usage on streamed responses)'} |
 | TTFT P50 / P95 | ${cSummary.ttft?.p50 ?? '—'} ms / ${cSummary.ttft?.p95 ?? '—'} ms |
 | End-to-end P50 / P95 | ${cSummary.latency?.p50 ?? '—'} ms / ${cSummary.latency?.p95 ?? '—'} ms |
 | Latency min / max | ${cSummary.latency?.min ?? '—'} / ${cSummary.latency?.max ?? '—'} ms |
@@ -233,6 +248,8 @@ ${table(criteriaRows)}
 Artifact checks: ${Object.entries(gateC.criteria?.artifacts ?? {})
   .map(([id, path]) => `${id} → \`${path}\``)
   .join(', ') || 'none'}
+
+Dataset limitation: ${(cSummary.fixtureDependent ?? []).length ? `tasks ${(cSummary.fixtureDependent ?? []).join(', ')} address data the dataset never provides (for example "Describe a CSV with 1, 2, 3" or "Read items.0.name"), so no model can answer them from the prompt alone. They are kept in the unadjusted rate for fidelity to the dataset and excluded from the adjusted rate above.` : 'none identified.'}
 
 By category:
 

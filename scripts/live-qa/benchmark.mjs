@@ -32,7 +32,8 @@ const SITE_PORT = Number(process.env.LIVE_SITE_PORT ?? 4173);
 const SITE_BASE = '/PKPilot0025/';
 const PLACEHOLDER_KEY = 'qa-loopback-proxy';
 const TASK_TIMEOUT_MS = Number(process.env.LIVE_TASK_TIMEOUT_MS ?? 180_000);
-const MAX_CONSECUTIVE_ERRORS = 3;
+/** Tasks whose dataset prompt refers to data the repository never supplies (fixture-only). */
+const FIXTURE_DEPENDENT = new Set(['B14', 'B16', 'B17', 'B18', 'B19', 'B29']);
 
 /** QA-normalised acceptance per dataset task (regex source, case-insensitive unless noted). */
 const CRITERIA = {
@@ -79,6 +80,9 @@ const ARTIFACT = {
 
 function normalise(text) {
   return String(text ?? '')
+    // Models emit typographic dashes (U+2010…U+2015, U+2212) in ISO dates; the
+    // dataset's expectations use ASCII hyphens, so both sides are folded first.
+    .replace(/[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]/g, '-')
     .replace(/(\d),(?=\d{3}\b)/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
@@ -213,10 +217,11 @@ async function runTask(task) {
       }
     : null;
 
+  const normalisedAnswer = normalise(answer);
   const strictExpect = normalise(task.expect).toLowerCase();
-  const strict = normalise(answer).toLowerCase().includes(strictExpect);
+  const strict = normalisedAnswer.toLowerCase().includes(strictExpect);
   const criteriaRe = new RegExp(CRITERIA[task.id] ?? task.expect, 'i');
-  const criteriaHit = criteriaRe.test(answer) || (artifactPath ? Boolean(artifactPresent) : false);
+  const criteriaHit = criteriaRe.test(normalisedAnswer) || (artifactPath ? Boolean(artifactPresent) : false);
 
   const expectedTools = [...new Set(task.plan.map((step) => step.name))];
   const actualTools = tools.map((tool) => tool.name);
@@ -252,7 +257,6 @@ async function runTask(task) {
 }
 
 const rows = [];
-let consecutiveErrors = 0;
 let stoppedReason = null;
 for (const task of dataset) {
   let row;
@@ -287,13 +291,8 @@ for (const task of dataset) {
   }
   rows.push(row);
   console.log(`${row.taskId} ${row.success ? 'PASS' : 'FAIL'} ${row.latency_ms ?? '-'}ms tools=[${row.actual_tools}] criteria=${row.criteria_hit} strict=${row.strict}${row.error ? ` error=${row.error.slice(0, 80)}` : ''}`);
-  consecutiveErrors = row.success ? 0 : consecutiveErrors + 1;
   if (row.quota_hit) {
     stoppedReason = 'provider quota or rate limit';
-    break;
-  }
-  if (consecutiveErrors >= MAX_CONSECUTIVE_ERRORS) {
-    stoppedReason = `${MAX_CONSECUTIVE_ERRORS} consecutive failures`;
     break;
   }
   await page.waitForTimeout(300);
@@ -323,7 +322,25 @@ const summary = {
   toolExecutionAccuracy: completed ? Math.round((rows.filter((row) => row.tool_execution_ok).length / completed) * 1000) / 10 : null,
   outputCorrectness: completed ? Math.round((rows.filter((row) => row.output_correct).length / completed) * 1000) / 10 : null,
   llmCalls,
-  tokens: { prompt: promptTokens, completion: completionTokens, total: totalTokens },
+  tokens: {
+    prompt: promptTokens,
+    completion: completionTokens,
+    total: totalTokens,
+    available: promptTokens + completionTokens + totalTokens > 0,
+    note: promptTokens + completionTokens + totalTokens > 0
+      ? 'provider-reported usage, summed over the benchmark calls'
+      : 'N/A — the endpoint omits usage on streamed responses (non-streamed calls do report it; see gate-a.json)',
+  },
+  fixtureDependent: [...FIXTURE_DEPENDENT].filter((id) => rows.some((row) => row.taskId === id)),
+  adjustedForFixtureDependent: (() => {
+    const scored = rows.filter((row) => !FIXTURE_DEPENDENT.has(row.taskId));
+    return {
+      tasks: scored.length,
+      success: scored.filter((row) => row.success).length,
+      successRate: scored.length ? Math.round((scored.filter((row) => row.success).length / scored.length) * 1000) / 10 : null,
+      note: 'Excludes dataset tasks whose prompt refers to data the repository never supplies (fixture-only prompts); reported alongside the unadjusted rate, not instead of it.',
+    };
+  })(),
   latency: { p50: percentile(latencies, 50), p95: percentile(latencies, 95), min: latencies.length ? Math.round(Math.min(...latencies)) : null, max: latencies.length ? Math.round(Math.max(...latencies)) : null },
   ttft: { p50: percentile(ttfts, 50), p95: percentile(ttfts, 95), samples: ttfts.length },
   byCategory: {},
