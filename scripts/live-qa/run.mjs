@@ -145,6 +145,7 @@ try {
   gateA = null;
 }
 phases.gateA = gateA?.gateA?.pass ? 'PASS' : 'FAIL';
+if (gateA?.gateA?.parts) console.log(`[run] Gate A parts: ${JSON.stringify(gateA.gateA.parts)}`);
 const selectedModel = gateA?.models?.selected ?? '';
 if (selectedModel) process.env.LIVE_MODEL = selectedModel;
 

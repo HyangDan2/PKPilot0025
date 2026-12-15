@@ -151,7 +151,9 @@ async function main() {
       body: JSON.stringify({
         model: (process.env.LIVE_MODEL_HINT || DEFAULT_CANDIDATES[0]),
         messages: [{ role: 'user', content: 'Reply with exactly: RUN', }],
-        max_tokens: 16,
+        // Reasoning models spend tokens before any content, so a tiny cap would
+        // return an empty message and look like a failure of the endpoint.
+        max_tokens: 256,
         temperature: 0,
         stream: false,
       }),
@@ -234,16 +236,20 @@ async function main() {
       finishReason,
     };
   });
+  const streamedChunks = stream.ok ? stream.value.chunks : 0;
   report.checks.streaming = {
-    pass: stream.ok && stream.value.chunks > 1 && Boolean(stream.value.text),
-    status: stream.ok && stream.value.chunks > 1 ? 'PASS' : 'FAIL',
+    // Streaming is proved by multiple SSE chunks and a measured TTFT. An empty
+    // `text` only means every delta was reasoning rather than content, which is
+    // a model trait, not a failure of the transport.
+    pass: stream.ok && streamedChunks > 1 && Number.isFinite(stream.value?.ttftMs),
+    status: stream.ok && streamedChunks > 1 ? 'PASS' : 'FAIL',
     ttftMs: stream.ok ? stream.value.ttftMs : null,
     totalMs: stream.ok ? stream.value.totalMs : null,
     chunks: stream.ok ? stream.value.chunks : null,
     usage: stream.ok ? stream.value.usage : null,
     finishReason: stream.ok ? stream.value.finishReason : null,
     detail: stream.ok
-      ? `content-type=${stream.value.contentType}; ${stream.value.chunks} SSE chunks; TTFT ${stream.value.ttftMs}ms`
+      ? `content-type=${stream.value.contentType}; ${stream.value.chunks} SSE chunks; TTFT ${stream.value.ttftMs}ms; content chars=${String(stream.value.text ?? '').length}; usage=${JSON.stringify(stream.value.usage ?? null)}`
       : stream.error,
     text: stream.ok ? stream.value.text : null,
   };
@@ -439,6 +445,12 @@ report.gateA = {
   toolCalling: report.checks.toolCalling?.status ?? 'FAIL',
   model: report.models.selected,
   pass: Boolean(report.checks.authentication?.pass && report.checks.streaming?.pass && report.checks.toolCalling?.pass),
+  parts: {
+    authentication: Boolean(report.checks.authentication?.pass),
+    streaming: Boolean(report.checks.streaming?.pass),
+    toolCalling: Boolean(report.checks.toolCalling?.pass),
+    chatCompletion: Boolean(report.checks.chatCompletion?.pass),
+  },
 };
 
 await writeFile(join(OUT, 'gate-a.json'), JSON.stringify(report, null, 2));
