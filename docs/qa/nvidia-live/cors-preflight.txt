@@ -1,0 +1,21 @@
+# Browser-direct CORS measurement for integrate.api.nvidia.com (PKPilot0025-WO-LIVE-01)
+# Captured: 2026-12-15T02:42:25Z from the QA runner, no credential used.
+
+## OPTIONS preflight (what a browser sends before a POST with Authorization)
+HTTP/2 200 
+date: Tue, 15 Dec 2026 02:42:25 GMT
+content-length: 0
+vary: Origin
+vary: Access-Control-Request-Method
+vary: Access-Control-Request-Headers
+x-request-id: 306cbcb4-ac14-4044-9b1d-b71d47046dfb
+
+
+## GET /models with Origin (simple request)
+HTTP/2 200 
+date: Tue, 15 Dec 2026 02:42:25 GMT
+content-type: application/json
+vary: Origin
+vary: Authorization
+x-request-id: 4f034e14-6ff1-417d-82ba-1d4138afbf8f
+
