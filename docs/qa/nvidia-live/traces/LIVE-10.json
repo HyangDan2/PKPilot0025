@@ -1,0 +1,153 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:11:21.876Z",
+  "threadId": "thread_068d7d57-4063-45e7-ae47-e752c859f7a2",
+  "status": "idle",
+  "metrics": {
+    "llmCalls": 0,
+    "toolCalls": 0,
+    "iterations": 0
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83d8-5c6a-6e41-8005-fa836e576738",
+    "restoreMs": 8.7,
+    "at": 1797307856579
+  },
+  "events": [],
+  "toolTrace": [
+    {
+      "id": "call-cafba4be-68c6-406f-95b1-d6b7c1aee48f",
+      "name": "workspace_write_file",
+      "title": "Write workspace file",
+      "args": {
+        "path": "notes/live-10.txt",
+        "content": "checkpoint restore test"
+      },
+      "at": 1797307853922,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 6,
+      "resultPreview": "Created notes/live-10.txt (23 bytes)"
+    }
+  ],
+  "messages": [
+    {
+      "type": "human",
+      "content": "노트 파일 notes/live-10.txt 를 \"checkpoint restore test\" 내용으로 만들고, 만든 사실을 알려 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "workspace_write_file",
+          "args": {
+            "path": "notes/live-10.txt",
+            "content": "checkpoint restore test"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "Created notes/live-10.txt (23 bytes)",
+      "toolName": "workspace_write_file",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "노트 파일 `notes/live-10.txt`를 \"checkpoint restore test\" 내용으로 만들었습니다.\n\n- 파일 경로: `notes/live-10.txt`\n- 내용: `checkpoint restore test`\n- 파일 크기: 23 bytes\n\n파일이 성공적으로 생성되었습니다.",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

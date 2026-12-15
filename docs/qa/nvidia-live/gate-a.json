@@ -1,0 +1,220 @@
+{
+  "kind": "nvidia-live-qa/gate-a",
+  "generatedAt": "2026-12-15T04:02:00.119Z",
+  "baseUrl": "https://integrate.api.nvidia.com/v1",
+  "connection": {
+    "direct": {
+      "mode": "direct",
+      "origin": "https://hyangdan2.github.io",
+      "http": {
+        "preflightStatus": 200,
+        "preflightAcao": null,
+        "preflightAllowHeaders": null,
+        "simpleStatus": 200,
+        "simpleAcao": null
+      },
+      "browser": {
+        "origin": "http://127.0.0.1:4180",
+        "credential": "placeholder (not the API key)",
+        "fetchModels": {
+          "ok": false,
+          "name": "TypeError",
+          "message": "Failed to fetch",
+          "ms": 55
+        },
+        "fetchChatCompletions": {
+          "ok": false,
+          "name": "TypeError",
+          "message": "Failed to fetch"
+        },
+        "consoleErrors": [
+          "Access to fetch at 'https://integrate.api.nvidia.com/v1/models' from origin 'http://127.0.0.1:4180' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+          "Failed to load resource: net::ERR_FAILED",
+          "Access to fetch at 'https://integrate.api.nvidia.com/v1/chat/completions' from origin 'http://127.0.0.1:4180' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+          "Failed to load resource: net::ERR_FAILED"
+        ]
+      },
+      "verdict": "BLOCKED",
+      "detail": "No Access-Control-Allow-Origin header on the preflight or the simple response (preflight status 200); Chromium refuses the cross-origin call, so no browser-only path is available."
+    },
+    "proxy": {
+      "mode": "proxy",
+      "url": "http://127.0.0.1:4180/v1",
+      "bound": "loopback only, QA runner process",
+      "credentialLocation": "runner process environment (never the page)",
+      "productInclusion": "none — scripts/ is not bundled and no src/ import exists",
+      "verdict": "PENDING"
+    }
+  },
+  "checks": {
+    "authentication": {
+      "pass": true,
+      "status": "PASS",
+      "modelCount": 34,
+      "latencyMs": 70,
+      "detail": "GET /models returned 34 model ids"
+    },
+    "chatCompletion": {
+      "pass": true,
+      "status": "PASS",
+      "latencyMs": 1651,
+      "content": "RUN",
+      "usage": {
+        "prompt_tokens": 21,
+        "completion_tokens": 184,
+        "total_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 181
+        }
+      },
+      "detail": "non-streaming chat completion returned content"
+    },
+    "streaming": {
+      "pass": true,
+      "status": "PASS",
+      "ttftMs": 348,
+      "totalMs": 2232,
+      "chunks": 29,
+      "usage": {
+        "prompt_tokens": 34,
+        "completion_tokens": 80,
+        "total_tokens": 114,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 80
+        }
+      },
+      "finishReason": "length",
+      "detail": "content-type=text/event-stream; 29 SSE chunks; TTFT 348ms; content chars=0; usage={\"prompt_tokens\":34,\"completion_tokens\":80,\"total_tokens\":114,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":80}}",
+      "text": ""
+    },
+    "toolCalling": {
+      "pass": true,
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "detail": "nvidia/nemotron-3.5-lightning-30b-a3b returned a valid calculator tool_call (arguments parsed as JSON) in 820ms; the catalogue does not advertise tool support, but the live call proves it supports tools. Probe order: nvidia/nemotron-3.5-lightning-30b-a3b → moonshotai/kimi-k3.1-pro → qwen/qwen4-35b-a3b → meta/llama-3.3-70b-instruct → nvidia/llama-3.3-nemotron-super-49b-v1.5 → mistralai/mistral-large-4-1t-a52b."
+    }
+  },
+  "models": {
+    "catalogueCount": 34,
+    "toolCapableAdvertised": [
+      "moonshotai/kimi-k3.1-pro",
+      "qwen/qwen4-35b-a3b"
+    ],
+    "probed": [
+      {
+        "modelId": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "available": true,
+        "advertisedTools": false,
+        "pass": true,
+        "toolNames": [
+          "calculator"
+        ],
+        "argsValid": true,
+        "latencyMs": 820,
+        "usage": {
+          "prompt_tokens": 438,
+          "completion_tokens": 86,
+          "total_tokens": 524,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 43
+          }
+        },
+        "detail": "tool_calls=[calculator]"
+      },
+      {
+        "modelId": "moonshotai/kimi-k3.1-pro",
+        "available": true,
+        "advertisedTools": true,
+        "pass": false,
+        "toolNames": [],
+        "argsValid": false,
+        "latencyMs": 15340,
+        "usage": null,
+        "detail": "HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15010, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15010,\"limit\":15000}}"
+      },
+      {
+        "modelId": "qwen/qwen4-35b-a3b",
+        "available": true,
+        "advertisedTools": true,
+        "pass": true,
+        "toolNames": [
+          "calculator",
+          "ping"
+        ],
+        "argsValid": true,
+        "latencyMs": 1073,
+        "usage": {
+          "prompt_tokens": 327,
+          "completion_tokens": 172,
+          "total_tokens": 499,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 103
+          }
+        },
+        "detail": "tool_calls=[calculator, ping]"
+      },
+      {
+        "modelId": "meta/llama-3.3-70b-instruct",
+        "available": false,
+        "pass": false,
+        "detail": "not in /models catalogue"
+      },
+      {
+        "modelId": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+        "available": false,
+        "pass": false,
+        "detail": "not in /models catalogue"
+      },
+      {
+        "modelId": "mistralai/mistral-large-4-1t-a52b",
+        "available": true,
+        "advertisedTools": false,
+        "pass": false,
+        "toolNames": [],
+        "argsValid": true,
+        "latencyMs": 56084,
+        "usage": {
+          "prompt_tokens": 225,
+          "completion_tokens": 300,
+          "total_tokens": 525,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 299
+          }
+        },
+        "detail": "tool_calls=[]"
+      }
+    ],
+    "selected": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "selectionReason": "nvidia/nemotron-3.5-lightning-30b-a3b returned a valid calculator tool_call (arguments parsed as JSON) in 820ms; the catalogue does not advertise tool support, but the live call proves it supports tools. Probe order: nvidia/nemotron-3.5-lightning-30b-a3b → moonshotai/kimi-k3.1-pro → qwen/qwen4-35b-a3b → meta/llama-3.3-70b-instruct → nvidia/llama-3.3-nemotron-super-49b-v1.5 → mistralai/mistral-large-4-1t-a52b."
+  },
+  "errors": [],
+  "durationMs": 79495,
+  "gateA": {
+    "authentication": "PASS",
+    "browserDirect": "BLOCKED",
+    "toolCalling": "PASS",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "pass": true,
+    "parts": {
+      "authentication": true,
+      "streaming": true,
+      "toolCalling": true,
+      "chatCompletion": true
+    }
+  }
+}

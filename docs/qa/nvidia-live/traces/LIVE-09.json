@@ -1,0 +1,1159 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:10:48.310Z",
+  "threadId": "thread_a0a170fb-3687-4847-baab-4c540c8c460b",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797307719835,
+    "llmCalls": 3,
+    "toolCalls": 5,
+    "iterations": 3,
+    "ttftMs": 1480,
+    "endedAt": 1797307721392,
+    "totalMs": 1557
+  },
+  "tokens": {
+    "input": 11703,
+    "output": 146,
+    "total": 11849
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83d3-65b1-6b71-8015-d63de33c9321",
+    "saveMs": 0.9,
+    "at": 1797307721392,
+    "restoreMs": 1.8
+  },
+  "events": [
+    {
+      "at": 1797307712380,
+      "type": "user_input",
+      "title": "계산기로 12*12 를 계산해 주세요.",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797307712385,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-0fe1-6f10-8000-cbe6acfb0591",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83d3-0fe1-6f10-8000-cbe6acfb0591",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797307712386,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797307712393,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797307712394,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 1,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797307712395,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797307712397,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797307712405,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-0ff3-6080-8001-f111dcdb2578",
+      "detail": "13.1ms",
+      "checkpointId": "1f1f83d3-0ff3-6080-8001-f111dcdb2578",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797307712407,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-0ffa-65b0-8002-bce24d197171",
+      "detail": "2.2ms",
+      "checkpointId": "1f1f83d3-0ffa-65b0-8002-bce24d197171",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797307713199,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3553,
+        "output": 87,
+        "total": 3640
+      },
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797307713201,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 806,
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797307713201,
+      "type": "tool_call",
+      "toolName": "calculator",
+      "toolCallId": "call-c766c21e-0f2b-4158-8496-7ab7d1e99bd9",
+      "title": "calculator",
+      "args": {
+        "expression": "12*12"
+      },
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797307713203,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797307713206,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 3,
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797307713205,
+      "type": "tool_result",
+      "toolName": "calculator",
+      "toolCallId": "call-c766c21e-0f2b-4158-8496-7ab7d1e99bd9",
+      "ok": true,
+      "durationMs": 2,
+      "detail": "{\"expression\":\"12*12\",\"result\":144,\"formatted\":\"144\"}",
+      "id": "ev-15",
+      "seq": 15
+    },
+    {
+      "at": 1797307713206,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-16",
+      "seq": 16
+    },
+    {
+      "at": 1797307713207,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-17",
+      "seq": 17
+    },
+    {
+      "at": 1797307713208,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-17ac-6920-8003-05d1244a0e21",
+      "detail": "6ms",
+      "checkpointId": "1f1f83d3-17ac-6920-8003-05d1244a0e21",
+      "id": "ev-18",
+      "seq": 18
+    },
+    {
+      "at": 1797307713209,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-17b6-6560-8004-33a3ce59e0af",
+      "detail": "0.9ms",
+      "checkpointId": "1f1f83d3-17b6-6560-8004-33a3ce59e0af",
+      "id": "ev-19",
+      "seq": 19
+    },
+    {
+      "at": 1797307713632,
+      "type": "stream_start",
+      "detail": "1246ms",
+      "id": "ev-20",
+      "seq": 20
+    },
+    {
+      "at": 1797307713681,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7173,
+        "output": 131,
+        "total": 7304
+      },
+      "id": "ev-21",
+      "seq": 21
+    },
+    {
+      "at": 1797307713682,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 476,
+      "id": "ev-22",
+      "seq": 22
+    },
+    {
+      "at": 1797307713683,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-1c40-6720-8005-0d0e00055008",
+      "detail": "0.8ms",
+      "checkpointId": "1f1f83d3-1c40-6720-8005-0d0e00055008",
+      "id": "ev-23",
+      "seq": 23
+    },
+    {
+      "at": 1797307713690,
+      "type": "graph_complete",
+      "id": "ev-24",
+      "seq": 24
+    },
+    {
+      "at": 1797307713690,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-25",
+      "seq": 25
+    },
+    {
+      "at": 1797307715466,
+      "type": "user_input",
+      "title": "이번에는 15*15 를 계산해 주세요.",
+      "id": "ev-26",
+      "seq": 26
+    },
+    {
+      "at": 1797307715498,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-2d8f-6990-8006-6b6e1963be37",
+      "detail": "0.5ms",
+      "checkpointId": "1f1f83d3-2d8f-6990-8006-6b6e1963be37",
+      "id": "ev-27",
+      "seq": 27
+    },
+    {
+      "at": 1797307715498,
+      "type": "graph_start",
+      "id": "ev-28",
+      "seq": 28
+    },
+    {
+      "at": 1797307715500,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-29",
+      "seq": 29
+    },
+    {
+      "at": 1797307715501,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 1,
+      "id": "ev-30",
+      "seq": 30
+    },
+    {
+      "at": 1797307715501,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-31",
+      "seq": 31
+    },
+    {
+      "at": 1797307715502,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-32",
+      "seq": 32
+    },
+    {
+      "at": 1797307715503,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-2d96-6ec0-8007-1404080edf80",
+      "detail": "2.7ms",
+      "checkpointId": "1f1f83d3-2d96-6ec0-8007-1404080edf80",
+      "id": "ev-33",
+      "seq": 33
+    },
+    {
+      "at": 1797307715504,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-2d99-65d0-8008-d236a1291d52",
+      "detail": "0.9ms",
+      "checkpointId": "1f1f83d3-2d99-65d0-8008-d236a1291d52",
+      "id": "ev-34",
+      "seq": 34
+    },
+    {
+      "at": 1797307716941,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3660,
+        "output": 166,
+        "total": 3826
+      },
+      "id": "ev-35",
+      "seq": 35
+    },
+    {
+      "at": 1797307716942,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 1441,
+      "id": "ev-36",
+      "seq": 36
+    },
+    {
+      "at": 1797307716942,
+      "type": "tool_call",
+      "toolName": "calculator",
+      "toolCallId": "call-eff16c5c-0be1-4c01-8267-cb8cb18f0d54",
+      "title": "calculator",
+      "args": {
+        "expression": "15*15"
+      },
+      "id": "ev-37",
+      "seq": 37
+    },
+    {
+      "at": 1797307716943,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-38",
+      "seq": 38
+    },
+    {
+      "at": 1797307716944,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 1,
+      "id": "ev-39",
+      "seq": 39
+    },
+    {
+      "at": 1797307716944,
+      "type": "tool_result",
+      "toolName": "calculator",
+      "toolCallId": "call-eff16c5c-0be1-4c01-8267-cb8cb18f0d54",
+      "ok": true,
+      "durationMs": 0,
+      "detail": "{\"expression\":\"15*15\",\"result\":225,\"formatted\":\"225\"}",
+      "id": "ev-40",
+      "seq": 40
+    },
+    {
+      "at": 1797307716945,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-41",
+      "seq": 41
+    },
+    {
+      "at": 1797307716945,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-42",
+      "seq": 42
+    },
+    {
+      "at": 1797307716948,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-3b57-66e1-8009-911318371096",
+      "detail": "5.4ms",
+      "checkpointId": "1f1f83d3-3b57-66e1-8009-911318371096",
+      "id": "ev-43",
+      "seq": 43
+    },
+    {
+      "at": 1797307716949,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-3b5c-6501-800a-7685f15d4637",
+      "detail": "1ms",
+      "checkpointId": "1f1f83d3-3b5c-6501-800a-7685f15d4637",
+      "id": "ev-44",
+      "seq": 44
+    },
+    {
+      "at": 1797307717434,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7387,
+        "output": 216,
+        "total": 7603
+      },
+      "id": "ev-45",
+      "seq": 45
+    },
+    {
+      "at": 1797307717434,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 489,
+      "id": "ev-46",
+      "seq": 46
+    },
+    {
+      "at": 1797307717434,
+      "type": "tool_call",
+      "toolName": "calculator",
+      "toolCallId": "call-c13acd0b-d53a-4294-a502-2edac4c574a2",
+      "title": "calculator",
+      "args": {
+        "expression": "15*15"
+      },
+      "id": "ev-47",
+      "seq": 47
+    },
+    {
+      "at": 1797307717436,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-48",
+      "seq": 48
+    },
+    {
+      "at": 1797307717436,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-49",
+      "seq": 49
+    },
+    {
+      "at": 1797307717436,
+      "type": "tool_result",
+      "toolName": "calculator",
+      "toolCallId": "call-c13acd0b-d53a-4294-a502-2edac4c574a2",
+      "ok": true,
+      "durationMs": 0,
+      "detail": "{\"expression\":\"15*15\",\"result\":225,\"formatted\":\"225\"}",
+      "id": "ev-50",
+      "seq": 50
+    },
+    {
+      "at": 1797307717437,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-51",
+      "seq": 51
+    },
+    {
+      "at": 1797307717437,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-52",
+      "seq": 52
+    },
+    {
+      "at": 1797307717439,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-400b-60b0-800b-e9013bbcc725",
+      "detail": "3.6ms",
+      "checkpointId": "1f1f83d3-400b-60b0-800b-e9013bbcc725",
+      "id": "ev-53",
+      "seq": 53
+    },
+    {
+      "at": 1797307717440,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-400f-6ed0-800c-a1cf1c48cb4a",
+      "detail": "0.7ms",
+      "checkpointId": "1f1f83d3-400f-6ed0-800c-a1cf1c48cb4a",
+      "id": "ev-54",
+      "seq": 54
+    },
+    {
+      "at": 1797307717930,
+      "type": "stream_start",
+      "detail": "2432ms",
+      "id": "ev-55",
+      "seq": 55
+    },
+    {
+      "at": 1797307717994,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 11181,
+        "output": 261,
+        "total": 11442
+      },
+      "id": "ev-56",
+      "seq": 56
+    },
+    {
+      "at": 1797307717995,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 558,
+      "id": "ev-57",
+      "seq": 57
+    },
+    {
+      "at": 1797307717997,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-4562-63b0-800d-fa5527d97682",
+      "detail": "2.2ms",
+      "checkpointId": "1f1f83d3-4562-63b0-800d-fa5527d97682",
+      "id": "ev-58",
+      "seq": 58
+    },
+    {
+      "at": 1797307718004,
+      "type": "graph_complete",
+      "id": "ev-59",
+      "seq": 59
+    },
+    {
+      "at": 1797307718004,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-60",
+      "seq": 60
+    },
+    {
+      "at": 1797307719815,
+      "type": "user_input",
+      "title": "마지막으로 13*13 을 계산해 주세요.",
+      "id": "ev-61",
+      "seq": 61
+    },
+    {
+      "at": 1797307719835,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-56eb-6fa0-800e-90273bd18b36",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83d3-56eb-6fa0-800e-90273bd18b36",
+      "id": "ev-62",
+      "seq": 62
+    },
+    {
+      "at": 1797307719835,
+      "type": "graph_start",
+      "id": "ev-63",
+      "seq": 63
+    },
+    {
+      "at": 1797307719838,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-64",
+      "seq": 64
+    },
+    {
+      "at": 1797307719838,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-65",
+      "seq": 65
+    },
+    {
+      "at": 1797307719839,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-66",
+      "seq": 66
+    },
+    {
+      "at": 1797307719839,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-67",
+      "seq": 67
+    },
+    {
+      "at": 1797307719840,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-56f3-64d0-800f-e6e25f14461b",
+      "detail": "2.3ms",
+      "checkpointId": "1f1f83d3-56f3-64d0-800f-e6e25f14461b",
+      "id": "ev-68",
+      "seq": 68
+    },
+    {
+      "at": 1797307719841,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-56f5-6be0-8010-79abc57586e5",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83d3-56f5-6be0-8010-79abc57586e5",
+      "id": "ev-69",
+      "seq": 69
+    },
+    {
+      "at": 1797307720387,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3834,
+        "output": 51,
+        "total": 3885
+      },
+      "id": "ev-70",
+      "seq": 70
+    },
+    {
+      "at": 1797307720388,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 549,
+      "id": "ev-71",
+      "seq": 71
+    },
+    {
+      "at": 1797307720388,
+      "type": "tool_call",
+      "toolName": "calculator",
+      "toolCallId": "call-57f98b25-900c-4290-9706-10814e49e5f6",
+      "title": "calculator",
+      "args": {
+        "expression": "13*13"
+      },
+      "id": "ev-72",
+      "seq": 72
+    },
+    {
+      "at": 1797307720389,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-73",
+      "seq": 73
+    },
+    {
+      "at": 1797307720390,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 1,
+      "id": "ev-74",
+      "seq": 74
+    },
+    {
+      "at": 1797307720389,
+      "type": "tool_result",
+      "toolName": "calculator",
+      "toolCallId": "call-57f98b25-900c-4290-9706-10814e49e5f6",
+      "ok": true,
+      "durationMs": 0,
+      "detail": "{\"expression\":\"13*13\",\"result\":169,\"formatted\":\"169\"}",
+      "id": "ev-75",
+      "seq": 75
+    },
+    {
+      "at": 1797307720390,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-76",
+      "seq": 76
+    },
+    {
+      "at": 1797307720390,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-77",
+      "seq": 77
+    },
+    {
+      "at": 1797307720393,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-5c34-6841-8011-9867c9568d94",
+      "detail": "4.1ms",
+      "checkpointId": "1f1f83d3-5c34-6841-8011-9867c9568d94",
+      "id": "ev-78",
+      "seq": 78
+    },
+    {
+      "at": 1797307720393,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-5c39-6661-8012-82d7d0a8f08d",
+      "detail": "0.5ms",
+      "checkpointId": "1f1f83d3-5c39-6661-8012-82d7d0a8f08d",
+      "id": "ev-79",
+      "seq": 79
+    },
+    {
+      "at": 1797307720899,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7735,
+        "output": 101,
+        "total": 7836
+      },
+      "id": "ev-80",
+      "seq": 80
+    },
+    {
+      "at": 1797307720899,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 509,
+      "id": "ev-81",
+      "seq": 81
+    },
+    {
+      "at": 1797307720899,
+      "type": "tool_call",
+      "toolName": "calculator",
+      "toolCallId": "call-8957aab6-922e-40ef-901f-091464c102aa",
+      "title": "calculator",
+      "args": {
+        "expression": "13*13"
+      },
+      "id": "ev-82",
+      "seq": 82
+    },
+    {
+      "at": 1797307720900,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-83",
+      "seq": 83
+    },
+    {
+      "at": 1797307720902,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 2,
+      "id": "ev-84",
+      "seq": 84
+    },
+    {
+      "at": 1797307720901,
+      "type": "tool_result",
+      "toolName": "calculator",
+      "toolCallId": "call-8957aab6-922e-40ef-901f-091464c102aa",
+      "ok": true,
+      "durationMs": 0,
+      "detail": "{\"expression\":\"13*13\",\"result\":169,\"formatted\":\"169\"}",
+      "id": "ev-85",
+      "seq": 85
+    },
+    {
+      "at": 1797307720902,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-86",
+      "seq": 86
+    },
+    {
+      "at": 1797307720902,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-87",
+      "seq": 87
+    },
+    {
+      "at": 1797307720904,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-6116-6840-8013-bdce54b82980",
+      "detail": "3.8ms",
+      "checkpointId": "1f1f83d3-6116-6840-8013-bdce54b82980",
+      "id": "ev-88",
+      "seq": 88
+    },
+    {
+      "at": 1797307720905,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-611b-6660-8014-5211cd455ab4",
+      "detail": "0.9ms",
+      "checkpointId": "1f1f83d3-611b-6660-8014-5211cd455ab4",
+      "id": "ev-89",
+      "seq": 89
+    },
+    {
+      "at": 1797307721315,
+      "type": "stream_start",
+      "detail": "1480ms",
+      "id": "ev-90",
+      "seq": 90
+    },
+    {
+      "at": 1797307721382,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 11703,
+        "output": 146,
+        "total": 11849
+      },
+      "id": "ev-91",
+      "seq": 91
+    },
+    {
+      "at": 1797307721383,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 481,
+      "id": "ev-92",
+      "seq": 92
+    },
+    {
+      "at": 1797307721384,
+      "type": "checkpoint_save",
+      "title": "1f1f83d3-65b1-6b71-8015-d63de33c9321",
+      "detail": "0.9ms",
+      "checkpointId": "1f1f83d3-65b1-6b71-8015-d63de33c9321",
+      "id": "ev-93",
+      "seq": 93
+    },
+    {
+      "at": 1797307721392,
+      "type": "graph_complete",
+      "id": "ev-94",
+      "seq": 94
+    },
+    {
+      "at": 1797307721392,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-95",
+      "seq": 95
+    }
+  ],
+  "toolTrace": [
+    {
+      "id": "call-c766c21e-0f2b-4158-8496-7ab7d1e99bd9",
+      "name": "calculator",
+      "title": "Calculator",
+      "args": {
+        "expression": "12*12"
+      },
+      "at": 1797307713203,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 2,
+      "resultPreview": "{\"expression\":\"12*12\",\"result\":144,\"formatted\":\"144\"}"
+    },
+    {
+      "id": "call-eff16c5c-0be1-4c01-8267-cb8cb18f0d54",
+      "name": "calculator",
+      "title": "Calculator",
+      "args": {
+        "expression": "15*15"
+      },
+      "at": 1797307716944,
+      "turnId": 2,
+      "ok": true,
+      "durationMs": 0,
+      "resultPreview": "{\"expression\":\"15*15\",\"result\":225,\"formatted\":\"225\"}"
+    },
+    {
+      "id": "call-c13acd0b-d53a-4294-a502-2edac4c574a2",
+      "name": "calculator",
+      "title": "Calculator",
+      "args": {
+        "expression": "15*15"
+      },
+      "at": 1797307717436,
+      "turnId": 2,
+      "ok": true,
+      "durationMs": 0,
+      "resultPreview": "{\"expression\":\"15*15\",\"result\":225,\"formatted\":\"225\"}"
+    },
+    {
+      "id": "call-57f98b25-900c-4290-9706-10814e49e5f6",
+      "name": "calculator",
+      "title": "Calculator",
+      "args": {
+        "expression": "13*13"
+      },
+      "at": 1797307720389,
+      "turnId": 3,
+      "ok": true,
+      "durationMs": 0,
+      "resultPreview": "{\"expression\":\"13*13\",\"result\":169,\"formatted\":\"169\"}"
+    },
+    {
+      "id": "call-8957aab6-922e-40ef-901f-091464c102aa",
+      "name": "calculator",
+      "title": "Calculator",
+      "args": {
+        "expression": "13*13"
+      },
+      "at": 1797307720901,
+      "turnId": 3,
+      "ok": true,
+      "durationMs": 0,
+      "resultPreview": "{\"expression\":\"13*13\",\"result\":169,\"formatted\":\"169\"}"
+    }
+  ],
+  "messages": [
+    {
+      "type": "human",
+      "content": "계산기로 12*12 를 계산해 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "calculator",
+          "args": {
+            "expression": "12*12"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "{\"expression\":\"12*12\",\"result\":144,\"formatted\":\"144\"}",
+      "toolName": "calculator",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "12 × 12 = 144",
+      "toolCalls": []
+    },
+    {
+      "type": "human",
+      "content": "이번에는 15*15 를 계산해 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "calculator",
+          "args": {
+            "expression": "15*15"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "{\"expression\":\"15*15\",\"result\":225,\"formatted\":\"225\"}",
+      "toolName": "calculator",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "calculator",
+          "args": {
+            "expression": "15*15"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "{\"expression\":\"15*15\",\"result\":225,\"formatted\":\"225\"}",
+      "toolName": "calculator",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "15 × 15 = 225",
+      "toolCalls": []
+    },
+    {
+      "type": "human",
+      "content": "마지막으로 13*13 을 계산해 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "calculator",
+          "args": {
+            "expression": "13*13"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "{\"expression\":\"13*13\",\"result\":169,\"formatted\":\"169\"}",
+      "toolName": "calculator",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "calculator",
+          "args": {
+            "expression": "13*13"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "{\"expression\":\"13*13\",\"result\":169,\"formatted\":\"169\"}",
+      "toolName": "calculator",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "13 × 13 = 169",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

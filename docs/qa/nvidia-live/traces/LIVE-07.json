@@ -1,0 +1,641 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:07:28.969Z",
+  "threadId": "thread_db4aa275-a2e7-4afd-a79f-06064a2460ed",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797307567476,
+    "llmCalls": 4,
+    "toolCalls": 3,
+    "iterations": 4,
+    "ttftMs": 4154,
+    "endedAt": 1797307572077,
+    "totalMs": 4601
+  },
+  "tokens": {
+    "input": 14677,
+    "output": 508,
+    "total": 15185
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83cd-d5b4-6b30-8009-fb7a6417cf9f",
+    "saveMs": 3.9,
+    "at": 1797307572077,
+    "restoreMs": 0.9
+  },
+  "events": [
+    {
+      "at": 1797307567470,
+      "type": "user_input",
+      "title": "notes/live-07.txt 파일을 만들어 내용을 \"Runa live QA ok\" 로 저장하고, 곧바로 다시 읽어서 저장된 내용을 확인해 주세요.",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797307567476,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-a9e9-6c30-8000-cf36190a3659",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83cd-a9e9-6c30-8000-cf36190a3659",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797307567476,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797307567484,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797307567484,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797307567486,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797307567488,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797307567496,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-a9fa-6da0-8001-2292cd573d6d",
+      "detail": "13ms",
+      "checkpointId": "1f1f83cd-a9fa-6da0-8001-2292cd573d6d",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797307567498,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-aa02-62d0-8002-fb3fa0e934ad",
+      "detail": "2.4ms",
+      "checkpointId": "1f1f83cd-aa02-62d0-8002-fb3fa0e934ad",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797307569426,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3572,
+        "output": 211,
+        "total": 3783
+      },
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797307569427,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 1941,
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797307569427,
+      "type": "tool_call",
+      "toolName": "workspace_list_files",
+      "toolCallId": "call-16f6c04b-0a43-4e48-98aa-2b7ee634a40b",
+      "title": "workspace_list_files",
+      "args": {
+        "path": "notes",
+        "recursive": false
+      },
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797307569429,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797307569431,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-bc89-6d40-8003-20870316ad87",
+      "detail": "2.5ms",
+      "checkpointId": "1f1f83cd-bc89-6d40-8003-20870316ad87",
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797307569432,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 3,
+      "id": "ev-15",
+      "seq": 15
+    },
+    {
+      "at": 1797307569431,
+      "type": "tool_result",
+      "toolName": "workspace_list_files",
+      "toolCallId": "call-16f6c04b-0a43-4e48-98aa-2b7ee634a40b",
+      "ok": true,
+      "durationMs": 2,
+      "detail": "(no files)",
+      "id": "ev-16",
+      "seq": 16
+    },
+    {
+      "at": 1797307569433,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-17",
+      "seq": 17
+    },
+    {
+      "at": 1797307569433,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-18",
+      "seq": 18
+    },
+    {
+      "at": 1797307569437,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-bc93-6981-8004-2af2558bcb60",
+      "detail": "3.9ms",
+      "checkpointId": "1f1f83cd-bc93-6981-8004-2af2558bcb60",
+      "id": "ev-19",
+      "seq": 19
+    },
+    {
+      "at": 1797307570504,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7200,
+        "output": 348,
+        "total": 7548
+      },
+      "id": "ev-20",
+      "seq": 20
+    },
+    {
+      "at": 1797307570505,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 1072,
+      "id": "ev-21",
+      "seq": 21
+    },
+    {
+      "at": 1797307570505,
+      "type": "tool_call",
+      "toolName": "workspace_write_file",
+      "toolCallId": "call-f25a02e5-def3-45b2-8a58-8607826b3777",
+      "title": "workspace_write_file",
+      "args": {
+        "path": "notes/live-07.txt",
+        "content": "Runa live QA ok"
+      },
+      "id": "ev-22",
+      "seq": 22
+    },
+    {
+      "at": 1797307570506,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-23",
+      "seq": 23
+    },
+    {
+      "at": 1797307570507,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-c6d1-6aa0-8005-49219777f18a",
+      "detail": "1.5ms",
+      "checkpointId": "1f1f83cd-c6d1-6aa0-8005-49219777f18a",
+      "id": "ev-24",
+      "seq": 24
+    },
+    {
+      "at": 1797307570510,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 4,
+      "id": "ev-25",
+      "seq": 25
+    },
+    {
+      "at": 1797307570509,
+      "type": "tool_result",
+      "toolName": "workspace_write_file",
+      "toolCallId": "call-f25a02e5-def3-45b2-8a58-8607826b3777",
+      "ok": true,
+      "durationMs": 2,
+      "detail": "Created notes/live-07.txt (15 bytes)",
+      "id": "ev-26",
+      "seq": 26
+    },
+    {
+      "at": 1797307570511,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-27",
+      "seq": 27
+    },
+    {
+      "at": 1797307570511,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-28",
+      "seq": 28
+    },
+    {
+      "at": 1797307570513,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-c6db-66e1-8006-abf1a516595d",
+      "detail": "2.4ms",
+      "checkpointId": "1f1f83cd-c6db-66e1-8006-abf1a516595d",
+      "id": "ev-29",
+      "seq": 29
+    },
+    {
+      "at": 1797307571087,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 10904,
+        "output": 397,
+        "total": 11301
+      },
+      "id": "ev-30",
+      "seq": 30
+    },
+    {
+      "at": 1797307571088,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 577,
+      "id": "ev-31",
+      "seq": 31
+    },
+    {
+      "at": 1797307571088,
+      "type": "tool_call",
+      "toolName": "workspace_read_file",
+      "toolCallId": "call-8c2305e2-6eaa-42bd-8332-63c45eee1c52",
+      "title": "workspace_read_file",
+      "args": {
+        "path": "notes/live-07.txt"
+      },
+      "id": "ev-32",
+      "seq": 32
+    },
+    {
+      "at": 1797307571089,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-33",
+      "seq": 33
+    },
+    {
+      "at": 1797307571090,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-cc5e-6900-8007-b01272b3212d",
+      "detail": "1.5ms",
+      "checkpointId": "1f1f83cd-cc5e-6900-8007-b01272b3212d",
+      "id": "ev-34",
+      "seq": 34
+    },
+    {
+      "at": 1797307571091,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 2,
+      "id": "ev-35",
+      "seq": 35
+    },
+    {
+      "at": 1797307571090,
+      "type": "tool_result",
+      "toolName": "workspace_read_file",
+      "toolCallId": "call-8c2305e2-6eaa-42bd-8332-63c45eee1c52",
+      "ok": true,
+      "durationMs": 1,
+      "detail": "File: notes/live-07.txt (15 bytes)\n\nRuna live QA ok",
+      "id": "ev-36",
+      "seq": 36
+    },
+    {
+      "at": 1797307571092,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-37",
+      "seq": 37
+    },
+    {
+      "at": 1797307571092,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-38",
+      "seq": 38
+    },
+    {
+      "at": 1797307571094,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-cc65-6e30-8008-b11d578d2a86",
+      "detail": "2.7ms",
+      "checkpointId": "1f1f83cd-cc65-6e30-8008-b11d578d2a86",
+      "id": "ev-39",
+      "seq": 39
+    },
+    {
+      "at": 1797307571630,
+      "type": "stream_start",
+      "detail": "4154ms",
+      "id": "ev-40",
+      "seq": 40
+    },
+    {
+      "at": 1797307572066,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 14677,
+        "output": 508,
+        "total": 15185
+      },
+      "id": "ev-41",
+      "seq": 41
+    },
+    {
+      "at": 1797307572066,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 974,
+      "id": "ev-42",
+      "seq": 42
+    },
+    {
+      "at": 1797307572071,
+      "type": "checkpoint_save",
+      "title": "1f1f83cd-d5b4-6b30-8009-fb7a6417cf9f",
+      "detail": "3.9ms",
+      "checkpointId": "1f1f83cd-d5b4-6b30-8009-fb7a6417cf9f",
+      "id": "ev-43",
+      "seq": 43
+    },
+    {
+      "at": 1797307572077,
+      "type": "graph_complete",
+      "id": "ev-44",
+      "seq": 44
+    },
+    {
+      "at": 1797307572077,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-45",
+      "seq": 45
+    }
+  ],
+  "toolTrace": [
+    {
+      "id": "call-16f6c04b-0a43-4e48-98aa-2b7ee634a40b",
+      "name": "workspace_list_files",
+      "title": "List workspace files",
+      "args": {
+        "path": "notes",
+        "recursive": false
+      },
+      "at": 1797307569429,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 2,
+      "resultPreview": "(no files)"
+    },
+    {
+      "id": "call-f25a02e5-def3-45b2-8a58-8607826b3777",
+      "name": "workspace_write_file",
+      "title": "Write workspace file",
+      "args": {
+        "path": "notes/live-07.txt",
+        "content": "Runa live QA ok"
+      },
+      "at": 1797307570507,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 2,
+      "resultPreview": "Created notes/live-07.txt (15 bytes)"
+    },
+    {
+      "id": "call-8c2305e2-6eaa-42bd-8332-63c45eee1c52",
+      "name": "workspace_read_file",
+      "title": "Read workspace file",
+      "args": {
+        "path": "notes/live-07.txt"
+      },
+      "at": 1797307571089,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 1,
+      "resultPreview": "File: notes/live-07.txt (15 bytes)\n\nRuna live QA ok"
+    }
+  ],
+  "messages": [
+    {
+      "type": "human",
+      "content": "notes/live-07.txt 파일을 만들어 내용을 \"Runa live QA ok\" 로 저장하고, 곧바로 다시 읽어서 저장된 내용을 확인해 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "workspace_list_files",
+          "args": {
+            "path": "notes",
+            "recursive": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "(no files)",
+      "toolName": "workspace_list_files",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "workspace_write_file",
+          "args": {
+            "path": "notes/live-07.txt",
+            "content": "Runa live QA ok"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "Created notes/live-07.txt (15 bytes)",
+      "toolName": "workspace_write_file",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "workspace_read_file",
+          "args": {
+            "path": "notes/live-07.txt"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "File: notes/live-07.txt (15 bytes)\n\nRuna live QA ok",
+      "toolName": "workspace_read_file",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "`notes/live-07.txt` 파일을 생성하고 내용을 \"Runa live QA ok\"로 저장한 뒤, 바로 다시 읽어들여 확인했습니다.\n\n**저장된 내용:**\n```\nRuna live QA ok\n```\n\n파일 경로: `notes/live-07.txt` (15 bytes)",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

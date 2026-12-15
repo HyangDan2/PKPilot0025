@@ -1,0 +1,48 @@
+{
+  "kind": "nvidia-live-qa/environment",
+  "generatedAt": "2026-12-15T04:01:59.281Z",
+  "commitSha": "30f196977e84ed9f8130c7df9fceea6c5ddd0bf8",
+  "ref": "beta",
+  "runUrl": "https://github.com/HyangDan2/PKPilot0025/actions/runs/49459577416",
+  "runAttempt": "1",
+  "runner": {
+    "os": "linux",
+    "release": "7.0.0-1018-aws",
+    "arch": "x64",
+    "cpus": 4,
+    "memoryGb": 15.3,
+    "host": "GitHub Actions 1000005202",
+    "cloud": "github-hosted",
+    "paidRunner": false
+  },
+  "node": "v22.23.5",
+  "product": {
+    "name": "runa",
+    "version": "0.3.0",
+    "langgraph": "1.7.7",
+    "react": "19.2.0"
+  },
+  "playwright": null,
+  "provider": {
+    "baseUrl": "https://integrate.api.nvidia.com/v1",
+    "secretConfigured": true,
+    "secretLength": 70
+  },
+  "qaProxy": {
+    "url": "http://127.0.0.1:4180/v1",
+    "bind": "127.0.0.1:4180",
+    "bundledInProduct": false,
+    "credentialInBrowser": false
+  },
+  "limits": {
+    "workflowTimeoutMinutes": "60",
+    "proxyMaxCalls": "500",
+    "proxyMaxMinutes": 35,
+    "maxIterationsPerRun": 8
+  },
+  "build": {
+    "command": "npm run build",
+    "output": "dist",
+    "servedAt": "/PKPilot0025/app/"
+  }
+}

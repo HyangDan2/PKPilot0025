@@ -1,0 +1,647 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:13:54.835Z",
+  "threadId": "thread_7e83715b-1e01-4e91-a1ae-244dcd7b199c",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797308006509,
+    "llmCalls": 2,
+    "toolCalls": 1,
+    "iterations": 2,
+    "ttftMs": 1375,
+    "endedAt": 1797308007958,
+    "totalMs": 1449
+  },
+  "tokens": {
+    "input": 15277,
+    "output": 80,
+    "total": 15357
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83de-127e-6e20-800d-187f8f81460c",
+    "saveMs": 5.3,
+    "at": 1797308007958,
+    "restoreMs": 3.2
+  },
+  "events": [
+    {
+      "at": 1797307882606,
+      "type": "user_input",
+      "title": "1부터 400까지의 소수를 모두 나열해 주세요. 각 소수 옆에 한 줄 설명도 붙여 주세요.",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797307882612,
+      "type": "checkpoint_save",
+      "title": "1f1f83d9-674b-6340-8000-de9f72d51a85",
+      "detail": "0.5ms",
+      "checkpointId": "1f1f83d9-674b-6340-8000-de9f72d51a85",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797307882613,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797307882620,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797307882620,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797307882622,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797307882624,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797307882632,
+      "type": "checkpoint_save",
+      "title": "1f1f83d9-6759-6da0-8001-3ea68a29a876",
+      "detail": "13ms",
+      "checkpointId": "1f1f83d9-6759-6da0-8001-3ea68a29a876",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797307882634,
+      "type": "checkpoint_save",
+      "title": "1f1f83d9-6761-62d0-8002-5260b3feff90",
+      "detail": "2.3ms",
+      "checkpointId": "1f1f83d9-6761-62d0-8002-5260b3feff90",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797307896216,
+      "type": "stream_start",
+      "detail": "13603ms",
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797307905242,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3567,
+        "output": 2632,
+        "total": 6199
+      },
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797307905245,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 22623,
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797307905248,
+      "type": "checkpoint_save",
+      "title": "1f1f83da-3f25-6fe0-8003-160ee27bc2d3",
+      "detail": "1ms",
+      "checkpointId": "1f1f83da-3f25-6fe0-8003-160ee27bc2d3",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797307905259,
+      "type": "graph_complete",
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797307905259,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-15",
+      "seq": 15
+    },
+    {
+      "at": 1797307937057,
+      "type": "user_input",
+      "title": "1부터 800까지의 소수를 모두 나열하고, 각 소수가 왜 소수인지 한 문장씩 설명해 주세요. 아주 길게 써 주세요.",
+      "id": "ev-16",
+      "seq": 16
+    },
+    {
+      "at": 1797307937077,
+      "type": "checkpoint_save",
+      "title": "1f1f83db-6eb6-6650-8004-82a53cae2e18",
+      "detail": "0.5ms",
+      "checkpointId": "1f1f83db-6eb6-6650-8004-82a53cae2e18",
+      "id": "ev-17",
+      "seq": 17
+    },
+    {
+      "at": 1797307937077,
+      "type": "graph_start",
+      "id": "ev-18",
+      "seq": 18
+    },
+    {
+      "at": 1797307937081,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-19",
+      "seq": 19
+    },
+    {
+      "at": 1797307937081,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-20",
+      "seq": 20
+    },
+    {
+      "at": 1797307937082,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-21",
+      "seq": 21
+    },
+    {
+      "at": 1797307937083,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-22",
+      "seq": 22
+    },
+    {
+      "at": 1797307937085,
+      "type": "checkpoint_save",
+      "title": "1f1f83db-6ebd-6b80-8005-efcdc0d63670",
+      "detail": "4.3ms",
+      "checkpointId": "1f1f83db-6ebd-6b80-8005-efcdc0d63670",
+      "id": "ev-23",
+      "seq": 23
+    },
+    {
+      "at": 1797307937086,
+      "type": "checkpoint_save",
+      "title": "1f1f83db-6ec0-6290-8006-fe12686305dd",
+      "detail": "1.4ms",
+      "checkpointId": "1f1f83db-6ec0-6290-8006-fe12686305dd",
+      "id": "ev-24",
+      "seq": 24
+    },
+    {
+      "at": 1797307944153,
+      "type": "stream_start",
+      "detail": "7076ms",
+      "id": "ev-25",
+      "seq": 25
+    },
+    {
+      "at": 1797307971882,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 4514,
+        "output": 3980,
+        "total": 8494
+      },
+      "id": "ev-26",
+      "seq": 26
+    },
+    {
+      "at": 1797307971884,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 34802,
+      "id": "ev-27",
+      "seq": 27
+    },
+    {
+      "at": 1797307971894,
+      "type": "checkpoint_save",
+      "title": "1f1f83dc-baaa-6dd0-8007-030244a52362",
+      "detail": "8.3ms",
+      "checkpointId": "1f1f83dc-baaa-6dd0-8007-030244a52362",
+      "id": "ev-28",
+      "seq": 28
+    },
+    {
+      "at": 1797307971900,
+      "type": "graph_complete",
+      "id": "ev-29",
+      "seq": 29
+    },
+    {
+      "at": 1797307971900,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-30",
+      "seq": 30
+    },
+    {
+      "at": 1797308006487,
+      "type": "user_input",
+      "title": "취소와 별개로, 계산기로 7*6 을 계산해 주세요.",
+      "id": "ev-31",
+      "seq": 31
+    },
+    {
+      "at": 1797308006508,
+      "type": "checkpoint_save",
+      "title": "1f1f83de-04db-6ac0-8008-682aaebfce7a",
+      "detail": "0.4ms",
+      "checkpointId": "1f1f83de-04db-6ac0-8008-682aaebfce7a",
+      "id": "ev-32",
+      "seq": 32
+    },
+    {
+      "at": 1797308006509,
+      "type": "graph_start",
+      "id": "ev-33",
+      "seq": 33
+    },
+    {
+      "at": 1797308006512,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-34",
+      "seq": 34
+    },
+    {
+      "at": 1797308006512,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-35",
+      "seq": 35
+    },
+    {
+      "at": 1797308006513,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-36",
+      "seq": 36
+    },
+    {
+      "at": 1797308006513,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-37",
+      "seq": 37
+    },
+    {
+      "at": 1797308006515,
+      "type": "checkpoint_save",
+      "title": "1f1f83de-04e2-6ff0-8009-d4097a724b2f",
+      "detail": "3.5ms",
+      "checkpointId": "1f1f83de-04e2-6ff0-8009-d4097a724b2f",
+      "id": "ev-38",
+      "seq": 38
+    },
+    {
+      "at": 1797308006516,
+      "type": "checkpoint_save",
+      "title": "1f1f83de-04e5-6700-800a-10efdecf6145",
+      "detail": "0.8ms",
+      "checkpointId": "1f1f83de-04e5-6700-800a-10efdecf6145",
+      "id": "ev-39",
+      "seq": 39
+    },
+    {
+      "at": 1797308007457,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7608,
+        "output": 44,
+        "total": 7652
+      },
+      "id": "ev-40",
+      "seq": 40
+    },
+    {
+      "at": 1797308007458,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 945,
+      "id": "ev-41",
+      "seq": 41
+    },
+    {
+      "at": 1797308007458,
+      "type": "tool_call",
+      "toolName": "calculator",
+      "toolCallId": "call-cbabc406-8128-474b-a2cd-e953b58bfb8a",
+      "title": "calculator",
+      "args": {
+        "expression": "7*6"
+      },
+      "id": "ev-42",
+      "seq": 42
+    },
+    {
+      "at": 1797308007460,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-43",
+      "seq": 43
+    },
+    {
+      "at": 1797308007462,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 2,
+      "id": "ev-44",
+      "seq": 44
+    },
+    {
+      "at": 1797308007461,
+      "type": "tool_result",
+      "toolName": "calculator",
+      "toolCallId": "call-cbabc406-8128-474b-a2cd-e953b58bfb8a",
+      "ok": true,
+      "durationMs": 1,
+      "detail": "{\"expression\":\"7*6\",\"result\":42,\"formatted\":\"42\"}",
+      "id": "ev-45",
+      "seq": 45
+    },
+    {
+      "at": 1797308007463,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-46",
+      "seq": 46
+    },
+    {
+      "at": 1797308007463,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-47",
+      "seq": 47
+    },
+    {
+      "at": 1797308007465,
+      "type": "checkpoint_save",
+      "title": "1f1f83de-0ded-6730-800b-00257ec88e33",
+      "detail": "5.6ms",
+      "checkpointId": "1f1f83de-0ded-6730-800b-00257ec88e33",
+      "id": "ev-48",
+      "seq": 48
+    },
+    {
+      "at": 1797308007468,
+      "type": "checkpoint_save",
+      "title": "1f1f83de-0df4-6c61-800c-3fd1f955eb0a",
+      "detail": "3.2ms",
+      "checkpointId": "1f1f83de-0df4-6c61-800c-3fd1f955eb0a",
+      "id": "ev-49",
+      "seq": 49
+    },
+    {
+      "at": 1797308007884,
+      "type": "stream_start",
+      "detail": "1375ms",
+      "id": "ev-50",
+      "seq": 50
+    },
+    {
+      "at": 1797308007937,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 15277,
+        "output": 80,
+        "total": 15357
+      },
+      "id": "ev-51",
+      "seq": 51
+    },
+    {
+      "at": 1797308007937,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 474,
+      "id": "ev-52",
+      "seq": 52
+    },
+    {
+      "at": 1797308007943,
+      "type": "checkpoint_save",
+      "title": "1f1f83de-127e-6e20-800d-187f8f81460c",
+      "detail": "5.3ms",
+      "checkpointId": "1f1f83de-127e-6e20-800d-187f8f81460c",
+      "id": "ev-53",
+      "seq": 53
+    },
+    {
+      "at": 1797308007958,
+      "type": "graph_complete",
+      "id": "ev-54",
+      "seq": 54
+    },
+    {
+      "at": 1797308007958,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-55",
+      "seq": 55
+    }
+  ],
+  "toolTrace": [
+    {
+      "id": "call-cbabc406-8128-474b-a2cd-e953b58bfb8a",
+      "name": "calculator",
+      "title": "Calculator",
+      "args": {
+        "expression": "7*6"
+      },
+      "at": 1797308007460,
+      "turnId": 3,
+      "ok": true,
+      "durationMs": 1,
+      "resultPreview": "{\"expression\":\"7*6\",\"result\":42,\"formatted\":\"42\"}"
+    }
+  ],
+  "messages": [
+    {
+      "type": "human",
+      "content": "1부터 400까지의 소수를 모두 나열해 주세요. 각 소수 옆에 한 줄 설명도 붙여 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "1 부터 400 까지의 소수 목록과 각각의 순서를 나타낸 설명입니다.\n\n```\n2 – 첫 번째 소수\n3 – 두 번째 소수\n5 – 세 번째 소수\n7 – 네 번째 소수\n11 – 다섯 번째 소수\n13 – 여섯 번째 소수\n17 – 일곱 번째 소수\n19 – 여덟 번째 소수\n23 – 아홉 번째 소수\n29 – 열 번째 소수\n31 – 열한 번째 소수\n37 – 열두 번째 소수\n41 – 열세 번째 소수\n43 – 열네 번째 소수\n47 – 열다섯 번째 소수\n53 – 열여섯 번째 소수\n59 – 열일곱 번째 소수\n61 – 열여덟 번째 소수\n67 – 열아홉 번째 소수\n71 – 스물 첫 번째 소수\n73 – 스물두 번째 소수\n79 – 스물세 번째 소수\n83 – 스물네 번째 소수\n89 – 스물다섯 번째 소수\n97 – 스물여섯 번째 소수\n101 – 스물일곱 번째 소수\n103 – 스물여덟 번째 소수\n107 – 스물아홉 번째 소수\n109 – 서른 번째 소수\n113 – 서른한 번째 소수\n127 – 서른두 번째 소수\n131 – 서른세 번째 소수\n137 – 서른네 번째 소수\n139 – 서른다섯 번째 소수\n149 – 서른여섯 번째 소수\n151 – 서른일곱 번째 소수\n157 – 서른여덟 번째 소수\n163 – 서른아홉 번째 소수\n167 – 일흔 번째 소수\n173 – 일원한 번째 소수\n179 – 일원두 번째 소수\n181 – 일원세 번째 소수\n191 – 일원네 번째 소수\n193 – 일원다섯 번째 소수\n197 – 일원여섯 번째 소수\n199 – 일원일곱 번째 소수\n211 – 일원여덟 번째 소수\n223 – 일원아홉 번째 소수\n227 – 이십 번째 소수\n229 – 이십일 번째 소수\n233 – 이십이 번째 소수\n239 – 이십삼 번째 소수\n241 – 이십사 번째 소수\n251 – 이십오 번째 소수\n257 – 이십육 번째 소수\n263 – 이십칠 번째 소수\n269 – 이십팔 번째 소수\n271 – 이십구 번째 소수\n277 – 삼십 번째 소수\n281 – 삼십일 번째 소수\n283 – 삼십이 번째 소수\n293 – 삼십삼 번째 소수\n307 – 삼십사 번째 소수\n311 – 삼십오 번째 소수\n313 – 삼십육 번째 소수\n317 – 삼십칠 번째 소수\n331 – 삼십팔 번째 소수\n337 – 삼십구 번째 소수\n347 – 사십 번째 소수\n349 – 사십일 번째 소수\n353 – 사십이 번째 소수\n359 – 사십삼 번째 소수\n367 – 사십사 번째 소수\n373 – 사십오 번째 소수\n379 – 사십육 번째 소수\n383 – 사십칠 번째 소수\n389 – 사십팔 번째 소수\n397 – 사십구 번째 소수\n```\n\n각 소수는 위와 같이 **몇 번째 소수**인지 표시했으며, 1 부터 400 사이에 총 **78개의 소수**가 존재합니다.",
+      "toolCalls": []
+    },
+    {
+      "type": "human",
+      "content": "1부터 800까지의 소수를 모두 나열하고, 각 소수가 왜 소수인지 한 문장씩 설명해 주세요. 아주 길게 써 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "**Primes from 1 to 800 – each with a one‑sentence explanation of why it is prime**\n\n```\n2 – is prime because its only positive divisors are 1 and 2.  \n3 – is prime because it has exactly two distinct positive divisors, 1 and 3.  \n5 – is prime because no integer other than 1 and 5 divides it evenly.  \n7 – is prime because it is not divisible by any whole number except 1 and 7.  \n11 – is prime because it has no divisor other than 1 and 11.  \n13 – is prime because only 1 and 13 divide it without a remainder.  \n17 – is prime because it cannot be factored into smaller whole numbers.  \n19 – is prime because its only factors are 1 and 19.  \n23 – is prime because no whole number between 2 and √23 divides it.  \n29 – is prime because it is not divisible by any integer other than 1 and 29.  \n31 – is prime because it has exactly two distinct positive divisors.  \n37 – is prime because it cannot be expressed as a product of smaller integers.  \n41 – is prime because it is only divisible by 1 and 41.  \n43 – is prime because no integer less than 43 (other than 1) divides it.  \n47 – is prime because its only positive factors are 1 and 47.  \n53 – is prime because it has no divisor other than 1 and itself.  \n59 – is prime because it is not divisible by any whole number except 1 and 59.  \n61 – is prime because it cannot be factored into smaller whole numbers.  \n67 – is prime because it has exactly two distinct positive divisors.  \n71 – is prime because no integer other than 1 and 71 divides it evenly.  \n73 – is prime because it is only divisible by 1 and 73.  \n79 – is prime because it has no divisor other than 1 and 79.  \n83 – is prime because it cannot be expressed as a product of smaller integers.  \n89 – is prime because its only positive factors are 1 and 89.  \n97 – is prime because it is not divisible by any whole number except 1 and 97.  \n101 – is prime because it has exactly two distinct positive divisors.  \n103 – is prime because no integer other than 1 and 103 divides it.  \n107 ",
+      "toolCalls": []
+    },
+    {
+      "type": "human",
+      "content": "취소와 별개로, 계산기로 7*6 을 계산해 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "calculator",
+          "args": {
+            "expression": "7*6"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "{\"expression\":\"7*6\",\"result\":42,\"formatted\":\"42\"}",
+      "toolName": "calculator",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "7 × 6 = 42",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

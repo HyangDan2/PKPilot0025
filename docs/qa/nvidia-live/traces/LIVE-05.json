@@ -1,0 +1,382 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:05:34.540Z",
+  "threadId": "thread_90da7c86-337d-4b25-8bf3-a29f9cc2b12d",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797307502679,
+    "llmCalls": 2,
+    "toolCalls": 1,
+    "iterations": 2,
+    "ttftMs": 4372,
+    "endedAt": 1797307507743,
+    "totalMs": 5064
+  },
+  "tokens": {
+    "input": 7677,
+    "output": 488,
+    "total": 8165
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83cb-7028-6d40-8005-38f4388be787",
+    "saveMs": 2.5,
+    "at": 1797307507743,
+    "restoreMs": 0.9
+  },
+  "events": [
+    {
+      "at": 1797307502673,
+      "type": "user_input",
+      "title": "다음 CSV를 csv_analyze 도구로 분석해서 units 열의 합계(sum)와 평균(mean)을 정확히 알려 주세요.\n\n```csv\nmonth,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797307502679,
+      "type": "checkpoint_save",
+      "title": "1f1f83cb-3ff5-6f60-8000-d46932827d9a",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83cb-3ff5-6f60-8000-d46932827d9a",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797307502679,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797307502686,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797307502687,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 1,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797307502688,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797307502690,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797307502700,
+      "type": "checkpoint_save",
+      "title": "1f1f83cb-4007-60d0-8001-c5342d3bffa8",
+      "detail": "14.6ms",
+      "checkpointId": "1f1f83cb-4007-60d0-8001-c5342d3bffa8",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797307502707,
+      "type": "checkpoint_save",
+      "title": "1f1f83cb-400e-6600-8002-32109b7ec6f4",
+      "detail": "6.5ms",
+      "checkpointId": "1f1f83cb-400e-6600-8002-32109b7ec6f4",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797307505491,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3716,
+        "output": 276,
+        "total": 3992
+      },
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797307505493,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 2805,
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797307505493,
+      "type": "tool_call",
+      "toolName": "csv_analyze",
+      "toolCallId": "call-23a8d9de-f129-4fbf-afd2-b3e0a4dbddfd",
+      "title": "csv_analyze",
+      "args": {
+        "csv": "month,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262",
+        "operation": "describe"
+      },
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797307505494,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797307505498,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 4,
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797307505497,
+      "type": "tool_result",
+      "toolName": "csv_analyze",
+      "toolCallId": "call-23a8d9de-f129-4fbf-afd2-b3e0a4dbddfd",
+      "ok": true,
+      "durationMs": 2,
+      "detail": "Rows: 12\nmonth: 12 distinct values\nunits: mean=175.083333, sum=2101, min=98, max=262",
+      "id": "ev-15",
+      "seq": 15
+    },
+    {
+      "at": 1797307505498,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-16",
+      "seq": 16
+    },
+    {
+      "at": 1797307505499,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-17",
+      "seq": 17
+    },
+    {
+      "at": 1797307505500,
+      "type": "checkpoint_save",
+      "title": "1f1f83cb-5ace-6850-8003-ecda49b797c6",
+      "detail": "6.6ms",
+      "checkpointId": "1f1f83cb-5ace-6850-8003-ecda49b797c6",
+      "id": "ev-18",
+      "seq": 18
+    },
+    {
+      "at": 1797307505501,
+      "type": "checkpoint_save",
+      "title": "1f1f83cb-5ada-6ba0-8004-1d2b934a66ce",
+      "detail": "0.7ms",
+      "checkpointId": "1f1f83cb-5ada-6ba0-8004-1d2b934a66ce",
+      "id": "ev-19",
+      "seq": 19
+    },
+    {
+      "at": 1797307507051,
+      "type": "stream_start",
+      "detail": "4372ms",
+      "id": "ev-20",
+      "seq": 20
+    },
+    {
+      "at": 1797307507731,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7677,
+        "output": 488,
+        "total": 8165
+      },
+      "id": "ev-21",
+      "seq": 21
+    },
+    {
+      "at": 1797307507732,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 2234,
+      "id": "ev-22",
+      "seq": 22
+    },
+    {
+      "at": 1797307507735,
+      "type": "checkpoint_save",
+      "title": "1f1f83cb-7028-6d40-8005-38f4388be787",
+      "detail": "2.5ms",
+      "checkpointId": "1f1f83cb-7028-6d40-8005-38f4388be787",
+      "id": "ev-23",
+      "seq": 23
+    },
+    {
+      "at": 1797307507743,
+      "type": "graph_complete",
+      "id": "ev-24",
+      "seq": 24
+    },
+    {
+      "at": 1797307507743,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-25",
+      "seq": 25
+    }
+  ],
+  "toolTrace": [
+    {
+      "id": "call-23a8d9de-f129-4fbf-afd2-b3e0a4dbddfd",
+      "name": "csv_analyze",
+      "title": "CSV analysis",
+      "args": {
+        "csv": "month,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262",
+        "operation": "describe"
+      },
+      "at": 1797307505495,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 2,
+      "resultPreview": "Rows: 12\nmonth: 12 distinct values\nunits: mean=175.083333, sum=2101, min=98, max=262"
+    }
+  ],
+  "messages": [
+    {
+      "type": "human",
+      "content": "다음 CSV를 csv_analyze 도구로 분석해서 units 열의 합계(sum)와 평균(mean)을 정확히 알려 주세요.\n\n```csv\nmonth,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262\n```"
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "csv_analyze",
+          "args": {
+            "csv": "month,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262",
+            "operation": "describe"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "Rows: 12\nmonth: 12 distinct values\nunits: mean=175.083333, sum=2101, min=98, max=262",
+      "toolName": "csv_analyze",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "CSV 분석 결과입니다.\n\n- **units 열의 합계 (sum):** **2,101**\n- **units 열의 평균 (mean):** **175.083333...** (12개월 평균)\n\n위 숫자는 `csv_analyze` 도구의 `describe` 연산을 통해 계산된 실제 값입니다.",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

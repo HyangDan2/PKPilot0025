@@ -1,0 +1,713 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:08:31.466Z",
+  "threadId": "thread_95092a8a-b3e2-4f28-b2be-745ce419d15c",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797307660485,
+    "llmCalls": 1,
+    "toolCalls": 2,
+    "iterations": 2,
+    "ttftMs": 453,
+    "endedAt": 1797307661128,
+    "totalMs": 643
+  },
+  "tokens": {
+    "input": 3779,
+    "output": 57,
+    "total": 3836
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83d1-2700-6221-800d-d3348e056290",
+    "saveMs": 0.7,
+    "at": 1797307661128,
+    "restoreMs": 0.7
+  },
+  "events": [
+    {
+      "at": 1797307649932,
+      "type": "user_input",
+      "title": "notes/approval-demo.txt 파일을 \"first version\" 내용으로 만들어 주세요.",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797307649938,
+      "type": "checkpoint_save",
+      "title": "1f1f83d0-bc57-6720-8000-45f76c88b86a",
+      "detail": "0.5ms",
+      "checkpointId": "1f1f83d0-bc57-6720-8000-45f76c88b86a",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797307649939,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797307649946,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797307649946,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797307649948,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797307649950,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797307649957,
+      "type": "checkpoint_save",
+      "title": "1f1f83d0-bc66-6180-8001-3d9273ff7a6a",
+      "detail": "12.3ms",
+      "checkpointId": "1f1f83d0-bc66-6180-8001-3d9273ff7a6a",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797307649960,
+      "type": "checkpoint_save",
+      "title": "1f1f83d0-bc6d-66b0-8002-324ce0a08519",
+      "detail": "2.4ms",
+      "checkpointId": "1f1f83d0-bc6d-66b0-8002-324ce0a08519",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797307651893,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3554,
+        "output": 230,
+        "total": 3784
+      },
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797307651895,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 1947,
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797307651895,
+      "type": "tool_call",
+      "toolName": "workspace_write_file",
+      "toolCallId": "call-97f8825a-507d-4f51-84bf-112bd766ea5f",
+      "title": "workspace_write_file",
+      "args": {
+        "path": "notes/approval-demo.txt",
+        "content": "first version"
+      },
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797307651897,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797307651900,
+      "type": "checkpoint_save",
+      "title": "1f1f83d0-cf01-6470-8003-174d89b80bcb",
+      "detail": "4.2ms",
+      "checkpointId": "1f1f83d0-cf01-6470-8003-174d89b80bcb",
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797307651903,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 6,
+      "id": "ev-15",
+      "seq": 15
+    },
+    {
+      "at": 1797307651902,
+      "type": "tool_result",
+      "toolName": "workspace_write_file",
+      "toolCallId": "call-97f8825a-507d-4f51-84bf-112bd766ea5f",
+      "ok": true,
+      "durationMs": 5,
+      "detail": "Created notes/approval-demo.txt (13 bytes)",
+      "id": "ev-16",
+      "seq": 16
+    },
+    {
+      "at": 1797307651904,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-17",
+      "seq": 17
+    },
+    {
+      "at": 1797307651904,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-18",
+      "seq": 18
+    },
+    {
+      "at": 1797307651906,
+      "type": "checkpoint_save",
+      "title": "1f1f83d0-cf14-6cf0-8004-5b66f558781e",
+      "detail": "2.2ms",
+      "checkpointId": "1f1f83d0-cf14-6cf0-8004-5b66f558781e",
+      "id": "ev-19",
+      "seq": 19
+    },
+    {
+      "at": 1797307652263,
+      "type": "stream_start",
+      "detail": "2324ms",
+      "id": "ev-20",
+      "seq": 20
+    },
+    {
+      "at": 1797307652356,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7176,
+        "output": 271,
+        "total": 7447
+      },
+      "id": "ev-21",
+      "seq": 21
+    },
+    {
+      "at": 1797307652357,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 453,
+      "id": "ev-22",
+      "seq": 22
+    },
+    {
+      "at": 1797307652358,
+      "type": "checkpoint_save",
+      "title": "1f1f83d0-d369-6350-8005-f49885146d51",
+      "detail": "0.9ms",
+      "checkpointId": "1f1f83d0-d369-6350-8005-f49885146d51",
+      "id": "ev-23",
+      "seq": 23
+    },
+    {
+      "at": 1797307652368,
+      "type": "graph_complete",
+      "id": "ev-24",
+      "seq": 24
+    },
+    {
+      "at": 1797307652368,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-25",
+      "seq": 25
+    },
+    {
+      "at": 1797307654035,
+      "type": "user_input",
+      "title": "같은 파일 notes/approval-demo.txt 를 \"Live QA approval test\" 내용으로 덮어써 주세요. 덮어쓰기에는 write 도구의 overwrite 옵션을 true로 지정하세요.",
+      "id": "ev-26",
+      "seq": 26
+    },
+    {
+      "at": 1797307654054,
+      "type": "checkpoint_save",
+      "title": "1f1f83d0-e398-6460-8006-53b320a76f7a",
+      "detail": "0.4ms",
+      "checkpointId": "1f1f83d0-e398-6460-8006-53b320a76f7a",
+      "id": "ev-27",
+      "seq": 27
+    },
+    {
+      "at": 1797307654054,
+      "type": "graph_start",
+      "id": "ev-28",
+      "seq": 28
+    },
+    {
+      "at": 1797307654056,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-29",
+      "seq": 29
+    },
+    {
+      "at": 1797307654057,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 1,
+      "id": "ev-30",
+      "seq": 30
+    },
+    {
+      "at": 1797307654057,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-31",
+      "seq": 31
+    },
+    {
+      "at": 1797307654058,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-32",
+      "seq": 32
+    },
+    {
+      "at": 1797307654059,
+      "type": "checkpoint_save",
+      "title": "1f1f83d0-e39d-6280-8007-6fa6766884c4",
+      "detail": "2.5ms",
+      "checkpointId": "1f1f83d0-e39d-6280-8007-6fa6766884c4",
+      "id": "ev-33",
+      "seq": 33
+    },
+    {
+      "at": 1797307654059,
+      "type": "checkpoint_save",
+      "title": "1f1f83d0-e39f-6990-8008-c33a4f9fdb10",
+      "detail": "0.5ms",
+      "checkpointId": "1f1f83d0-e39f-6990-8008-c33a4f9fdb10",
+      "id": "ev-34",
+      "seq": 34
+    },
+    {
+      "at": 1797307657570,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3697,
+        "output": 481,
+        "total": 4178
+      },
+      "id": "ev-35",
+      "seq": 35
+    },
+    {
+      "at": 1797307657571,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 3514,
+      "id": "ev-36",
+      "seq": 36
+    },
+    {
+      "at": 1797307657571,
+      "type": "tool_call",
+      "toolName": "workspace_write_file",
+      "toolCallId": "call-5117d74a-f01a-41c7-9484-b9ae2f6a33fc",
+      "title": "workspace_write_file",
+      "args": {
+        "path": "notes/approval-demo.txt",
+        "content": "Live QA approval test",
+        "overwrite": true
+      },
+      "id": "ev-37",
+      "seq": 37
+    },
+    {
+      "at": 1797307657572,
+      "type": "node_start",
+      "node": "approval",
+      "title": "approval",
+      "id": "ev-38",
+      "seq": 38
+    },
+    {
+      "at": 1797307657572,
+      "type": "node_end",
+      "node": "approval",
+      "title": "approval",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-39",
+      "seq": 39
+    },
+    {
+      "at": 1797307657573,
+      "type": "checkpoint_save",
+      "title": "1f1f83d1-0522-6b30-8009-7cbad3890f6e",
+      "detail": "1.7ms",
+      "checkpointId": "1f1f83d1-0522-6b30-8009-7cbad3890f6e",
+      "id": "ev-40",
+      "seq": 40
+    },
+    {
+      "at": 1797307657574,
+      "type": "checkpoint_save",
+      "title": "1f1f83d1-0527-6950-800a-86b309039658",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83d1-0527-6950-800a-86b309039658",
+      "id": "ev-41",
+      "seq": 41
+    },
+    {
+      "at": 1797307658670,
+      "type": "approval_requested",
+      "detail": "1 tool call(s)",
+      "id": "ev-42",
+      "seq": 42
+    },
+    {
+      "at": 1797307658670,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-43",
+      "seq": 43
+    },
+    {
+      "at": 1797307660470,
+      "type": "approval_decided",
+      "detail": "1 approved / 0 denied",
+      "id": "ev-44",
+      "seq": 44
+    },
+    {
+      "at": 1797307660485,
+      "type": "checkpoint_save",
+      "title": "1f1f83d1-20ea-6840-800b-836ea0790f55",
+      "detail": "0.5ms",
+      "checkpointId": "1f1f83d1-20ea-6840-800b-836ea0790f55",
+      "id": "ev-45",
+      "seq": 45
+    },
+    {
+      "at": 1797307660485,
+      "type": "graph_start",
+      "id": "ev-46",
+      "seq": 46
+    },
+    {
+      "at": 1797307660487,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-47",
+      "seq": 47
+    },
+    {
+      "at": 1797307660490,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 3,
+      "id": "ev-48",
+      "seq": 48
+    },
+    {
+      "at": 1797307660489,
+      "type": "tool_result",
+      "toolName": "workspace_write_file",
+      "toolCallId": "call-5117d74a-f01a-41c7-9484-b9ae2f6a33fc",
+      "ok": true,
+      "durationMs": 2,
+      "detail": "Updated notes/approval-demo.txt (21 bytes)",
+      "id": "ev-49",
+      "seq": 49
+    },
+    {
+      "at": 1797307660491,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-50",
+      "seq": 50
+    },
+    {
+      "at": 1797307660491,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-51",
+      "seq": 51
+    },
+    {
+      "at": 1797307660492,
+      "type": "checkpoint_save",
+      "title": "1f1f83d1-20f9-62a0-800c-9e874b1b7e7c",
+      "detail": "1.9ms",
+      "checkpointId": "1f1f83d1-20f9-62a0-800c-9e874b1b7e7c",
+      "id": "ev-52",
+      "seq": 52
+    },
+    {
+      "at": 1797307660938,
+      "type": "stream_start",
+      "detail": "453ms",
+      "id": "ev-53",
+      "seq": 53
+    },
+    {
+      "at": 1797307661121,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3779,
+        "output": 57,
+        "total": 3836
+      },
+      "id": "ev-54",
+      "seq": 54
+    },
+    {
+      "at": 1797307661122,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 631,
+      "id": "ev-55",
+      "seq": 55
+    },
+    {
+      "at": 1797307661123,
+      "type": "checkpoint_save",
+      "title": "1f1f83d1-2700-6221-800d-d3348e056290",
+      "detail": "0.7ms",
+      "checkpointId": "1f1f83d1-2700-6221-800d-d3348e056290",
+      "id": "ev-56",
+      "seq": 56
+    },
+    {
+      "at": 1797307661128,
+      "type": "graph_complete",
+      "id": "ev-57",
+      "seq": 57
+    },
+    {
+      "at": 1797307661128,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-58",
+      "seq": 58
+    }
+  ],
+  "toolTrace": [
+    {
+      "id": "call-97f8825a-507d-4f51-84bf-112bd766ea5f",
+      "name": "workspace_write_file",
+      "title": "Write workspace file",
+      "args": {
+        "path": "notes/approval-demo.txt",
+        "content": "first version"
+      },
+      "at": 1797307651897,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 5,
+      "resultPreview": "Created notes/approval-demo.txt (13 bytes)"
+    },
+    {
+      "id": "call-5117d74a-f01a-41c7-9484-b9ae2f6a33fc",
+      "name": "workspace_write_file",
+      "title": "Write workspace file",
+      "args": {
+        "path": "notes/approval-demo.txt",
+        "content": "Live QA approval test",
+        "overwrite": true
+      },
+      "at": 1797307660487,
+      "turnId": 2,
+      "ok": true,
+      "durationMs": 2,
+      "resultPreview": "Updated notes/approval-demo.txt (21 bytes)"
+    }
+  ],
+  "messages": [
+    {
+      "type": "human",
+      "content": "notes/approval-demo.txt 파일을 \"first version\" 내용으로 만들어 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "workspace_write_file",
+          "args": {
+            "path": "notes/approval-demo.txt",
+            "content": "first version"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "Created notes/approval-demo.txt (13 bytes)",
+      "toolName": "workspace_write_file",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "`notes/approval-demo.txt` 파일을 \"first version\" 내용으로 생성했습니다.",
+      "toolCalls": []
+    },
+    {
+      "type": "human",
+      "content": "같은 파일 notes/approval-demo.txt 를 \"Live QA approval test\" 내용으로 덮어써 주세요. 덮어쓰기에는 write 도구의 overwrite 옵션을 true로 지정하세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "workspace_write_file",
+          "args": {
+            "path": "notes/approval-demo.txt",
+            "content": "Live QA approval test",
+            "overwrite": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "Updated notes/approval-demo.txt (21 bytes)",
+      "toolName": "workspace_write_file",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "`notes/approval-demo.txt` 파일을 \"Live QA approval test\" 내용으로 덮어썼습니다. (overwrite=true 사용)",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

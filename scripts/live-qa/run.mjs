@@ -53,7 +53,9 @@ const environment = {
     cpus: os.cpus().length,
     memoryGb: Math.round((os.totalmem() / 1073741824) * 10) / 10,
     host: process.env.RUNNER_NAME ?? os.hostname(),
-    cloud: process.env.RUNNER_ENVIRONMENT ?? 'github-hosted (ubuntu-latest)',
+    cloud: process.env.RUNNER_ENVIRONMENT ?? 'github-hosted',
+    image: process.env.ImageOS ?? 'unknown',
+    note: 'ubuntu-latest now resolves to 26.04, where the pinned @playwright/test 1.56.1 refuses to install a browser; the job pins ubuntu-24.04 instead.',
     paidRunner: false,
   },
   node: process.version,
@@ -198,15 +200,19 @@ if (existsSync(join(OUT, 'gate-c.json'))) {
   phases.charts = 'skipped (no gate-c.json)';
 }
 
+// ---- credential leak scan, then the report (the report quotes the scan), then
+// a second scan so the report itself and the charts are covered too.
+console.log('\n[run] scanning evidence for credential leaks');
+const scanFirst = await run('node', ['scripts/live-qa/secret-scan.mjs'], { env: { LIVE_OUT: OUT } });
+
 // ---- report
 console.log('\n[run] writing the report');
 const reportExit = await run('node', ['scripts/live-qa/report.mjs'], { env: { LIVE_OUT: OUT } });
 phases.report = reportExit.code === 0 ? 'ok' : `exit ${reportExit.code}`;
 
-// ---- credential leak scan (last, so it covers everything just written)
-console.log('\n[run] scanning evidence for credential leaks');
+console.log('\n[run] re-scanning after the report and charts');
 const scanExit = await run('node', ['scripts/live-qa/secret-scan.mjs'], { env: { LIVE_OUT: OUT } });
-phases.secretScan = scanExit.code === 0 ? 'PASS' : 'FAIL';
+phases.secretScan = scanFirst.code === 0 && scanExit.code === 0 ? 'PASS' : 'FAIL';
 
 console.log('\n=== LIVE QA PHASES ===');
 console.log(JSON.stringify(phases, null, 2));

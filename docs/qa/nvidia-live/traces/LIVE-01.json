@@ -1,0 +1,250 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:03:25.177Z",
+  "threadId": "thread_a286aa91-07c0-415b-999d-14517d38f749",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797307402001,
+    "llmCalls": 1,
+    "toolCalls": 0,
+    "iterations": 1,
+    "ttftMs": 624,
+    "endedAt": 1797307403277,
+    "totalMs": 1276
+  },
+  "tokens": {
+    "input": 3560,
+    "output": 131,
+    "total": 3691
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83c7-8be9-6c40-8003-a1a7fd58006a",
+    "saveMs": 1.1,
+    "at": 1797307403277,
+    "restoreMs": 0.7
+  },
+  "events": [
+    {
+      "at": 1797307401993,
+      "type": "user_input",
+      "title": "안녕하세요, 루나. 당신이 무엇을 할 수 있는지 한국어로 세 문장으로 소개해 주세요.",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797307402001,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-7fd2-6100-8000-ac53bead0bc4",
+      "detail": "0.8ms",
+      "checkpointId": "1f1f83c7-7fd2-6100-8000-ac53bead0bc4",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797307402001,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797307402009,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797307402010,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 1,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797307402011,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797307402013,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797307402022,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-7fe5-6980-8001-cb23401f00e9",
+      "detail": "13.8ms",
+      "checkpointId": "1f1f83c7-7fe5-6980-8001-cb23401f00e9",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797307402028,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-7fec-6eb0-8002-fd2c791b8b9a",
+      "detail": "5.8ms",
+      "checkpointId": "1f1f83c7-7fec-6eb0-8002-fd2c791b8b9a",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797307402625,
+      "type": "stream_start",
+      "detail": "624ms",
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797307403266,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3560,
+        "output": 131,
+        "total": 3691
+      },
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797307403267,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 1256,
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797307403269,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-8be9-6c40-8003-a1a7fd58006a",
+      "detail": "1.1ms",
+      "checkpointId": "1f1f83c7-8be9-6c40-8003-a1a7fd58006a",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797307403277,
+      "type": "graph_complete",
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797307403277,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-15",
+      "seq": 15
+    }
+  ],
+  "toolTrace": [],
+  "messages": [
+    {
+      "type": "human",
+      "content": "안녕하세요, 루나. 당신이 무엇을 할 수 있는지 한국어로 세 문장으로 소개해 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "안녕하세요! 저는 NVIDIA의 연구원들에 의해 훈련된 언어 모델인 네모트론입니다. 저는 텍스트 기반의 다양한 작업을 수행할 수 있으며, 정보 제공, 창작 지원, 언어 번역 등 다양한 주제에서 도움을 드릴 수 있습니다. 사용자의 요청에 따라 유용하고 정확한 답변을 제공하는 것을 목표로 합니다.",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

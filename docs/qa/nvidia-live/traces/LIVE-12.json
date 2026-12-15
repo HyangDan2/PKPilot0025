@@ -1,0 +1,513 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:14:57.667Z",
+  "threadId": "thread_48342c10-47a8-43c4-b3f4-df535c0c55b9",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797308036243,
+    "llmCalls": 3,
+    "toolCalls": 2,
+    "iterations": 3,
+    "ttftMs": 9139,
+    "endedAt": 1797308045692,
+    "totalMs": 9449
+  },
+  "tokens": {
+    "input": 11748,
+    "output": 1018,
+    "total": 12766
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83df-7a6b-6ff0-8007-bbc3d33c7e11",
+    "saveMs": 0.7,
+    "at": 1797308045692,
+    "restoreMs": 1.9
+  },
+  "events": [
+    {
+      "at": 1797308036235,
+      "type": "user_input",
+      "title": "다음 CSV의 units 합계를 csv_analyze 도구로 계산한 뒤, 그 결과 요약을 notes/live-12-summary.txt 파일로 저장해 주세요.\n\n```csv\nmonth,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797308036242,
+      "type": "checkpoint_save",
+      "title": "1f1f83df-206a-6010-8000-58d77ef225cb",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83df-206a-6010-8000-58d77ef225cb",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797308036243,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797308036250,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797308036250,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797308036252,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797308036254,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797308036262,
+      "type": "checkpoint_save",
+      "title": "1f1f83df-207b-6180-8001-74e621049465",
+      "detail": "13.5ms",
+      "checkpointId": "1f1f83df-207b-6180-8001-74e621049465",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797308036264,
+      "type": "checkpoint_save",
+      "title": "1f1f83df-2082-66b0-8002-221c7587278b",
+      "detail": "2.3ms",
+      "checkpointId": "1f1f83df-2082-66b0-8002-221c7587278b",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797308041906,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3725,
+        "output": 611,
+        "total": 4336
+      },
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797308041907,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 5655,
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797308041907,
+      "type": "tool_call",
+      "toolName": "csv_analyze",
+      "toolCallId": "call-83ccc608-485d-4c1d-8532-72f70fdb9850",
+      "title": "csv_analyze",
+      "args": {
+        "csv": "month,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262",
+        "operation": "describe"
+      },
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797308041909,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797308041912,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 3,
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797308041912,
+      "type": "tool_result",
+      "toolName": "csv_analyze",
+      "toolCallId": "call-83ccc608-485d-4c1d-8532-72f70fdb9850",
+      "ok": true,
+      "durationMs": 3,
+      "detail": "Rows: 12\nmonth: 12 distinct values\nunits: mean=175.083333, sum=2101, min=98, max=262",
+      "id": "ev-15",
+      "seq": 15
+    },
+    {
+      "at": 1797308041913,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-16",
+      "seq": 16
+    },
+    {
+      "at": 1797308041913,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-17",
+      "seq": 17
+    },
+    {
+      "at": 1797308041915,
+      "type": "checkpoint_save",
+      "title": "1f1f83df-5675-6740-8003-9a4733dc6a91",
+      "detail": "7.1ms",
+      "checkpointId": "1f1f83df-5675-6740-8003-9a4733dc6a91",
+      "id": "ev-18",
+      "seq": 18
+    },
+    {
+      "at": 1797308041917,
+      "type": "checkpoint_save",
+      "title": "1f1f83df-5681-6a90-8004-3607c1431032",
+      "detail": "2.1ms",
+      "checkpointId": "1f1f83df-5681-6a90-8004-3607c1431032",
+      "id": "ev-19",
+      "seq": 19
+    },
+    {
+      "at": 1797308044512,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7695,
+        "output": 858,
+        "total": 8553
+      },
+      "id": "ev-20",
+      "seq": 20
+    },
+    {
+      "at": 1797308044513,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 2600,
+      "id": "ev-21",
+      "seq": 21
+    },
+    {
+      "at": 1797308044513,
+      "type": "tool_call",
+      "toolName": "workspace_write_file",
+      "toolCallId": "call-f5d9ed6c-c038-4ee4-9cd4-1444b3b6daec",
+      "title": "workspace_write_file",
+      "args": {
+        "path": "notes/live-12-summary.txt",
+        "content": "CSV units sum: 2101"
+      },
+      "id": "ev-22",
+      "seq": 22
+    },
+    {
+      "at": 1797308044515,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-23",
+      "seq": 23
+    },
+    {
+      "at": 1797308044517,
+      "type": "checkpoint_save",
+      "title": "1f1f83df-6f4f-6c20-8005-783e9babafc3",
+      "detail": "3.2ms",
+      "checkpointId": "1f1f83df-6f4f-6c20-8005-783e9babafc3",
+      "id": "ev-24",
+      "seq": 24
+    },
+    {
+      "at": 1797308044520,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 5,
+      "id": "ev-25",
+      "seq": 25
+    },
+    {
+      "at": 1797308044520,
+      "type": "tool_result",
+      "toolName": "workspace_write_file",
+      "toolCallId": "call-f5d9ed6c-c038-4ee4-9cd4-1444b3b6daec",
+      "ok": true,
+      "durationMs": 5,
+      "detail": "Created notes/live-12-summary.txt (19 bytes)",
+      "id": "ev-26",
+      "seq": 26
+    },
+    {
+      "at": 1797308044521,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-27",
+      "seq": 27
+    },
+    {
+      "at": 1797308044521,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-28",
+      "seq": 28
+    },
+    {
+      "at": 1797308044523,
+      "type": "checkpoint_save",
+      "title": "1f1f83df-6f5e-6681-8006-571778566c6d",
+      "detail": "2ms",
+      "checkpointId": "1f1f83df-6f5e-6681-8006-571778566c6d",
+      "id": "ev-29",
+      "seq": 29
+    },
+    {
+      "at": 1797308045382,
+      "type": "stream_start",
+      "detail": "9139ms",
+      "id": "ev-30",
+      "seq": 30
+    },
+    {
+      "at": 1797308045678,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 11748,
+        "output": 1018,
+        "total": 12766
+      },
+      "id": "ev-31",
+      "seq": 31
+    },
+    {
+      "at": 1797308045679,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 1158,
+      "id": "ev-32",
+      "seq": 32
+    },
+    {
+      "at": 1797308045680,
+      "type": "checkpoint_save",
+      "title": "1f1f83df-7a6b-6ff0-8007-bbc3d33c7e11",
+      "detail": "0.7ms",
+      "checkpointId": "1f1f83df-7a6b-6ff0-8007-bbc3d33c7e11",
+      "id": "ev-33",
+      "seq": 33
+    },
+    {
+      "at": 1797308045692,
+      "type": "graph_complete",
+      "id": "ev-34",
+      "seq": 34
+    },
+    {
+      "at": 1797308045692,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-35",
+      "seq": 35
+    }
+  ],
+  "toolTrace": [
+    {
+      "id": "call-83ccc608-485d-4c1d-8532-72f70fdb9850",
+      "name": "csv_analyze",
+      "title": "CSV analysis",
+      "args": {
+        "csv": "month,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262",
+        "operation": "describe"
+      },
+      "at": 1797308041909,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 3,
+      "resultPreview": "Rows: 12\nmonth: 12 distinct values\nunits: mean=175.083333, sum=2101, min=98, max=262"
+    },
+    {
+      "id": "call-f5d9ed6c-c038-4ee4-9cd4-1444b3b6daec",
+      "name": "workspace_write_file",
+      "title": "Write workspace file",
+      "args": {
+        "path": "notes/live-12-summary.txt",
+        "content": "CSV units sum: 2101"
+      },
+      "at": 1797308044515,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 5,
+      "resultPreview": "Created notes/live-12-summary.txt (19 bytes)"
+    }
+  ],
+  "messages": [
+    {
+      "type": "human",
+      "content": "다음 CSV의 units 합계를 csv_analyze 도구로 계산한 뒤, 그 결과 요약을 notes/live-12-summary.txt 파일로 저장해 주세요.\n\n```csv\nmonth,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262\n```"
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "csv_analyze",
+          "args": {
+            "csv": "month,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262",
+            "operation": "describe"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "Rows: 12\nmonth: 12 distinct values\nunits: mean=175.083333, sum=2101, min=98, max=262",
+      "toolName": "csv_analyze",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "workspace_write_file",
+          "args": {
+            "path": "notes/live-12-summary.txt",
+            "content": "CSV units sum: 2101"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "Created notes/live-12-summary.txt (19 bytes)",
+      "toolName": "workspace_write_file",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "CSV 분석 결과 **units 합계: 2,101** 이 계산되었습니다.\n\n`notes/live-12-summary.txt` 파일에 다음과 같이 저장했습니다.\n\n```\nCSV units sum: 2101\n```",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:05:01.924Z",
+  "threadId": "thread_860e0c17-2138-478a-bd33-c09b26631ab0",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797307439682,
+    "llmCalls": 3,
+    "toolCalls": 2,
+    "iterations": 3,
+    "ttftMs": 9624,
+    "endedAt": 1797307449967,
+    "totalMs": 10285
+  },
+  "tokens": {
+    "input": 11090,
+    "output": 1209,
+    "total": 12299
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83c9-4927-6b30-8007-d28aab525ee1",
+    "saveMs": 4.6,
+    "at": 1797307449967,
+    "restoreMs": 1
+  },
+  "events": [
+    {
+      "at": 1797307439675,
+      "type": "user_input",
+      "title": "먼저 calculator 도구로 2026년 12월의 일수(31)를 계산하고, 이어서 datetime 도구로 2026-12-10에서 31일 뒤 날짜를 구해 주세요. 최종 날짜를 ISO 형식으로 알려 주세요.",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797307439681,
+      "type": "checkpoint_save",
+      "title": "1f1f83c8-e72a-6400-8000-a52f3e85bfe4",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83c8-e72a-6400-8000-a52f3e85bfe4",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797307439682,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797307439689,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797307439689,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797307439691,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797307439693,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797307439701,
+      "type": "checkpoint_save",
+      "title": "1f1f83c8-e73b-6570-8001-8fe6c622e091",
+      "detail": "13.6ms",
+      "checkpointId": "1f1f83c8-e73b-6570-8001-8fe6c622e091",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797307439704,
+      "type": "checkpoint_save",
+      "title": "1f1f83c8-e742-6aa0-8002-6a7623a6fa44",
+      "detail": "2.1ms",
+      "checkpointId": "1f1f83c8-e742-6aa0-8002-6a7623a6fa44",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797307446081,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3605,
+        "output": 755,
+        "total": 4360
+      },
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797307446082,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 6391,
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797307446082,
+      "type": "tool_call",
+      "toolName": "calculator",
+      "toolCallId": "call-11b1fef8-2aea-47a6-b434-b3799809f8b3",
+      "title": "calculator",
+      "args": {
+        "expression": "31"
+      },
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797307446084,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797307446087,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 3,
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797307446086,
+      "type": "tool_result",
+      "toolName": "calculator",
+      "toolCallId": "call-11b1fef8-2aea-47a6-b434-b3799809f8b3",
+      "ok": true,
+      "durationMs": 1,
+      "detail": "{\"expression\":\"31\",\"result\":31,\"formatted\":\"31\"}",
+      "id": "ev-15",
+      "seq": 15
+    },
+    {
+      "at": 1797307446087,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-16",
+      "seq": 16
+    },
+    {
+      "at": 1797307446088,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-17",
+      "seq": 17
+    },
+    {
+      "at": 1797307446091,
+      "type": "checkpoint_save",
+      "title": "1f1f83c9-243a-6930-8003-d56a383464d4",
+      "detail": "7.3ms",
+      "checkpointId": "1f1f83c9-243a-6930-8003-d56a383464d4",
+      "id": "ev-18",
+      "seq": 18
+    },
+    {
+      "at": 1797307446092,
+      "type": "checkpoint_save",
+      "title": "1f1f83c9-2444-6570-8004-5fff843e5e05",
+      "detail": "1.1ms",
+      "checkpointId": "1f1f83c9-2444-6570-8004-5fff843e5e05",
+      "id": "ev-19",
+      "seq": 19
+    },
+    {
+      "at": 1797307447543,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7269,
+        "output": 935,
+        "total": 8204
+      },
+      "id": "ev-20",
+      "seq": 20
+    },
+    {
+      "at": 1797307447544,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 1457,
+      "id": "ev-21",
+      "seq": 21
+    },
+    {
+      "at": 1797307447544,
+      "type": "tool_call",
+      "toolName": "datetime",
+      "toolCallId": "call-b6ef5f12-b2bd-4989-805c-20a60bf616f9",
+      "title": "datetime",
+      "args": {
+        "operation": "add",
+        "date": "2026-12-10",
+        "amount": 31,
+        "unit": "days"
+      },
+      "id": "ev-22",
+      "seq": 22
+    },
+    {
+      "at": 1797307447545,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-23",
+      "seq": 23
+    },
+    {
+      "at": 1797307447548,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 3,
+      "id": "ev-24",
+      "seq": 24
+    },
+    {
+      "at": 1797307447548,
+      "type": "tool_result",
+      "toolName": "datetime",
+      "toolCallId": "call-b6ef5f12-b2bd-4989-805c-20a60bf616f9",
+      "ok": true,
+      "durationMs": 3,
+      "detail": "2026-12-10T00:00:00.000Z + 31 days = 2027-01-10T00:00:00.000Z (2027-01-10 00:00:00 UTC)",
+      "id": "ev-25",
+      "seq": 25
+    },
+    {
+      "at": 1797307447549,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-26",
+      "seq": 26
+    },
+    {
+      "at": 1797307447549,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-27",
+      "seq": 27
+    },
+    {
+      "at": 1797307447552,
+      "type": "checkpoint_save",
+      "title": "1f1f83c9-3229-6780-8005-4a7c48c364d8",
+      "detail": "7.1ms",
+      "checkpointId": "1f1f83c9-3229-6780-8005-4a7c48c364d8",
+      "id": "ev-28",
+      "seq": 28
+    },
+    {
+      "at": 1797307447552,
+      "type": "checkpoint_save",
+      "title": "1f1f83c9-3235-6ad0-8006-fe87cb5bbbc6",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83c9-3235-6ad0-8006-fe87cb5bbbc6",
+      "id": "ev-29",
+      "seq": 29
+    },
+    {
+      "at": 1797307449306,
+      "type": "stream_start",
+      "detail": "9624ms",
+      "id": "ev-30",
+      "seq": 30
+    },
+    {
+      "at": 1797307449954,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 11090,
+        "output": 1209,
+        "total": 12299
+      },
+      "id": "ev-31",
+      "seq": 31
+    },
+    {
+      "at": 1797307449955,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 2406,
+      "id": "ev-32",
+      "seq": 32
+    },
+    {
+      "at": 1797307449960,
+      "type": "checkpoint_save",
+      "title": "1f1f83c9-4927-6b30-8007-d28aab525ee1",
+      "detail": "4.6ms",
+      "checkpointId": "1f1f83c9-4927-6b30-8007-d28aab525ee1",
+      "id": "ev-33",
+      "seq": 33
+    },
+    {
+      "at": 1797307449967,
+      "type": "graph_complete",
+      "id": "ev-34",
+      "seq": 34
+    },
+    {
+      "at": 1797307449967,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-35",
+      "seq": 35
+    }
+  ],
+  "toolTrace": [
+    {
+      "id": "call-11b1fef8-2aea-47a6-b434-b3799809f8b3",
+      "name": "calculator",
+      "title": "Calculator",
+      "args": {
+        "expression": "31"
+      },
+      "at": 1797307446085,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 1,
+      "resultPreview": "{\"expression\":\"31\",\"result\":31,\"formatted\":\"31\"}"
+    },
+    {
+      "id": "call-b6ef5f12-b2bd-4989-805c-20a60bf616f9",
+      "name": "datetime",
+      "title": "Date & time",
+      "args": {
+        "operation": "add",
+        "date": "2026-12-10",
+        "amount": 31,
+        "unit": "days"
+      },
+      "at": 1797307447545,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 3,
+      "resultPreview": "2026-12-10T00:00:00.000Z + 31 days = 2027-01-10T00:00:00.000Z (2027-01-10 00:00:00 UTC)"
+    }
+  ],
+  "messages": [
+    {
+      "type": "human",
+      "content": "먼저 calculator 도구로 2026년 12월의 일수(31)를 계산하고, 이어서 datetime 도구로 2026-12-10에서 31일 뒤 날짜를 구해 주세요. 최종 날짜를 ISO 형식으로 알려 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "calculator",
+          "args": {
+            "expression": "31"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "{\"expression\":\"31\",\"result\":31,\"formatted\":\"31\"}",
+      "toolName": "calculator",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "datetime",
+          "args": {
+            "operation": "add",
+            "date": "2026-12-10",
+            "amount": 31,
+            "unit": "days"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "2026-12-10T00:00:00.000Z + 31 days = 2027-01-10T00:00:00.000Z (2027-01-10 00:00:00 UTC)",
+      "toolName": "datetime",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "계산 결과: 2026년 12월은 **31일**입니다.\n\ndatetime 도구를 사용해 2026-12-10부터 31일 후를 계산하면:\n\n**2027-01-10** (ISO 형식: `2027-01-10T00:00:00.000Z`)",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,640 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/PKPilot0025/PKPilot0025/scripts/live-qa/playwright.live.config.mjs",
+    "rootDir": "/home/runner/work/PKPilot0025/PKPilot0025/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/HyangDan2/PKPilot0025/commit/30f196977e84ed9f8130c7df9fceea6c5ddd0bf8",
+        "commitHash": "30f196977e84ed9f8130c7df9fceea6c5ddd0bf8",
+        "buildHref": "https://github.com/HyangDan2/PKPilot0025/actions/runs/49459577416"
+      },
+      "gitCommit": {
+        "shortHash": "30f1969",
+        "hash": "30f196977e84ed9f8130c7df9fceea6c5ddd0bf8",
+        "subject": "fix(qa): inspector checkpoint assertion and cancel/follow-up diagnostics",
+        "body": "fix(qa): inspector checkpoint assertion and cancel/follow-up diagnostics\n\nRun 49455029865: LIVE-12 failed only because a finished run reports the\ncheckpoint as 'restored' while still holding a fresh id and save duration;\nLIVE-11's follow-up send was refused twice with no toast, so the case now\nretries after the abort settles and reports the exact UI state if it is still\nrefused (composer disabled / draft kept / runtime status / toasts).\n\n[skip ci]\n",
+        "author": {
+          "name": "HD2",
+          "email": "chunxiang2022@gmail.com",
+          "time": 1797307242000
+        },
+        "committer": {
+          "name": "HD2",
+          "email": "chunxiang2022@gmail.com",
+          "time": 1797307242000
+        },
+        "branch": "beta"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/runner/work/PKPilot0025/PKPilot0025/docs/qa/nvidia-live/playwright-live.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/HyangDan2/PKPilot0025/commit/30f196977e84ed9f8130c7df9fceea6c5ddd0bf8",
+            "commitHash": "30f196977e84ed9f8130c7df9fceea6c5ddd0bf8",
+            "buildHref": "https://github.com/HyangDan2/PKPilot0025/actions/runs/49459577416"
+          },
+          "gitCommit": {
+            "shortHash": "30f1969",
+            "hash": "30f196977e84ed9f8130c7df9fceea6c5ddd0bf8",
+            "subject": "fix(qa): inspector checkpoint assertion and cancel/follow-up diagnostics",
+            "body": "fix(qa): inspector checkpoint assertion and cancel/follow-up diagnostics\n\nRun 49455029865: LIVE-12 failed only because a finished run reports the\ncheckpoint as 'restored' while still holding a fresh id and save duration;\nLIVE-11's follow-up send was refused twice with no toast, so the case now\nretries after the abort settles and reports the exact UI state if it is still\nrefused (composer disabled / draft kept / runtime status / toasts).\n\n[skip ci]\n",
+            "author": {
+              "name": "HD2",
+              "email": "chunxiang2022@gmail.com",
+              "time": 1797307242000
+            },
+            "committer": {
+              "name": "HD2",
+              "email": "chunxiang2022@gmail.com",
+              "time": 1797307242000
+            },
+            "branch": "beta"
+          },
+          "actualWorkers": 1
+        },
+        "id": "live-chromium",
+        "name": "live-chromium",
+        "testDir": "/home/runner/work/PKPilot0025/PKPilot0025/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/live-nvidia\\.spec\\.ts/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "live-nvidia.spec.ts",
+      "file": "live-nvidia.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "LIVE · NVIDIA real agent E2E",
+          "file": "live-nvidia.spec.ts",
+          "line": 460,
+          "column": 6,
+          "specs": [
+            {
+              "title": "LIVE-01 · 일반 대화",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3983,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:03:21.200Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA-real-agent-E2E-LIVE-01-·-일반-대화-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-8d0d5b3a776a8b842a4a",
+              "file": "live-nvidia.spec.ts",
+              "line": 464,
+              "column": 3
+            },
+            {
+              "title": "LIVE-02 · Streaming 응답",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4078,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:03:25.264Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--7341c--E2E-LIVE-02-·-Streaming-응답-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-b29b9ba7279f1bf64ef5",
+              "file": "live-nvidia.spec.ts",
+              "line": 478,
+              "column": 3
+            },
+            {
+              "title": "LIVE-03 · Calculator Tool Calling",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 29643,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:03:29.359Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--2e57e-3-·-Calculator-Tool-Calling-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-bc4bd606702a12bf7709",
+              "file": "live-nvidia.spec.ts",
+              "line": 532,
+              "column": 3
+            },
+            {
+              "title": "LIVE-04 · Multi-Step Tool Calling",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 62984,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:03:59.018Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--b3627-4-·-Multi-Step-Tool-Calling-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-a5f9942e55e25cc7f119",
+              "file": "live-nvidia.spec.ts",
+              "line": 547,
+              "column": 3
+            },
+            {
+              "title": "LIVE-05 · CSV 데이터 분석",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 32576,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:05:02.024Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--e7af4-nt-E2E-LIVE-05-·-CSV-데이터-분석-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-f9686a207bd5b452d1ff",
+              "file": "live-nvidia.spec.ts",
+              "line": 564,
+              "column": 3
+            },
+            {
+              "title": "LIVE-06 · Chart 생성",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 32180,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:05:34.617Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA-real-agent-E2E-LIVE-06-·-Chart-생성-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-f53de60ed5f047277033",
+              "file": "live-nvidia.spec.ts",
+              "line": 588,
+              "column": 3
+            },
+            {
+              "title": "LIVE-07 · Workspace 파일 생성 및 조회",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 82446,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:06:06.815Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--527b1-E-07-·-Workspace-파일-생성-및-조회-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-0b88b68004549d11d2d8",
+              "file": "live-nvidia.spec.ts",
+              "line": 621,
+              "column": 3
+            },
+            {
+              "title": "LIVE-08 · Human Approval",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 62432,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:07:29.280Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--9f430-2E-LIVE-08-·-Human-Approval-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-f80dbc16db22d5eb2715",
+              "file": "live-nvidia.spec.ts",
+              "line": 650,
+              "column": 3
+            },
+            {
+              "title": "LIVE-09 · 동일 Session 연속 실행",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 420000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 136642,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:08:31.733Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--b44a8--LIVE-09-·-동일-Session-연속-실행-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-b526ca18f3ba7fe616c7",
+              "file": "live-nvidia.spec.ts",
+              "line": 757,
+              "column": 3
+            },
+            {
+              "title": "LIVE-10 · Checkpoint 저장 및 복원",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 420000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 33541,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:10:48.398Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--da44b-IVE-10-·-Checkpoint-저장-및-복원-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-eb7d778cefa110ba504e",
+              "file": "live-nvidia.spec.ts",
+              "line": 781,
+              "column": 3
+            },
+            {
+              "title": "LIVE-11 · 실행 취소 및 후속 실행",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 420000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 152951,
+                      "error": {
+                        "message": "Error: [{\"name\":\"stop cancelled the live run\",\"pass\":false,\"detail\":\"status=completed; attempts: cancel failed: TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for getByTestId('stop-button') to be  / final status=completed pressed=false\"},{\"name\":\"follow-up run completed after the cancel\",\"pass\":true,\"detail\":\"status=completed\"},{\"name\":\"follow-up reached the model and used the tool\",\"pass\":true,\"detail\":\"calculator\"},{\"name\":\"follow-up answer has 42\",\"pass\":true,\"detail\":\"7 × 6 = 42\"}]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: [{\"name\":\"stop cancelled the live run\",\"pass\":false,\"detail\":\"status=completed; attempts: cancel failed: TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for getByTestId('stop-button') to be  / final status=completed pressed=false\"},{\"name\":\"follow-up run completed after the cancel\",\"pass\":true,\"detail\":\"status=completed\"},{\"name\":\"follow-up reached the model and used the tool\",\"pass\":true,\"detail\":\"calculator\"},{\"name\":\"follow-up answer has 42\",\"pass\":true,\"detail\":\"7 × 6 = 42\"}]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/runner/work/PKPilot0025/PKPilot0025/tests/e2e/live-nvidia.spec.ts:956:72",
+                        "location": {
+                          "file": "/home/runner/work/PKPilot0025/PKPilot0025/tests/e2e/live-nvidia.spec.ts",
+                          "column": 72,
+                          "line": 956
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 954 |\u001b[39m     result\u001b[33m.\u001b[39mdurationMs \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m-\u001b[39m startedAt\u001b[33m;\u001b[39m\n \u001b[90m 955 |\u001b[39m     persist()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 956 |\u001b[39m     expect(result\u001b[33m.\u001b[39mpass\u001b[33m,\u001b[39m result\u001b[33m.\u001b[39merror \u001b[33m?\u001b[39m\u001b[33m?\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(result\u001b[33m.\u001b[39mchecks))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 957 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 958 |\u001b[39m\n \u001b[90m 959 |\u001b[39m   test(\u001b[32m'LIVE-12 · 실제 Runtime Inspector 정합성'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/PKPilot0025/PKPilot0025/tests/e2e/live-nvidia.spec.ts",
+                            "column": 72,
+                            "line": 956
+                          },
+                          "message": "Error: [{\"name\":\"stop cancelled the live run\",\"pass\":false,\"detail\":\"status=completed; attempts: cancel failed: TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for getByTestId('stop-button') to be  / final status=completed pressed=false\"},{\"name\":\"follow-up run completed after the cancel\",\"pass\":true,\"detail\":\"status=completed\"},{\"name\":\"follow-up reached the model and used the tool\",\"pass\":true,\"detail\":\"calculator\"},{\"name\":\"follow-up answer has 42\",\"pass\":true,\"detail\":\"7 × 6 = 42\"}]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  954 |     result.durationMs = Date.now() - startedAt;\n  955 |     persist();\n> 956 |     expect(result.pass, result.error ?? JSON.stringify(result.checks)).toBe(true);\n      |                                                                        ^\n  957 |   });\n  958 |\n  959 |   test('LIVE-12 · 실제 Runtime Inspector 정합성', async ({ page }) => {\n    at /home/runner/work/PKPilot0025/PKPilot0025/tests/e2e/live-nvidia.spec.ts:956:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:11:21.958Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--eb171-E2E-LIVE-11-·-실행-취소-및-후속-실행-live-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--eb171-E2E-LIVE-11-·-실행-취소-및-후속-실행-live-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/PKPilot0025/PKPilot0025/tests/e2e/live-nvidia.spec.ts",
+                        "column": 72,
+                        "line": 956
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-68805bc4d64a1757c042",
+              "file": "live-nvidia.spec.ts",
+              "line": 866,
+              "column": 3
+            },
+            {
+              "title": "LIVE-12 · 실제 Runtime Inspector 정합성",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 420000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "live-chromium",
+                  "projectName": "live-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 62610,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T04:13:55.446Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/PKPilot0025/PKPilot0025/test-results/live-nvidia/live-nvidia-LIVE-·-NVIDIA--c7451--·-실제-Runtime-Inspector-정합성-live-chromium/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "94a115bb4f448610280b-f3536b85b48427ffb78b",
+              "file": "live-nvidia.spec.ts",
+              "line": 959,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T04:03:20.403Z",
+    "duration": 697773.588,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

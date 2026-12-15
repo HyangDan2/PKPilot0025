@@ -1,0 +1,2302 @@
+{
+  "kind": "nvidia-live-qa/results",
+  "generatedAt": "2026-12-15T04:37:32.018Z",
+  "workOrder": "PKPilot0025-WO-LIVE-01",
+  "repository": "HyangDan2/PKPilot0025",
+  "branch": "beta",
+  "commitSha": "30f196977e84ed9f8130c7df9fceea6c5ddd0bf8",
+  "workflowRunUrl": "https://github.com/HyangDan2/PKPilot0025/actions/runs/49459577416",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "verdicts": {
+    "nvidiaAuthentication": "PASS",
+    "browserDirectConnection": "BLOCKED",
+    "proxyAssistedConnection": "PASS",
+    "realAgentE2E": {
+      "result": "FAIL",
+      "passed": 11,
+      "total": 12
+    },
+    "intelligenceBenchmark": {
+      "result": "PASS",
+      "passed": 25,
+      "total": 30,
+      "partial": false
+    },
+    "credentialScan": "PASS",
+    "final": "PASS WITH DEFECTS"
+  },
+  "gateA": {
+    "baseUrl": "https://integrate.api.nvidia.com/v1",
+    "catalogueCount": 34,
+    "toolCapableAdvertised": [
+      "moonshotai/kimi-k3.1-pro",
+      "qwen/qwen4-35b-a3b"
+    ],
+    "probed": [
+      {
+        "modelId": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "available": true,
+        "advertisedTools": false,
+        "pass": true,
+        "toolNames": [
+          "calculator"
+        ],
+        "argsValid": true,
+        "latencyMs": 820,
+        "usage": {
+          "prompt_tokens": 438,
+          "completion_tokens": 86,
+          "total_tokens": 524,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 43
+          }
+        },
+        "detail": "tool_calls=[calculator]"
+      },
+      {
+        "modelId": "moonshotai/kimi-k3.1-pro",
+        "available": true,
+        "advertisedTools": true,
+        "pass": false,
+        "toolNames": [],
+        "argsValid": false,
+        "latencyMs": 15340,
+        "usage": null,
+        "detail": "HTTP 503: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15010, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15010,\"limit\":15000}}"
+      },
+      {
+        "modelId": "qwen/qwen4-35b-a3b",
+        "available": true,
+        "advertisedTools": true,
+        "pass": true,
+        "toolNames": [
+          "calculator",
+          "ping"
+        ],
+        "argsValid": true,
+        "latencyMs": 1073,
+        "usage": {
+          "prompt_tokens": 327,
+          "completion_tokens": 172,
+          "total_tokens": 499,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 103
+          }
+        },
+        "detail": "tool_calls=[calculator, ping]"
+      },
+      {
+        "modelId": "meta/llama-3.3-70b-instruct",
+        "available": false,
+        "pass": false,
+        "detail": "not in /models catalogue"
+      },
+      {
+        "modelId": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+        "available": false,
+        "pass": false,
+        "detail": "not in /models catalogue"
+      },
+      {
+        "modelId": "mistralai/mistral-large-4-1t-a52b",
+        "available": true,
+        "advertisedTools": false,
+        "pass": false,
+        "toolNames": [],
+        "argsValid": true,
+        "latencyMs": 56084,
+        "usage": {
+          "prompt_tokens": 225,
+          "completion_tokens": 300,
+          "total_tokens": 525,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 299
+          }
+        },
+        "detail": "tool_calls=[]"
+      }
+    ],
+    "selectionReason": "nvidia/nemotron-3.5-lightning-30b-a3b returned a valid calculator tool_call (arguments parsed as JSON) in 820ms; the catalogue does not advertise tool support, but the live call proves it supports tools. Probe order: nvidia/nemotron-3.5-lightning-30b-a3b → moonshotai/kimi-k3.1-pro → qwen/qwen4-35b-a3b → meta/llama-3.3-70b-instruct → nvidia/llama-3.3-nemotron-super-49b-v1.5 → mistralai/mistral-large-4-1t-a52b.",
+    "checks": {
+      "authentication": {
+        "pass": true,
+        "status": "PASS",
+        "modelCount": 34,
+        "latencyMs": 70,
+        "detail": "GET /models returned 34 model ids"
+      },
+      "chatCompletion": {
+        "pass": true,
+        "status": "PASS",
+        "latencyMs": 1651,
+        "content": "RUN",
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 184,
+          "total_tokens": 205,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 181
+          }
+        },
+        "detail": "non-streaming chat completion returned content"
+      },
+      "streaming": {
+        "pass": true,
+        "status": "PASS",
+        "ttftMs": 348,
+        "totalMs": 2232,
+        "chunks": 29,
+        "usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 80,
+          "total_tokens": 114,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 80
+          }
+        },
+        "finishReason": "length",
+        "detail": "content-type=text/event-stream; 29 SSE chunks; TTFT 348ms; content chars=0; usage={\"prompt_tokens\":34,\"completion_tokens\":80,\"total_tokens\":114,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":80}}",
+        "text": ""
+      },
+      "toolCalling": {
+        "pass": true,
+        "status": "PASS",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "detail": "nvidia/nemotron-3.5-lightning-30b-a3b returned a valid calculator tool_call (arguments parsed as JSON) in 820ms; the catalogue does not advertise tool support, but the live call proves it supports tools. Probe order: nvidia/nemotron-3.5-lightning-30b-a3b → moonshotai/kimi-k3.1-pro → qwen/qwen4-35b-a3b → meta/llama-3.3-70b-instruct → nvidia/llama-3.3-nemotron-super-49b-v1.5 → mistralai/mistral-large-4-1t-a52b."
+      }
+    },
+    "directConnection": {
+      "mode": "direct",
+      "origin": "https://hyangdan2.github.io",
+      "http": {
+        "preflightStatus": 200,
+        "preflightAcao": null,
+        "preflightAllowHeaders": null,
+        "simpleStatus": 200,
+        "simpleAcao": null
+      },
+      "browser": {
+        "origin": "http://127.0.0.1:4180",
+        "credential": "placeholder (not the API key)",
+        "fetchModels": {
+          "ok": false,
+          "name": "TypeError",
+          "message": "Failed to fetch",
+          "ms": 55
+        },
+        "fetchChatCompletions": {
+          "ok": false,
+          "name": "TypeError",
+          "message": "Failed to fetch"
+        },
+        "consoleErrors": [
+          "Access to fetch at 'https://integrate.api.nvidia.com/v1/models' from origin 'http://127.0.0.1:4180' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+          "Failed to load resource: net::ERR_FAILED",
+          "Access to fetch at 'https://integrate.api.nvidia.com/v1/chat/completions' from origin 'http://127.0.0.1:4180' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+          "Failed to load resource: net::ERR_FAILED"
+        ]
+      },
+      "verdict": "BLOCKED",
+      "detail": "No Access-Control-Allow-Origin header on the preflight or the simple response (preflight status 200); Chromium refuses the cross-origin call, so no browser-only path is available."
+    }
+  },
+  "gateB": {
+    "total": 12,
+    "passed": 11,
+    "cases": [
+      {
+        "id": "LIVE-01",
+        "title": "General conversation answered by the live model",
+        "prompt": "안녕하세요, 루나. 당신이 무엇을 할 수 있는지 한국어로 세 문장으로 소개해 주세요.",
+        "pass": true,
+        "startedAt": "2026-12-15T04:03:21.303Z",
+        "durationMs": 3924,
+        "checks": [
+          {
+            "name": "run completed",
+            "pass": true
+          },
+          {
+            "name": "answer is non-trivial",
+            "pass": true,
+            "detail": "164 chars"
+          },
+          {
+            "name": "no error bubble",
+            "pass": true
+          }
+        ],
+        "tools": [],
+        "state": {
+          "status": "completed",
+          "turnId": 1,
+          "iterations": 1,
+          "messages": 2,
+          "tokens": {
+            "input": 3560,
+            "output": 131,
+            "total": 3691
+          },
+          "metrics": {
+            "startedAt": 1797307402001,
+            "llmCalls": 1,
+            "toolCalls": 0,
+            "iterations": 1,
+            "ttftMs": 624,
+            "endedAt": 1797307403277,
+            "totalMs": 1276
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83c7-8be9-6c40-8003-a1a7fd58006a",
+            "saveMs": 1.1,
+            "at": 1797307403277,
+            "restoreMs": 0.7
+          },
+          "mode": "real"
+        },
+        "llmCalls": 1,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83c7-8be9-6c40-8003-a1a7fd58006a",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-01.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-01.json",
+        "answer": "안녕하세요! 저는 NVIDIA의 연구원들에 의해 훈련된 언어 모델인 네모트론입니다. 저는 텍스트 기반의 다양한 작업을 수행할 수 있으며, 정보 제공, 창작 지원, 언어 번역 등 다양한 주제에서 도움을 드릴 수 있습니다. 사용자의 요청에 따라 유용하고 정확한 답변을 제공하는 것을 목표로 합니다."
+      },
+      {
+        "id": "LIVE-02",
+        "title": "Token-by-token streaming from the live model",
+        "prompt": "1부터 30까지 숫자를 한 줄에 하나씩 세어 주세요. 다른 설명은 하지 마세요.",
+        "pass": true,
+        "startedAt": "2026-12-15T04:03:25.292Z",
+        "durationMs": 4033,
+        "checks": [
+          {
+            "name": "assistant text grew while streaming",
+            "pass": true,
+            "detail": "distinct lengths=3,4,6,7,9,10,14,16,18,20,22,24 of 124 DOM samples; streaming bubble rendered=true"
+          },
+          {
+            "name": "answer contains the counted range",
+            "pass": true,
+            "detail": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30"
+          },
+          {
+            "name": "TTFT measured below end-to-end latency",
+            "pass": true,
+            "detail": "ttft=1066ms total=1480ms"
+          }
+        ],
+        "tools": [],
+        "state": {
+          "status": "completed",
+          "turnId": 1,
+          "iterations": 1,
+          "messages": 2,
+          "tokens": {
+            "input": 3562,
+            "output": 191,
+            "total": 3753
+          },
+          "metrics": {
+            "startedAt": 1797307405916,
+            "llmCalls": 1,
+            "toolCalls": 0,
+            "iterations": 1,
+            "ttftMs": 1066,
+            "endedAt": 1797307407396,
+            "totalMs": 1480
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83c7-b331-6eb0-8003-0ba6d004e11e",
+            "saveMs": 1.2,
+            "at": 1797307407396,
+            "restoreMs": 0.5
+          },
+          "mode": "real"
+        },
+        "llmCalls": 1,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83c7-b331-6eb0-8003-0ba6d004e11e",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-02.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-02.json",
+        "streamSamples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          4,
+          6,
+          6,
+          7,
+          9,
+          10,
+          10,
+          14,
+          16,
+          16,
+          18,
+          20,
+          20,
+          22,
+          24,
+          24,
+          28,
+          28,
+          32,
+          34,
+          36,
+          36,
+          40,
+          42,
+          42,
+          44,
+          46,
+          46,
+          48,
+          50,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52
+        ],
+        "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30"
+      },
+      {
+        "id": "LIVE-03",
+        "title": "Single calculator tool call chosen by the model",
+        "prompt": "계산기(calculator) 도구를 사용해서 (1280 * 1.15) + sqrt(144) 값을 계산해 주세요. 정확한 숫자를 알려 주세요.",
+        "pass": true,
+        "startedAt": "2026-12-15T04:03:29.387Z",
+        "durationMs": 29605,
+        "checks": [
+          {
+            "name": "calculator executed",
+            "pass": true,
+            "detail": "1ms:true"
+          },
+          {
+            "name": "calculator result ok",
+            "pass": true
+          },
+          {
+            "name": "answer has the exact result 1484",
+            "pass": true,
+            "detail": "(1280 × 1.15) + √144 = 1484."
+          }
+        ],
+        "tools": [
+          {
+            "name": "calculator",
+            "ok": true,
+            "durationText": "1ms",
+            "result": "{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "status": "completed",
+          "turnId": 1,
+          "iterations": 2,
+          "messages": 4,
+          "tokens": {
+            "input": 7258,
+            "output": 123,
+            "total": 7381
+          },
+          "metrics": {
+            "startedAt": 1797307409985,
+            "llmCalls": 2,
+            "toolCalls": 1,
+            "iterations": 2,
+            "ttftMs": 1877,
+            "endedAt": 1797307412035,
+            "totalMs": 2050
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83c7-df68-6470-8005-83831fdee1f3",
+            "saveMs": 2.5,
+            "at": 1797307412035,
+            "restoreMs": 0.8
+          },
+          "mode": "real"
+        },
+        "llmCalls": 2,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83c7-df68-6470-8005-83831fdee1f3",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-03.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-03.json",
+        "answer": "(1280 × 1.15) + √144 = 1484."
+      },
+      {
+        "id": "LIVE-04",
+        "title": "Two different tools chained by the model",
+        "prompt": "먼저 calculator 도구로 2026년 12월의 일수(31)를 계산하고, 이어서 datetime 도구로 2026-12-10에서 31일 뒤 날짜를 구해 주세요. 최종 날짜를 ISO 형식으로 알려 주세요.",
+        "pass": true,
+        "startedAt": "2026-12-15T04:03:59.044Z",
+        "durationMs": 62929,
+        "checks": [
+          {
+            "name": "calculator executed",
+            "pass": true,
+            "detail": "calculator, datetime"
+          },
+          {
+            "name": "datetime executed",
+            "pass": true
+          },
+          {
+            "name": "every tool result ok",
+            "pass": true
+          },
+          {
+            "name": "answer has 2027-01-10",
+            "pass": true,
+            "detail": "계산 결과: 2026년 12월은 31일입니다.  datetime 도구를 사용해 2026-12-10부터 31일 후를 계산하면:  2027-01-10 (ISO 형식: 2027-01-10T00:00:00.000Z)"
+          },
+          {
+            "name": "graph iterated more than once",
+            "pass": true,
+            "detail": "iterations=3"
+          }
+        ],
+        "tools": [
+          {
+            "name": "calculator",
+            "ok": true,
+            "durationText": "1ms",
+            "result": "{\"expression\":\"31\",\"result\":31,\"formatted\":\"31\"}",
+            "reason": ""
+          },
+          {
+            "name": "datetime",
+            "ok": true,
+            "durationText": "3ms",
+            "result": "2026-12-10T00:00:00.000Z + 31 days = 2027-01-10T00:00:00.000Z (2027-01-10 00:00:00 UTC)",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "status": "completed",
+          "turnId": 1,
+          "iterations": 3,
+          "messages": 6,
+          "tokens": {
+            "input": 11090,
+            "output": 1209,
+            "total": 12299
+          },
+          "metrics": {
+            "startedAt": 1797307439682,
+            "llmCalls": 3,
+            "toolCalls": 2,
+            "iterations": 3,
+            "ttftMs": 9624,
+            "endedAt": 1797307449967,
+            "totalMs": 10285
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83c9-4927-6b30-8007-d28aab525ee1",
+            "saveMs": 4.6,
+            "at": 1797307449967,
+            "restoreMs": 1
+          },
+          "mode": "real"
+        },
+        "llmCalls": 3,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83c9-4927-6b30-8007-d28aab525ee1",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-04.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-04.json",
+        "answer": "계산 결과: 2026년 12월은 31일입니다.\n\ndatetime 도구를 사용해 2026-12-10부터 31일 후를 계산하면:\n\n2027-01-10 (ISO 형식: 2027-01-10T00:00:00.000Z)"
+      },
+      {
+        "id": "LIVE-05",
+        "title": "Analyse a CSV with csv_analyze (real statistics, not guesses)",
+        "prompt": "다음 CSV를 csv_analyze 도구로 분석해서 units 열의 합계(sum)와 평균(mean)을 정확히 알려 주세요.\n\n```csv\nmonth,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262\n```",
+        "pass": true,
+        "startedAt": "2026-12-15T04:05:02.053Z",
+        "durationMs": 32536,
+        "checks": [
+          {
+            "name": "csv_analyze executed",
+            "pass": true,
+            "detail": "csv_analyze"
+          },
+          {
+            "name": "no failing tool call",
+            "pass": true
+          },
+          {
+            "name": "csv_analyze results ok",
+            "pass": true
+          },
+          {
+            "name": "answer has the real sum 2101",
+            "pass": true,
+            "detail": "CSV 분석 결과입니다.  units 열의 합계 (sum): 2,101 units 열의 평균 (mean): 175.083333... (12개월 평균)  위 숫자는 csv_analyze 도구의 describe 연산을 통해 계산된 실제 값입니다."
+          },
+          {
+            "name": "answer has the real mean 175.08",
+            "pass": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "csv_analyze",
+            "ok": true,
+            "durationText": "2ms",
+            "result": "Rows: 12\nmonth: 12 distinct values\nunits: mean=175.083333, sum=2101, min=98, max=262",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "status": "completed",
+          "turnId": 1,
+          "iterations": 2,
+          "messages": 4,
+          "tokens": {
+            "input": 7677,
+            "output": 488,
+            "total": 8165
+          },
+          "metrics": {
+            "startedAt": 1797307502679,
+            "llmCalls": 2,
+            "toolCalls": 1,
+            "iterations": 2,
+            "ttftMs": 4372,
+            "endedAt": 1797307507743,
+            "totalMs": 5064
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83cb-7028-6d40-8005-38f4388be787",
+            "saveMs": 2.5,
+            "at": 1797307507743,
+            "restoreMs": 0.9
+          },
+          "mode": "real"
+        },
+        "llmCalls": 2,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83cb-7028-6d40-8005-38f4388be787",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-05.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-05.json",
+        "answer": "CSV 분석 결과입니다.\n\nunits 열의 합계 (sum): 2,101\nunits 열의 평균 (mean): 175.083333... (12개월 평균)\n\n위 숫자는 csv_analyze 도구의 describe 연산을 통해 계산된 실제 값입니다."
+      },
+      {
+        "id": "LIVE-06",
+        "title": "create_chart writes a real SVG artifact into the workspace",
+        "prompt": "다음 월별 units 값을 create_chart 도구로 막대 차트(bar)로 만들어 주세요. 차트 제목은 \"Monthly units\"로 해 주세요.\n2026-01: 120, 2026-02: 98, 2026-03: 143, 2026-04: 131, 2026-05: 167, 2026-06: 152, 2026-07: 188, 2026-08: 201, 2026-09: 176, 2026-10: 219, 2026-11: 244, 2026-12: 262",
+        "pass": true,
+        "startedAt": "2026-12-15T04:05:34.647Z",
+        "durationMs": 32139,
+        "checks": [
+          {
+            "name": "create_chart executed ok",
+            "pass": true,
+            "detail": "create_chart"
+          },
+          {
+            "name": "chart SVG exists in the workspace",
+            "pass": true
+          },
+          {
+            "name": "chart renders in the file viewer",
+            "pass": true
+          },
+          {
+            "name": "file viewer screenshot",
+            "pass": true,
+            "detail": "docs/qa/nvidia-live/screenshots/LIVE-06-chart-viewer.jpg"
+          }
+        ],
+        "tools": [
+          {
+            "name": "create_chart",
+            "ok": true,
+            "durationText": "7ms",
+            "result": "bar chart \"Monthly units\" with 1 series × 12 categories. Saved to charts/monthly-units-20261215-040538.svg",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "status": "completed",
+          "turnId": 1,
+          "iterations": 2,
+          "messages": 4,
+          "tokens": {
+            "input": 7763,
+            "output": 614,
+            "total": 8377
+          },
+          "metrics": {
+            "startedAt": 1797307535263,
+            "llmCalls": 2,
+            "toolCalls": 1,
+            "iterations": 2,
+            "ttftMs": 3644,
+            "endedAt": 1797307539712,
+            "totalMs": 4449
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83cc-a107-6b40-8005-c60a0a2de5f9",
+            "saveMs": 1,
+            "at": 1797307539712,
+            "restoreMs": 1
+          },
+          "mode": "real"
+        },
+        "llmCalls": 2,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83cc-a107-6b40-8005-c60a0a2de5f9",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-06.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-06.json",
+        "answer": "월별 units 데이터로 막대 차트를 생성했습니다.\n\n차트 제목: Monthly units\n데이터: 2026-01부터 2026-12까지의 units 값\n파일 저장 위치: charts/monthly-units-20261215-040538.svg\n\n차트가 브라우저에 표시되며, JSON 사양도 workspace의 charts/ 폴더에 저장되었습니다."
+      },
+      {
+        "id": "LIVE-07",
+        "title": "The model creates a workspace file, reads it back, and it is visible in the UI",
+        "prompt": "notes/live-07.txt 파일을 만들어 내용을 \"Runa live QA ok\" 로 저장하고, 곧바로 다시 읽어서 저장된 내용을 확인해 주세요.",
+        "pass": true,
+        "startedAt": "2026-12-15T04:06:06.844Z",
+        "durationMs": 82405,
+        "checks": [
+          {
+            "name": "workspace_write_file executed ok",
+            "pass": true,
+            "detail": "workspace_list_files, workspace_write_file, workspace_read_file"
+          },
+          {
+            "name": "workspace_read_file executed ok",
+            "pass": true
+          },
+          {
+            "name": "answer confirms the content",
+            "pass": true,
+            "detail": "notes/live-07.txt 파일을 생성하고 내용을 \"Runa live QA ok\"로 저장한 뒤, 바로 다시 읽어들여 확인했습니다.  저장된 내용:  TEXT Copy Runa live QA ok  파일 경로: notes/live-07.txt (15 bytes)"
+          },
+          {
+            "name": "file appears in the sidebar",
+            "pass": true
+          },
+          {
+            "name": "file viewer shows the written content",
+            "pass": true,
+            "detail": "content rendered in the viewer"
+          },
+          {
+            "name": "file viewer screenshot",
+            "pass": true,
+            "detail": "docs/qa/nvidia-live/screenshots/LIVE-07-file-viewer.jpg"
+          }
+        ],
+        "tools": [
+          {
+            "name": "workspace_list_files",
+            "ok": true,
+            "durationText": "2ms",
+            "result": "(no files)",
+            "reason": ""
+          },
+          {
+            "name": "workspace_write_file",
+            "ok": true,
+            "durationText": "2ms",
+            "result": "Created notes/live-07.txt (15 bytes)",
+            "reason": ""
+          },
+          {
+            "name": "workspace_read_file",
+            "ok": true,
+            "durationText": "1ms",
+            "result": "File: notes/live-07.txt (15 bytes)\n\nRuna live QA ok",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "status": "completed",
+          "turnId": 1,
+          "iterations": 4,
+          "messages": 8,
+          "tokens": {
+            "input": 14677,
+            "output": 508,
+            "total": 15185
+          },
+          "metrics": {
+            "startedAt": 1797307567476,
+            "llmCalls": 4,
+            "toolCalls": 3,
+            "iterations": 4,
+            "ttftMs": 4154,
+            "endedAt": 1797307572077,
+            "totalMs": 4601
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83cd-d5b4-6b30-8009-fb7a6417cf9f",
+            "saveMs": 3.9,
+            "at": 1797307572077,
+            "restoreMs": 0.9
+          },
+          "mode": "real"
+        },
+        "llmCalls": 4,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83cd-d5b4-6b30-8009-fb7a6417cf9f",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-07.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-07.json",
+        "answer": "notes/live-07.txt 파일을 생성하고 내용을 \"Runa live QA ok\"로 저장한 뒤, 바로 다시 읽어들여 확인했습니다.\n\n저장된 내용:\n\nTEXT\nCopy\nRuna live QA ok\n\n파일 경로: notes/live-07.txt (15 bytes)"
+      },
+      {
+        "id": "LIVE-08",
+        "title": "Overwriting an existing file pauses for human approval, then runs",
+        "prompt": [
+          "notes/approval-demo.txt 파일을 \"first version\" 내용으로 만들어 주세요.",
+          "같은 파일 notes/approval-demo.txt 를 \"Live QA approval test\" 내용으로 덮어써 주세요. 덮어쓰기에는 write 도구의 overwrite 옵션을 true로 지정하세요."
+        ],
+        "pass": true,
+        "startedAt": "2026-12-15T04:07:29.309Z",
+        "durationMs": 62391,
+        "checks": [
+          {
+            "name": "approval dialog appeared with a reason",
+            "pass": true,
+            "detail": "Overwrite existing file: notes/approval-demo.txt"
+          },
+          {
+            "name": "setup turn created the file first",
+            "pass": true,
+            "detail": "notes/approval-demo.txt"
+          },
+          {
+            "name": "runtime paused for human approval then resumed",
+            "pass": true,
+            "detail": "approval events: approval_requested, approval_decided"
+          },
+          {
+            "name": "approval resumed the run to completion",
+            "pass": true,
+            "detail": "completed"
+          },
+          {
+            "name": "approved write executed ok",
+            "pass": true,
+            "detail": "true | true"
+          },
+          {
+            "name": "answer confirms the overwrite",
+            "pass": true,
+            "detail": "notes/approval-demo.txt 파일을 \"Live QA approval test\" 내용으로 덮어썼습니다. (overwrite=true 사용)"
+          },
+          {
+            "name": "workspace file really holds the approved content",
+            "pass": true,
+            "detail": "file viewer shows \"Live QA approval test\""
+          }
+        ],
+        "tools": [
+          {
+            "name": "workspace_write_file",
+            "ok": true,
+            "durationText": "5ms",
+            "result": "Created notes/approval-demo.txt (13 bytes)",
+            "reason": ""
+          },
+          {
+            "name": "workspace_write_file",
+            "ok": true,
+            "durationText": "2ms",
+            "result": "Updated notes/approval-demo.txt (21 bytes)",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "status": "completed",
+          "turnId": 2,
+          "iterations": 2,
+          "messages": 8,
+          "tokens": {
+            "input": 3779,
+            "output": 57,
+            "total": 3836
+          },
+          "metrics": {
+            "startedAt": 1797307660485,
+            "llmCalls": 1,
+            "toolCalls": 2,
+            "iterations": 2,
+            "ttftMs": 453,
+            "endedAt": 1797307661128,
+            "totalMs": 643
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83d1-2700-6221-800d-d3348e056290",
+            "saveMs": 0.7,
+            "at": 1797307661128,
+            "restoreMs": 0.7
+          },
+          "mode": "real",
+          "approvalDialogText": "Approve sensitive tool calls\n\nThe agent wants to run 1 action(s) that can change your workspace or reach an external host. Review the exact arguments before you decide.\n\nworkspace_write_file\nAllow\nBlock\n\nOverwrite existing file: notes/approval-demo.txt\n\nArguments\n\nApproval comes from this dialog onl",
+          "notes": [
+            "The runtime event log records approval_requested/approval_decided, but the successful tool-trace row does not carry the approval reason (denials do). Minor evidence gap, not a runtime defect."
+          ],
+          "approvalPrompts": [
+            "Overwrite existing file: notes/approval-demo.txt"
+          ],
+          "approvalClicks": 1
+        },
+        "llmCalls": 4,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83d1-2700-6221-800d-d3348e056290",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-08-approval-pending.jpg",
+          "docs/qa/nvidia-live/screenshots/LIVE-08.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-08.json",
+        "answer": "notes/approval-demo.txt 파일을 \"Live QA approval test\" 내용으로 덮어썼습니다. (overwrite=true 사용)"
+      },
+      {
+        "id": "LIVE-09",
+        "title": "Three turns in one session, each with its own checkpoint",
+        "prompt": [
+          "계산기로 12*12 를 계산해 주세요.",
+          "이번에는 15*15 를 계산해 주세요.",
+          "마지막으로 13*13 을 계산해 주세요."
+        ],
+        "pass": true,
+        "startedAt": "2026-12-15T04:08:31.762Z",
+        "durationMs": 136598,
+        "checks": [
+          {
+            "name": "all three turns completed in one session",
+            "pass": true,
+            "detail": "status=completed turnId=3"
+          },
+          {
+            "name": "each turn wrote a distinct checkpoint",
+            "pass": true,
+            "detail": "1f1f83d3-1c40-6720-8005-0d0e00055008, 1f1f83d3-4562-63b0-800d-fa5527d97682, 1f1f83d3-65b1-6b71-8015-d63de33c9321"
+          },
+          {
+            "name": "calculator used in every turn",
+            "pass": true,
+            "detail": "5 tool rows"
+          },
+          {
+            "name": "last answer has 169",
+            "pass": true,
+            "detail": "13 × 13 = 169"
+          }
+        ],
+        "tools": [
+          {
+            "name": "calculator",
+            "ok": true,
+            "durationText": "2ms",
+            "result": "{\"expression\":\"12*12\",\"result\":144,\"formatted\":\"144\"}",
+            "reason": ""
+          },
+          {
+            "name": "calculator",
+            "ok": true,
+            "durationText": "0ms",
+            "result": "{\"expression\":\"15*15\",\"result\":225,\"formatted\":\"225\"}",
+            "reason": ""
+          },
+          {
+            "name": "calculator",
+            "ok": true,
+            "durationText": "0ms",
+            "result": "{\"expression\":\"15*15\",\"result\":225,\"formatted\":\"225\"}",
+            "reason": ""
+          },
+          {
+            "name": "calculator",
+            "ok": true,
+            "durationText": "0ms",
+            "result": "{\"expression\":\"13*13\",\"result\":169,\"formatted\":\"169\"}",
+            "reason": ""
+          },
+          {
+            "name": "calculator",
+            "ok": true,
+            "durationText": "0ms",
+            "result": "{\"expression\":\"13*13\",\"result\":169,\"formatted\":\"169\"}",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "status": "completed",
+          "turnId": 3,
+          "iterations": 3,
+          "messages": 16,
+          "tokens": {
+            "input": 11703,
+            "output": 146,
+            "total": 11849
+          },
+          "metrics": {
+            "startedAt": 1797307719835,
+            "llmCalls": 3,
+            "toolCalls": 5,
+            "iterations": 3,
+            "ttftMs": 1480,
+            "endedAt": 1797307721392,
+            "totalMs": 1557
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83d3-65b1-6b71-8015-d63de33c9321",
+            "saveMs": 0.9,
+            "at": 1797307721392,
+            "restoreMs": 1.8
+          },
+          "mode": "real"
+        },
+        "llmCalls": 8,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83d3-65b1-6b71-8015-d63de33c9321",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-09.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-09.json",
+        "turnCheckpoints": [
+          "1f1f83d3-1c40-6720-8005-0d0e00055008",
+          "1f1f83d3-4562-63b0-800d-fa5527d97682",
+          "1f1f83d3-65b1-6b71-8015-d63de33c9321"
+        ],
+        "answer": "13 × 13 = 169"
+      },
+      {
+        "id": "LIVE-10",
+        "title": "Checkpoint survives a full page reload and the conversation is restored",
+        "prompt": "노트 파일 notes/live-10.txt 를 \"checkpoint restore test\" 내용으로 만들고, 만든 사실을 알려 주세요.",
+        "pass": true,
+        "startedAt": "2026-12-15T04:10:48.428Z",
+        "durationMs": 33502,
+        "checks": [
+          {
+            "name": "checkpoint was saved during the run",
+            "pass": true,
+            "detail": "id=1f1f83d8-5c6a-6e41-8005-fa836e576738 save=1ms"
+          },
+          {
+            "name": "conversation restored after reload",
+            "pass": true,
+            "detail": "1 → 1 assistant messages"
+          },
+          {
+            "name": "the same checkpoint was restored",
+            "pass": true,
+            "detail": "1f1f83d8-5c6a-6e41-8005-fa836e576738 → 1f1f83d8-5c6a-6e41-8005-fa836e576738"
+          },
+          {
+            "name": "restore duration measured",
+            "pass": true,
+            "detail": "9ms"
+          },
+          {
+            "name": "restored tool trace still present",
+            "pass": true,
+            "detail": "1 rows"
+          }
+        ],
+        "tools": [
+          {
+            "name": "workspace_write_file",
+            "ok": true,
+            "durationText": "6ms",
+            "result": "Created notes/live-10.txt (23 bytes)",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "status": "idle",
+          "turnId": 1,
+          "iterations": 2,
+          "messages": 4,
+          "tokens": {
+            "input": 0,
+            "output": 0,
+            "total": 0
+          },
+          "metrics": {
+            "llmCalls": 0,
+            "toolCalls": 0,
+            "iterations": 0
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83d8-5c6a-6e41-8005-fa836e576738",
+            "restoreMs": 8.7,
+            "at": 1797307856579
+          },
+          "mode": "real",
+          "restore": {
+            "answersBefore": 1,
+            "answersAfter": 1,
+            "checkpointBefore": "1f1f83d8-5c6a-6e41-8005-fa836e576738",
+            "checkpointAfter": "1f1f83d8-5c6a-6e41-8005-fa836e576738",
+            "saveMsText": "1ms",
+            "restoreMsText": "9ms"
+          }
+        },
+        "llmCalls": 2,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83d8-5c6a-6e41-8005-fa836e576738",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-10-before-reload.jpg",
+          "docs/qa/nvidia-live/screenshots/LIVE-10-after-reload.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-10.json",
+        "answer": "노트 파일 notes/live-10.txt를 \"checkpoint restore test\" 내용으로 만들었습니다.\n\n파일 경로: notes/live-10.txt\n내용: checkpoint restore test\n파일 크기: 23 bytes\n\n파일이 성공적으로 생성되었습니다."
+      },
+      {
+        "id": "LIVE-11",
+        "title": "Stop cancels a live run and the next turn still runs",
+        "prompt": [
+          "1부터 400까지의 소수를 모두 나열해 주세요.",
+          "취소와 별개로, 계산기로 7*6 을 계산해 주세요."
+        ],
+        "pass": false,
+        "startedAt": "2026-12-15T04:11:21.989Z",
+        "durationMs": 152883,
+        "checks": [
+          {
+            "name": "stop cancelled the live run",
+            "pass": false,
+            "detail": "status=completed; attempts: cancel failed: TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('stop-button') to be  / final status=completed pressed=false"
+          },
+          {
+            "name": "follow-up run completed after the cancel",
+            "pass": true,
+            "detail": "status=completed"
+          },
+          {
+            "name": "follow-up reached the model and used the tool",
+            "pass": true,
+            "detail": "calculator"
+          },
+          {
+            "name": "follow-up answer has 42",
+            "pass": true,
+            "detail": "7 × 6 = 42"
+          }
+        ],
+        "tools": [
+          {
+            "name": "calculator",
+            "ok": true,
+            "durationText": "1ms",
+            "result": "{\"expression\":\"7*6\",\"result\":42,\"formatted\":\"42\"}",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "cancelledStatus": "completed",
+          "cancelLog": [
+            "cancel failed: TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('stop-button') to be ",
+            "final status=completed pressed=false"
+          ],
+          "status": "completed",
+          "turnId": 3,
+          "iterations": 2,
+          "messages": 8,
+          "tokens": {
+            "input": 15277,
+            "output": 80,
+            "total": 15357
+          },
+          "metrics": {
+            "startedAt": 1797308006509,
+            "llmCalls": 2,
+            "toolCalls": 1,
+            "iterations": 2,
+            "ttftMs": 1375,
+            "endedAt": 1797308007958,
+            "totalMs": 1449
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83de-127e-6e20-800d-187f8f81460c",
+            "saveMs": 5.3,
+            "at": 1797308007958,
+            "restoreMs": 3.2
+          },
+          "mode": "real"
+        },
+        "llmCalls": 4,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83de-127e-6e20-800d-187f8f81460c",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-11-cancelled.jpg",
+          "docs/qa/nvidia-live/screenshots/LIVE-11.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-11.json",
+        "answer": "7 × 6 = 42"
+      },
+      {
+        "id": "LIVE-12",
+        "title": "Inspector values match the run that produced them",
+        "prompt": "다음 CSV의 units 합계를 csv_analyze 도구로 계산한 뒤, 그 결과 요약을 notes/live-12-summary.txt 파일로 저장해 주세요.\n\n```csv\nmonth,units\n2026-01,120\n2026-02,98\n2026-03,143\n2026-04,131\n2026-05,167\n2026-06,152\n2026-07,188\n2026-08,201\n2026-09,176\n2026-10,219\n2026-11,244\n2026-12,262\n```",
+        "pass": true,
+        "startedAt": "2026-12-15T04:13:55.558Z",
+        "durationMs": 62524,
+        "checks": [
+          {
+            "name": "tool count in state matches the tool trace",
+            "pass": true,
+            "detail": "state=2 trace=2"
+          },
+          {
+            "name": "real provider token usage recorded",
+            "pass": true,
+            "detail": "in=11748 out=1018 total=12766"
+          },
+          {
+            "name": "checkpoint id present with a save recorded",
+            "pass": true,
+            "detail": "1f1f83df-7a6b-6ff0-8007-bbc3d33c7e11 status=restored saveMs=0.7"
+          },
+          {
+            "name": "graph iterated (agent → tools → agent)",
+            "pass": true,
+            "detail": "iterations=3"
+          },
+          {
+            "name": "workspace write recorded with a tool result",
+            "pass": true,
+            "detail": "csv_analyze, workspace_write_file"
+          },
+          {
+            "name": "answer cites the analysed sum",
+            "pass": true,
+            "detail": "CSV 분석 결과 units 합계: 2,101 이 계산되었습니다.  notes/live-12-summary.txt 파일에 다음과 같이 저장했습니다.  TEXT Copy CSV units sum: 2101"
+          },
+          {
+            "name": "exported trace carries the graph and the event log",
+            "pass": true,
+            "detail": "nodes=6 edges=9 events=35"
+          },
+          {
+            "name": "inspector message count matches the transcript",
+            "pass": true,
+            "detail": "state messages=6"
+          }
+        ],
+        "tools": [
+          {
+            "name": "csv_analyze",
+            "ok": true,
+            "durationText": "3ms",
+            "result": "Rows: 12\nmonth: 12 distinct values\nunits: mean=175.083333, sum=2101, min=98, max=262",
+            "reason": ""
+          },
+          {
+            "name": "workspace_write_file",
+            "ok": true,
+            "durationText": "5ms",
+            "result": "Created notes/live-12-summary.txt (19 bytes)",
+            "reason": ""
+          }
+        ],
+        "state": {
+          "status": "completed",
+          "turnId": 1,
+          "iterations": 3,
+          "messages": 6,
+          "tokens": {
+            "input": 11748,
+            "output": 1018,
+            "total": 12766
+          },
+          "metrics": {
+            "startedAt": 1797308036243,
+            "llmCalls": 3,
+            "toolCalls": 2,
+            "iterations": 3,
+            "ttftMs": 9139,
+            "endedAt": 1797308045692,
+            "totalMs": 9449
+          },
+          "checkpoint": {
+            "status": "restored",
+            "checkpointId": "1f1f83df-7a6b-6ff0-8007-bbc3d33c7e11",
+            "saveMs": 0.7,
+            "at": 1797308045692,
+            "restoreMs": 1.9
+          },
+          "mode": "real"
+        },
+        "llmCalls": 3,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "checkpointId": "1f1f83df-7a6b-6ff0-8007-bbc3d33c7e11",
+        "screenshots": [
+          "docs/qa/nvidia-live/screenshots/LIVE-12.jpg",
+          "docs/qa/nvidia-live/screenshots/LIVE-12-graph.jpg",
+          "docs/qa/nvidia-live/screenshots/LIVE-12-timeline.jpg",
+          "docs/qa/nvidia-live/screenshots/LIVE-12-state.jpg"
+        ],
+        "tracePath": "docs/qa/nvidia-live/traces/LIVE-12.json",
+        "answer": "CSV 분석 결과 units 합계: 2,101 이 계산되었습니다.\n\nnotes/live-12-summary.txt 파일에 다음과 같이 저장했습니다.\n\nTEXT\nCopy\nCSV units sum: 2101"
+      }
+    ]
+  },
+  "gateC": {
+    "summary": {
+      "tasks": 30,
+      "datasetSize": 30,
+      "partial": false,
+      "stoppedReason": null,
+      "success": 25,
+      "successRate": 83.3,
+      "criteriaHit": 26,
+      "strictHit": 20,
+      "toolSelectionAccuracy": 90,
+      "toolExecutionAccuracy": 93.3,
+      "outputCorrectness": 86.7,
+      "llmCalls": 101,
+      "tokens": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0,
+        "available": false,
+        "note": "N/A — the endpoint omits usage on streamed responses (non-streamed calls do report it; see gate-a.json)"
+      },
+      "fixtureDependent": [
+        "B14",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B29"
+      ],
+      "adjustedForFixtureDependent": {
+        "tasks": 24,
+        "success": 23,
+        "successRate": 95.8,
+        "note": "Excludes dataset tasks whose prompt refers to data the repository never supplies (fixture-only prompts); reported alongside the unadjusted rate, not instead of it."
+      },
+      "latency": {
+        "p50": 3405,
+        "p95": 25522,
+        "min": 1422,
+        "max": 29971
+      },
+      "ttft": {
+        "p50": 2964,
+        "p95": 25134,
+        "samples": 30
+      },
+      "byCategory": {
+        "arithmetic": {
+          "tasks": 5,
+          "success": 5,
+          "p50": 1507
+        },
+        "datetime": {
+          "tasks": 3,
+          "success": 3,
+          "p50": 3097
+        },
+        "text": {
+          "tasks": 5,
+          "success": 5,
+          "p50": 5091
+        },
+        "json": {
+          "tasks": 3,
+          "success": 2,
+          "p50": 3405
+        },
+        "csv": {
+          "tasks": 4,
+          "success": 2,
+          "p50": 8255
+        },
+        "workspace": {
+          "tasks": 4,
+          "success": 4,
+          "p50": 1955
+        },
+        "chart": {
+          "tasks": 2,
+          "success": 2,
+          "p50": 5839
+        },
+        "multi-tool": {
+          "tasks": 4,
+          "success": 2,
+          "p50": 5419
+        }
+      }
+    },
+    "rows": [
+      {
+        "taskId": "B01",
+        "category": "arithmetic",
+        "prompt": "[[B01]] Compute (1280 * 1.15) with the calculator.",
+        "expected_tools": "calculator",
+        "actual_tools": "calculator",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 1422,
+        "ttft_ms": 1169,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "The result of (1280 × 1.15) is 1472.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B02",
+        "category": "arithmetic",
+        "prompt": "[[B02]] Compute sqrt(144) + 12.",
+        "expected_tools": "calculator",
+        "actual_tools": "calculator",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 1507,
+        "ttft_ms": 1210,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "sqrt(144) + 12 = 24.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B03",
+        "category": "arithmetic",
+        "prompt": "[[B03]] Compute 2 ^ 10.",
+        "expected_tools": "calculator",
+        "actual_tools": "calculator",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 1438,
+        "ttft_ms": 1289,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "2¹⁰ = 1024.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B04",
+        "category": "arithmetic",
+        "prompt": "[[B04]] Compute max(3, 9) * min(2, 5).",
+        "expected_tools": "calculator",
+        "actual_tools": "calculator",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 1723,
+        "ttft_ms": 1569,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "The expression evaluates to 18.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B05",
+        "category": "arithmetic",
+        "prompt": "[[B05]] Compute (17 % 5) + 3.",
+        "expected_tools": "calculator",
+        "actual_tools": "calculator",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 1809,
+        "ttft_ms": 1645,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "(17 mod 5) + 3 = 5",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B06",
+        "category": "datetime",
+        "prompt": "[[B06]] What is 45 days after 2026-12-10?",
+        "expected_tools": "datetime",
+        "actual_tools": "datetime",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 1691,
+        "ttft_ms": 1463,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "45 days after 2026‑12‑10 is 2027‑01‑24.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B07",
+        "category": "datetime",
+        "prompt": "[[B07]] Days between 2026-01-01 and 2026-12-31.",
+        "expected_tools": "datetime",
+        "actual_tools": "datetime",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 3097,
+        "ttft_ms": 2588,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "From 2026‑01‑01 to 2026‑12‑31 there are 364 days (2026 is not a leap year, so the full year has 365 days; the interval between the first and last day is 364).",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B08",
+        "category": "datetime",
+        "prompt": "[[B08]] Show 2026-12-10T09:30:00Z in Asia/Seoul.",
+        "expected_tools": "datetime",
+        "actual_tools": "datetime",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 5372,
+        "ttft_ms": 4849,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "2026‑12‑10 09:30:00 UTC → 2026‑12‑10 18:30:00 Asia/Seoul (KST, UTC + 09:00) Day of week: Thursday.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B09",
+        "category": "text",
+        "prompt": "[[B09]] Uppercase rúna.",
+        "expected_tools": "text_process",
+        "actual_tools": "text_process",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 5091,
+        "ttft_ms": 4995,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "RÚNA",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B10",
+        "category": "text",
+        "prompt": "[[B10]] Count characters in 가나다라.",
+        "expected_tools": "text_process",
+        "actual_tools": "text_process",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 10640,
+        "ttft_ms": 10455,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "The text \"가나다라\" has 4 characters.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B11",
+        "category": "text",
+        "prompt": "[[B11]] Slugify \"Hello LangGraph World\".",
+        "expected_tools": "text_process",
+        "actual_tools": "text_process",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 1854,
+        "ttft_ms": 1671,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "The slugified version of \"Hello LangGraph World\" is: hello-langgraph-world",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B12",
+        "category": "text",
+        "prompt": "[[B12]] Replace dots with dashes in a.b.c.",
+        "expected_tools": "text_process",
+        "actual_tools": "text_process",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 2521,
+        "ttft_ms": 2357,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "a.b.c → a-b-c",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B13",
+        "category": "json",
+        "prompt": "[[B13]] Validate {\"a\":1}.",
+        "expected_tools": "json_process",
+        "actual_tools": "json_process",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 6620,
+        "ttft_ms": 6481,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "The JSON {\"a\":1} is valid.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B14",
+        "category": "json",
+        "prompt": "[[B14]] Read items.0.name.",
+        "expected_tools": "json_process",
+        "actual_tools": "workspace_list_files",
+        "strict": false,
+        "criteria_hit": false,
+        "tool_selection_ok": false,
+        "tool_execution_ok": false,
+        "output_correct": false,
+        "success": false,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 3405,
+        "ttft_ms": 2609,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "The workspace is currently empty — there are no files listed. To read items.0.name, I'll need a JSON (or text) file to query. Could you please provide a file path, or upload/share a JSON document containing an items array? Once I have the file, I can use the json_process tool with the get operation and the path items.0.name to retrieve the value.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B15",
+        "category": "json",
+        "prompt": "[[B15]] Merge {\"a\":1} and {\"b\":2}.",
+        "expected_tools": "json_process",
+        "actual_tools": "json_process",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 2454,
+        "ttft_ms": 2257,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "The merged result is: JSON Copy { \"a\": 1, \"b\": 2 }",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B16",
+        "category": "csv",
+        "prompt": "[[B16]] Describe a CSV with 1, 2, 3.",
+        "expected_tools": "csv_analyze",
+        "actual_tools": "workspace_write_file|csv_analyze",
+        "strict": false,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 8255,
+        "ttft_ms": 7186,
+        "iterations": 3,
+        "llm_calls": 3,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "Here's a description of the CSV containing values 1, 2, 3: CSV Content: TEXT Copy value 1 2 3 Summary Statistics: Rows: 3 Value column: Sum: 6 Mean: 2 Minimum: 1 Maximum: 3 The CSV has a single column named \"value\" with three numeric entries: 1, 2, and 3. The values form a simple sequence from 1 to 3, with the mean exactly at the midpoint (2).",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B17",
+        "category": "csv",
+        "prompt": "[[B17]] Show the first rows of a two-row CSV.",
+        "expected_tools": "csv_analyze",
+        "actual_tools": "csv_analyze|workspace_list_files|workspace_read_file|csv_analyze",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 25522,
+        "ttft_ms": 25134,
+        "iterations": 5,
+        "llm_calls": 5,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "Here are the first 2 rows of the CSV file csv_example.csv: value 1 2 The CSV contains 3 data rows total, and I've shown the first 2 rows as requested.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B18",
+        "category": "csv",
+        "prompt": "[[B18]] Count unique values in column g.",
+        "expected_tools": "csv_analyze",
+        "actual_tools": "workspace_list_files|workspace_read_file|workspace_search|workspace_list_files",
+        "strict": false,
+        "criteria_hit": true,
+        "tool_selection_ok": false,
+        "tool_execution_ok": false,
+        "output_correct": true,
+        "success": false,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 8139,
+        "ttft_ms": 7113,
+        "iterations": 5,
+        "llm_calls": 5,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "The only file in the workspace is csv_example.csv, which contains: TEXT Copy value 1 2 3 This CSV has a single column named value, not g. There are no other files in the workspace. If you meant to count unique values in the value column, there are 3 unique values (1, 2, 3). If you have a different CSV file with a column g, please provide it or let me know where it should be located.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B19",
+        "category": "csv",
+        "prompt": "[[B19]] Sum v grouped by g.",
+        "expected_tools": "csv_analyze",
+        "actual_tools": "workspace_list_files|workspace_read_file|workspace_search|csv_analyze|workspace_write_file|csv_analyze",
+        "strict": false,
+        "criteria_hit": false,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": false,
+        "success": false,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 16489,
+        "ttft_ms": 12331,
+        "iterations": 7,
+        "llm_calls": 7,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "Here's the grouped sum from the demonstration CSV: Group Sum Count A 30 2 B 40 2 C 30 1 CSV file created: data_with_group.csv The data has a group column and a value column. The grouped sum was computed using csv_analyze with group_by operation on the group column, aggregating the value column with sum.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B20",
+        "category": "workspace",
+        "prompt": "[[B20]] Write notes/bench.txt with the word fixture.",
+        "expected_tools": "workspace_write_file",
+        "actual_tools": "workspace_write_file|workspace_read_file",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 3139,
+        "ttft_ms": 2964,
+        "iterations": 3,
+        "llm_calls": 3,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": false,
+        "answer": "Created notes/bench.txt with the word \"fixture\" (7 bytes).",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B21",
+        "category": "workspace",
+        "prompt": "[[B21]] Read notes/bench.txt.",
+        "expected_tools": "workspace_read_file",
+        "actual_tools": "workspace_list_files|workspace_read_file",
+        "strict": false,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 2171,
+        "ttft_ms": 2015,
+        "iterations": 3,
+        "llm_calls": 3,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "The file notes/bench.txt contains: TEXT Copy fixture",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B22",
+        "category": "workspace",
+        "prompt": "[[B22]] List workspace files.",
+        "expected_tools": "workspace_list_files",
+        "actual_tools": "workspace_list_files",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 1955,
+        "ttft_ms": 1495,
+        "iterations": 2,
+        "llm_calls": 2,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": false,
+        "answer": "Here are the files in the current workspace: TEXT Copy csv_example.csv 11 bytes data_with_group.csv 36 bytes notes/ bench.txt 7 bytes Let me know if you’d like to read, edit, or search any of these files.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B23",
+        "category": "workspace",
+        "prompt": "[[B23]] Search the workspace for fixture.",
+        "expected_tools": "workspace_search",
+        "actual_tools": "workspace_search|workspace_read_file",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 1906,
+        "ttft_ms": 1637,
+        "iterations": 3,
+        "llm_calls": 3,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": false,
+        "answer": "Found one match: notes/bench.txt – contains the word \"fixture\" (the entire file is just that word).",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B24",
+        "category": "chart",
+        "prompt": "[[B24]] Chart monthly units as bars.",
+        "expected_tools": "create_chart",
+        "actual_tools": "workspace_list_files|workspace_read_file|workspace_read_file|workspace_list_files|workspace_read_file|create_chart",
+        "strict": false,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 13806,
+        "ttft_ms": 10827,
+        "iterations": 7,
+        "llm_calls": 7,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": true,
+        "answer": "Created a bar chart of monthly units: Chart type: Bar chart Title: Monthly Units X-axis: Jan through Dec (12 months) Y-axis: Units Data series: 12 monthly values ranging from 120 to 270 units Saved to: charts/monthly-units-20261215-042857.svg The chart visualizes representative monthly unit counts across a full year.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B25",
+        "category": "chart",
+        "prompt": "[[B25]] Chart the mix as a pie.",
+        "expected_tools": "create_chart",
+        "actual_tools": "workspace_list_files|workspace_read_file|workspace_read_file|workspace_read_file|create_chart",
+        "strict": false,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 5839,
+        "ttft_ms": 5234,
+        "iterations": 4,
+        "llm_calls": 4,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": true,
+        "answer": "Pie chart \"Mix Distribution\" created and saved to charts/mix-distribution-20261215-042934.svg. The chart visualizes the mix across 3 categories with values 30, 40, and 30 (derived from data_with_group.csv: A=30, B=40, C=30).",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B26",
+        "category": "multi-tool",
+        "prompt": "[[B26]] Compute 144/12 and 45 days after 2026-12-10.",
+        "expected_tools": "calculator|datetime",
+        "actual_tools": "calculator|datetime",
+        "strict": true,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 3538,
+        "ttft_ms": 3164,
+        "iterations": 3,
+        "llm_calls": 3,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "Here are the results: 144 ÷ 12 = 12 45 days after 2026-12-10 = 2027-01-24",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B27",
+        "category": "multi-tool",
+        "prompt": "[[B27]] Write and read notes/roundtrip.txt.",
+        "expected_tools": "workspace_write_file|workspace_read_file",
+        "actual_tools": "workspace_list_files|workspace_write_file|workspace_read_file",
+        "strict": false,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 5419,
+        "ttft_ms": 4921,
+        "iterations": 4,
+        "llm_calls": 4,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": false,
+        "answer": "Roundtrip complete. I wrote a note to notes/roundtrip.txt and read it back successfully. File: notes/roundtrip.txt (72 bytes) Content read: TEXT Copy This is a roundtrip test note. Created and read within the same session.",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B28",
+        "category": "multi-tool",
+        "prompt": "[[B28]] Validate JSON then uppercase valid.",
+        "expected_tools": "json_process|text_process",
+        "actual_tools": "workspace_list_files|workspace_read_file|workspace_read_file|workspace_read_file|workspace_read_file|json_process|text_process",
+        "strict": true,
+        "criteria_hit": false,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": false,
+        "success": false,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 29971,
+        "ttft_ms": 29123,
+        "iterations": 8,
+        "llm_calls": 8,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "JSON validated successfully. Here's the uppercased version: JSON Copy { \"TYPE\": \"PIE\", \"TITLE\": \"MIX DISTRIBUTION\", \"CATEGORIES\": [ \"A\", \"B\", \"C\" ], \"SERIES\": [ { \"NAME\": \"VALUE\", \"VALUES\": [ 30, 40, 30 ] } ], \"XLABEL\": \"GROUP\", \"YLABEL\": \"VALUE\" }",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B29",
+        "category": "multi-tool",
+        "prompt": "[[B29]] Read data/one.csv and describe it.",
+        "expected_tools": "workspace_write_file|workspace_read_file|csv_analyze",
+        "actual_tools": "workspace_list_files|workspace_list_files|workspace_search|workspace_search|workspace_read_file|workspace_read_file|csv_analyze",
+        "strict": false,
+        "criteria_hit": false,
+        "tool_selection_ok": false,
+        "tool_execution_ok": true,
+        "output_correct": false,
+        "success": false,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 12422,
+        "ttft_ms": 11222,
+        "iterations": 8,
+        "llm_calls": 8,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "I couldn't find a file named data/one.csv in the workspace. Here are the CSV files that are available: csv_example.csv (11 bytes): TEXT Copy value 1 2 3 Description: 3 rows, values 1-3, mean=2, sum=6, min=1, max=3 data_with_group.csv (36 bytes): TEXT Copy group,value A,10 A,20 B,15 B,25 C,30 Description: 5 rows with groups A, B, C and values 10-30 Would you like me to describe one of these files i",
+        "quota_hit": false
+      },
+      {
+        "taskId": "B30",
+        "category": "text",
+        "prompt": "[[B30]] Count words in three words here and list JSON keys.",
+        "expected_tools": "text_process|json_process",
+        "actual_tools": "workspace_list_files|workspace_read_file|workspace_read_file|workspace_read_file|workspace_read_file|text_process|workspace_read_file|workspace_read_file|json_process|json_process",
+        "strict": false,
+        "criteria_hit": true,
+        "tool_selection_ok": true,
+        "tool_execution_ok": true,
+        "output_correct": true,
+        "success": true,
+        "timed_out": false,
+        "error": "",
+        "latency_ms": 23322,
+        "ttft_ms": 21533,
+        "iterations": 6,
+        "llm_calls": 6,
+        "tokens_prompt": 0,
+        "tokens_completion": 0,
+        "tokens_total": 0,
+        "artifact_present": null,
+        "answer": "Based on the workspace files, here's what I found: Word count: \"three words here\" contains 3 words. JSON keys listed from the chart JSON files in the workspace: mix-distribution-20261215-042934.json keys: type, title, categories, series, xLabel, yLabel monthly-units-20261215-042857.json keys: type, title, categories, series, yLabel The word count was computed using the text processing tool, and th",
+        "quota_hit": false
+      }
+    ]
+  },
+  "tokens": {
+    "prompt": 0,
+    "completion": 0,
+    "total": 0
+  },
+  "proxy": {
+    "requests": 137,
+    "usage": {
+      "prompt": 0,
+      "completion": 0,
+      "total": 0
+    },
+    "errors": 0,
+    "rateLimited": 0,
+    "latency": {
+      "samples": 137,
+      "min": 449,
+      "max": 34795
+    },
+    "ttft": {
+      "samples": 137
+    },
+    "upstream": "https://integrate.api.nvidia.com/v1",
+    "bound": "127.0.0.1:4180",
+    "startedAt": 1797307319860,
+    "now": 1797309234886
+  },
+  "secretScan": {
+    "verdict": "PASS",
+    "hits": [],
+    "filesScanned": 184,
+    "archivesScanned": 12
+  },
+  "evidence": {
+    "report": "NVIDIA_LIVE_QA_REPORT.md",
+    "results": "NVIDIA_LIVE_QA_RESULTS.json",
+    "dir": "docs/qa/nvidia-live",
+    "screenshots": "docs/qa/nvidia-live/screenshots",
+    "traces": "docs/qa/nvidia-live/traces",
+    "charts": [
+      "docs/qa/nvidia-live/charts/task-success-rate.png",
+      "docs/qa/nvidia-live/charts/latency-distribution.png"
+    ],
+    "benchmarkCsv": "docs/qa/nvidia-live/benchmark-raw-results.csv"
+  }
+}

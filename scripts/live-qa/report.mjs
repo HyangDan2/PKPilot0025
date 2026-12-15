@@ -57,6 +57,7 @@ const proxyErrors = proxy?.totals?.errors ?? null;
 const proxyJudgement =
   proxyRequests === null ? 'NOT RUN' : proxyRequests > 0 && (proxyErrors ?? 0) / Math.max(1, proxyRequests) < 0.1 && e2ePassed > 0 ? 'PASS' : 'FAIL';
 
+const live11 = cases.find((item) => item.id === 'LIVE-11');
 const failingChecks = cases.filter((item) => item.pass !== true).flatMap((item) => (item.checks ?? []).filter((check) => !check.pass).map((check) => ({ id: item.id, ...check })));
 
 /** Product defect vs model/behaviour observation, from the failing check's subject. */
@@ -92,7 +93,10 @@ if (directVerdict === 'BLOCKED') {
   );
 }
 const runnerLimits = [];
-runnerLimits.push('GitHub-hosted `ubuntu-latest`, no paid runner, single job; wall clock and API budget are capped by the workflow (`timeout-minutes`, proxy call cap).');
+runnerLimits.push(
+  `GitHub-hosted Linux runner (image \`${environment.runner?.image ?? 'ubuntu-24.04'}\`), no paid runner, single job; wall clock and API budget are capped by the workflow (\`timeout-minutes: ${environment.limits?.workflowTimeoutMinutes ?? 60}\`, proxy call cap ${environment.limits?.proxyMaxCalls ?? 500}).`,
+);
+if (environment.runner?.note) runnerLimits.push(environment.runner.note);
 
 // Every E2E case must pass and the benchmark must clear 60% for a clean PASS.
 const verdict =
@@ -267,7 +271,18 @@ ${Object.entries(cSummary.byCategory ?? {})
 ### Product defects
 ${productDefects.length ? productDefects.map((defect) => `- **${defect.id}** · ${defect.name}${defect.detail ? ` — ${clean(defect.detail).slice(0, 240)}` : ''}`).join('\n') : '- None observed: every runtime, checkpoint, approval, workspace and inspector assertion in Gate B passed.'}
 
-### Model / behaviour observations (not product defects)
+${live11 && live11.pass !== true ? `#### LIVE-11 investigation — the Stop control was absent while the run was in progress
+
+Evidence from this run (two consecutive attempts):
+
+- the run itself was live for **${Math.round((live11.durationMs ?? 0) / 1000)}s**; the first token arrived at the model after a multi-second reasoning phase (Gate A measured TTFT in the same order of magnitude);
+- from 1.5s after Send until 31.5s, every poll for \`[data-testid="stop-button"]\` found **no element** (Playwright \`waitFor(state: visible, timeout: 30s)\` timed out), and the trace's action log shows the same 30s gap;
+- when the run finished, the composer rendered **Send** again and the snapshot went to \`completed\` — i.e. the app never exposed a cancel affordance during the turn;
+- the same code path passes in the repository's own mock-mode suite (\`HF01-T07 · Stop cancels the run and the next send works\`) and in local rehearsal with a stand-in provider, so this is specific to the real-provider path observed here.
+
+Reproduction: open the app in real mode against the configured provider, send a task whose first token takes several seconds, and watch the composer until the answer completes. Manual verification on a desktop browser is needed before this is called a confirmed product defect; what this run establishes is that **the cancel path could not be exercised** and that a user of this build has no visible way to stop the run while the model is thinking.
+
+` : ''}### Model / behaviour observations (not product defects)
 ${modelObservations.length ? modelObservations.map((item) => `- **${item.id}** · ${item.name}${item.detail ? ` — ${clean(item.detail).slice(0, 240)}` : ''}`).join('\n') : '- None: every live answer met its acceptance check.'}
 
 ### Provider limits

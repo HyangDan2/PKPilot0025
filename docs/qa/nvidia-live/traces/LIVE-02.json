@@ -1,0 +1,250 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:03:29.278Z",
+  "threadId": "thread_79f58666-4af8-410f-a847-1975fe99e6ce",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797307405916,
+    "llmCalls": 1,
+    "toolCalls": 0,
+    "iterations": 1,
+    "ttftMs": 1066,
+    "endedAt": 1797307407396,
+    "totalMs": 1480
+  },
+  "tokens": {
+    "input": 3562,
+    "output": 191,
+    "total": 3753
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83c7-b331-6eb0-8003-0ba6d004e11e",
+    "saveMs": 1.2,
+    "at": 1797307407396,
+    "restoreMs": 0.5
+  },
+  "events": [
+    {
+      "at": 1797307405909,
+      "type": "user_input",
+      "title": "1부터 30까지 숫자를 한 줄에 하나씩 세어 주세요. 다른 설명은 하지 마세요.",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797307405915,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-a525-6ba0-8000-06016789d211",
+      "detail": "0.6ms",
+      "checkpointId": "1f1f83c7-a525-6ba0-8000-06016789d211",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797307405916,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797307405923,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797307405923,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797307405925,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797307405927,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797307405935,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-a536-6d10-8001-5987c0867b12",
+      "detail": "13ms",
+      "checkpointId": "1f1f83c7-a536-6d10-8001-5987c0867b12",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797307405937,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-a53e-6240-8002-041066fe58e9",
+      "detail": "2.2ms",
+      "checkpointId": "1f1f83c7-a53e-6240-8002-041066fe58e9",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797307406982,
+      "type": "stream_start",
+      "detail": "1066ms",
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797307407385,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3562,
+        "output": 191,
+        "total": 3753
+      },
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797307407386,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 1461,
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797307407388,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-b331-6eb0-8003-0ba6d004e11e",
+      "detail": "1.2ms",
+      "checkpointId": "1f1f83c7-b331-6eb0-8003-0ba6d004e11e",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797307407396,
+      "type": "graph_complete",
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797307407396,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-15",
+      "seq": 15
+    }
+  ],
+  "toolTrace": [],
+  "messages": [
+    {
+      "type": "human",
+      "content": "1부터 30까지 숫자를 한 줄에 하나씩 세어 주세요. 다른 설명은 하지 마세요."
+    },
+    {
+      "type": "ai",
+      "content": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}

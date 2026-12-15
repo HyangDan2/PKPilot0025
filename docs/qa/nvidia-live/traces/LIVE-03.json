@@ -1,0 +1,379 @@
+{
+  "product": "Rúna",
+  "version": "0.1.0",
+  "executionMode": "real",
+  "exportedAt": "2026-12-15T04:03:58.960Z",
+  "threadId": "thread_47d4d3e7-9e37-457e-b12a-27dcb1640906",
+  "status": "completed",
+  "metrics": {
+    "startedAt": 1797307409985,
+    "llmCalls": 2,
+    "toolCalls": 1,
+    "iterations": 2,
+    "ttftMs": 1877,
+    "endedAt": 1797307412035,
+    "totalMs": 2050
+  },
+  "tokens": {
+    "input": 7258,
+    "output": 123,
+    "total": 7381
+  },
+  "checkpoint": {
+    "status": "restored",
+    "checkpointId": "1f1f83c7-df68-6470-8005-83831fdee1f3",
+    "saveMs": 2.5,
+    "at": 1797307412035,
+    "restoreMs": 0.8
+  },
+  "events": [
+    {
+      "at": 1797307409975,
+      "type": "user_input",
+      "title": "계산기(calculator) 도구를 사용해서 (1280 * 1.15) + sqrt(144) 값을 계산해 주세요. 정확한 숫자를 알려 주세요.",
+      "id": "ev-1",
+      "seq": 1
+    },
+    {
+      "at": 1797307409984,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-cbee-6ed0-8000-b357130d9b14",
+      "detail": "3.2ms",
+      "checkpointId": "1f1f83c7-cbee-6ed0-8000-b357130d9b14",
+      "id": "ev-2",
+      "seq": 2
+    },
+    {
+      "at": 1797307409985,
+      "type": "graph_start",
+      "id": "ev-3",
+      "seq": 3
+    },
+    {
+      "at": 1797307410003,
+      "type": "node_start",
+      "node": "__start__",
+      "title": "__start__",
+      "id": "ev-4",
+      "seq": 4
+    },
+    {
+      "at": 1797307410003,
+      "type": "node_end",
+      "node": "__start__",
+      "title": "__start__",
+      "ok": true,
+      "durationMs": 0,
+      "id": "ev-5",
+      "seq": 5
+    },
+    {
+      "at": 1797307410005,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-6",
+      "seq": 6
+    },
+    {
+      "at": 1797307410007,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-7",
+      "seq": 7
+    },
+    {
+      "at": 1797307410012,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-cc1f-6c10-8001-924bd1868cb2",
+      "detail": "9.8ms",
+      "checkpointId": "1f1f83c7-cc1f-6c10-8001-924bd1868cb2",
+      "id": "ev-8",
+      "seq": 8
+    },
+    {
+      "at": 1797307410012,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-cc27-6140-8002-91f68a5fe716",
+      "detail": "0.8ms",
+      "checkpointId": "1f1f83c7-cc27-6140-8002-91f68a5fe716",
+      "id": "ev-9",
+      "seq": 9
+    },
+    {
+      "at": 1797307411394,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 3581,
+        "output": 69,
+        "total": 3650
+      },
+      "id": "ev-10",
+      "seq": 10
+    },
+    {
+      "at": 1797307411396,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 1391,
+      "id": "ev-11",
+      "seq": 11
+    },
+    {
+      "at": 1797307411396,
+      "type": "tool_call",
+      "toolName": "calculator",
+      "toolCallId": "call-ca9ee69e-7f0b-4f22-a773-eddceec4f877",
+      "title": "calculator",
+      "args": {
+        "expression": "(1280 * 1.15) + sqrt(144)"
+      },
+      "id": "ev-12",
+      "seq": 12
+    },
+    {
+      "at": 1797307411397,
+      "type": "node_start",
+      "node": "tools",
+      "title": "tools",
+      "id": "ev-13",
+      "seq": 13
+    },
+    {
+      "at": 1797307411400,
+      "type": "node_end",
+      "node": "tools",
+      "title": "tools",
+      "ok": true,
+      "durationMs": 3,
+      "id": "ev-14",
+      "seq": 14
+    },
+    {
+      "at": 1797307411399,
+      "type": "tool_result",
+      "toolName": "calculator",
+      "toolCallId": "call-ca9ee69e-7f0b-4f22-a773-eddceec4f877",
+      "ok": true,
+      "durationMs": 1,
+      "detail": "{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+      "id": "ev-15",
+      "seq": 15
+    },
+    {
+      "at": 1797307411401,
+      "type": "node_start",
+      "node": "agent",
+      "title": "agent",
+      "id": "ev-16",
+      "seq": 16
+    },
+    {
+      "at": 1797307411401,
+      "type": "llm_request",
+      "node": "agent",
+      "title": "",
+      "id": "ev-17",
+      "seq": 17
+    },
+    {
+      "at": 1797307411402,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-d96d-6840-8003-38441863f1af",
+      "detail": "5.6ms",
+      "checkpointId": "1f1f83c7-d96d-6840-8003-38441863f1af",
+      "id": "ev-18",
+      "seq": 18
+    },
+    {
+      "at": 1797307411403,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-d977-6480-8004-2dc37756d122",
+      "detail": "0.7ms",
+      "checkpointId": "1f1f83c7-d977-6480-8004-2dc37756d122",
+      "id": "ev-19",
+      "seq": 19
+    },
+    {
+      "at": 1797307411862,
+      "type": "stream_start",
+      "detail": "1877ms",
+      "id": "ev-20",
+      "seq": 20
+    },
+    {
+      "at": 1797307412022,
+      "type": "llm_request",
+      "node": "agent",
+      "tokens": {
+        "input": 7258,
+        "output": 123,
+        "total": 7381
+      },
+      "id": "ev-21",
+      "seq": 21
+    },
+    {
+      "at": 1797307412023,
+      "type": "node_end",
+      "node": "agent",
+      "title": "agent",
+      "ok": true,
+      "durationMs": 622,
+      "id": "ev-22",
+      "seq": 22
+    },
+    {
+      "at": 1797307412026,
+      "type": "checkpoint_save",
+      "title": "1f1f83c7-df68-6470-8005-83831fdee1f3",
+      "detail": "2.5ms",
+      "checkpointId": "1f1f83c7-df68-6470-8005-83831fdee1f3",
+      "id": "ev-23",
+      "seq": 23
+    },
+    {
+      "at": 1797307412035,
+      "type": "graph_complete",
+      "id": "ev-24",
+      "seq": 24
+    },
+    {
+      "at": 1797307412035,
+      "type": "graph_end",
+      "ok": true,
+      "id": "ev-25",
+      "seq": 25
+    }
+  ],
+  "toolTrace": [
+    {
+      "id": "call-ca9ee69e-7f0b-4f22-a773-eddceec4f877",
+      "name": "calculator",
+      "title": "Calculator",
+      "args": {
+        "expression": "(1280 * 1.15) + sqrt(144)"
+      },
+      "at": 1797307411398,
+      "turnId": 1,
+      "ok": true,
+      "durationMs": 1,
+      "resultPreview": "{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}"
+    }
+  ],
+  "messages": [
+    {
+      "type": "human",
+      "content": "계산기(calculator) 도구를 사용해서 (1280 * 1.15) + sqrt(144) 값을 계산해 주세요. 정확한 숫자를 알려 주세요."
+    },
+    {
+      "type": "ai",
+      "content": "",
+      "toolCalls": [
+        {
+          "name": "calculator",
+          "args": {
+            "expression": "(1280 * 1.15) + sqrt(144)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "content": "{\"expression\":\"(1280 * 1.15) + sqrt(144)\",\"result\":1484,\"formatted\":\"1484\"}",
+      "toolName": "calculator",
+      "status": "success"
+    },
+    {
+      "type": "ai",
+      "content": "(1280 × 1.15) + √144 = **1484**.",
+      "toolCalls": []
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "__start__",
+        "label": "__start__",
+        "kind": "start"
+      },
+      {
+        "id": "agent",
+        "label": "agent",
+        "kind": "llm"
+      },
+      {
+        "id": "approval",
+        "label": "approval",
+        "kind": "approval"
+      },
+      {
+        "id": "tools",
+        "label": "tools",
+        "kind": "tool"
+      },
+      {
+        "id": "limit",
+        "label": "limit",
+        "kind": "llm"
+      },
+      {
+        "id": "__end__",
+        "label": "__end__",
+        "kind": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "__start__",
+        "target": "agent",
+        "conditional": false
+      },
+      {
+        "source": "approval",
+        "target": "tools",
+        "conditional": false
+      },
+      {
+        "source": "limit",
+        "target": "__end__",
+        "conditional": false
+      },
+      {
+        "source": "agent",
+        "target": "tools",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "approval",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "limit",
+        "conditional": true
+      },
+      {
+        "source": "agent",
+        "target": "__end__",
+        "conditional": true,
+        "label": "end"
+      },
+      {
+        "source": "tools",
+        "target": "agent",
+        "conditional": true
+      },
+      {
+        "source": "tools",
+        "target": "limit",
+        "conditional": true
+      }
+    ]
+  }
+}
