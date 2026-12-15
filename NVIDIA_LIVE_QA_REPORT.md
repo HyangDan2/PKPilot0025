@@ -1,7 +1,7 @@
 # NVIDIA Live LLM QA — Rúna (PKPilot0025)
 
 **Work order:** `PKPilot0025-WO-LIVE-01` · QA Engineering only · one-shot
-**Generated:** 2026-12-15T04:37:31.995Z
+**Generated:** 2026-12-15T04:38:29.967Z
 **Repository:** HyangDan2/PKPilot0025 · **branch:** `beta` · **tested commit:** `30f196977e84ed9f8130c7df9fceea6c5ddd0bf8`
 **Workflow run:** https://github.com/HyangDan2/PKPilot0025/actions/runs/49459577416
 **Model under test:** `nvidia/nemotron-3.5-lightning-30b-a3b`
@@ -390,8 +390,8 @@ By category:
 
 Evidence from this run (two consecutive attempts):
 
-- the case spent 153s over two attempts; the attempt that produced the answer (79 primes, 2–797) took **34.8s** with a **7.08s first-token delay** (inspector metrics), so the run was in progress the whole time;
-- from 1.5s after Send until 31.5s, every poll for `[data-testid="stop-button"]` found **no element** (Playwright `waitFor(state: visible, timeout: 30s)` timed out); the Playwright trace's action log shows the same 30s gap, and the screenshot taken right after shows the composer rendering **Send**;
+- the case spent 153s across two attempts; the attempt that produced an answer (79 primes, 2–797) ran for **34.8s** with a **7.08s first-token delay** (inspector metrics), so the run was in progress for that whole window;
+- from 1.5s after Send until 31.5s, every poll for `[data-testid="stop-button"]` found **no element** (Playwright `waitFor(state: visible, timeout: 30s)` timed out); the Playwright trace's action log shows the same 30s gap, and the screenshot taken immediately afterwards shows the composer rendering **Send**;
 - when the run finished, the composer rendered **Send** again and the snapshot went to `completed` — i.e. the app never exposed a cancel affordance during the turn;
 - the same code path passes in the repository's own mock-mode suite (`HF01-T07 · Stop cancels the run and the next send works`) and in local rehearsal with a stand-in provider, so this is specific to the real-provider path observed here.
 
@@ -405,7 +405,7 @@ Reproduction: open the app in real mode against the configured provider, send a 
 - Probe of `meta/llama-3.3-70b-instruct` did not yield a usable tool call: not in /models catalogue
 - Probe of `nvidia/llama-3.3-nemotron-super-49b-v1.5` did not yield a usable tool call: not in /models catalogue
 - Probe of `mistralai/mistral-large-4-1t-a52b` did not yield a usable tool call: tool_calls=[]
-- The endpoint omits `usage` on streamed responses (`stream_options.include_usage` is not honoured), so per-run token counts are N/A for every browser run. Non-streamed calls do report usage: {"prompt_tokens":21,"completion_tokens":184,"total_tokens":205,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":181}} (chat probe) and {"prompt_tokens":34,"completion_tokens":80,"total_tokens":114,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":80}} (stream probe).
+- The endpoint omits `usage` on streamed responses (`stream_options.include_usage` is not honoured), so per-run token counts are N/A for every browser run. Non-streamed calls do report usage: {"prompt_tokens":21,"completion_tokens":184,"total_tokens":205,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":181}} (chat probe) and {"prompt_tokens":34,"completion_tokens":80,"total_tokens":114,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":80}} (stream probe). The runtime inspector still shows its own counter for these runs (for example 8,494 tokens for the LIVE-11 turn), but that number is derived locally when the provider sends no usage, so it is not reported as provider metering.
 
 ### Browser limits
 - Browser-direct call to `integrate.api.nvidia.com/v1` is blocked by CORS: the preflight and the simple response carry no `Access-Control-Allow-Origin` header, so Chromium refuses the response. Measured in a real Chromium page (see gate-a.json → connection.direct.browser).

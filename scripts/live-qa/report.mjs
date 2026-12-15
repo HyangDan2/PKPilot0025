@@ -80,7 +80,7 @@ if (!tokensAvailable) {
       JSON.stringify(gateA.checks?.chatCompletion?.usage ?? null) +
       ' (chat probe) and ' +
       JSON.stringify(gateA.checks?.streaming?.usage ?? null) +
-      ' (stream probe).',
+      ' (stream probe). The runtime inspector still shows its own counter for these runs (for example 8,494 tokens for the LIVE-11 turn), but that number is derived locally when the provider sends no usage, so it is not reported as provider metering.',
   );
 }
 const nonOk = (proxy?.calls ?? []).filter((call) => call.status !== 200);
