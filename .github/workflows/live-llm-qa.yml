@@ -34,7 +34,7 @@ concurrency:
 jobs:
   live-qa:
     name: Gate A → B → C (real NVIDIA model, production build)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
