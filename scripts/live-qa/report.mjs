@@ -94,10 +94,11 @@ if (directVerdict === 'BLOCKED') {
 const runnerLimits = [];
 runnerLimits.push('GitHub-hosted `ubuntu-latest`, no paid runner, single job; wall clock and API budget are capped by the workflow (`timeout-minutes`, proxy call cap).');
 
+// Every E2E case must pass and the benchmark must clear 60% for a clean PASS.
 const verdict =
-  authVerdict === 'PASS' && e2ePassed >= 10 && (cSummary.successRate ?? 0) >= 60
+  authVerdict === 'PASS' && e2ePassed === e2eTotal && (cSummary.successRate ?? 0) >= 60
     ? 'PASS'
-    : authVerdict === 'PASS' && e2ePassed >= 6
+    : authVerdict === 'PASS' && e2ePassed >= 8
       ? 'PASS WITH DEFECTS'
       : 'FAIL';
 
